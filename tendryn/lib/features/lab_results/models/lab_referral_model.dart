@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tendryn/core/constants/dimensions.dart';
+import 'package:tendryn/widgets/common/status_badge.dart';
 
 enum LabReferralStatus {
   resultReceived('Result Received'),
@@ -133,42 +133,16 @@ class LabReferralStatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (bg, fg) = switch (status) {
-      LabReferralStatus.resultReceived => (
-          const Color(0xFFDCFCE7),
-          const Color(0xFF15803D),
-        ),
-      LabReferralStatus.awaitingResult => (
-          const Color(0xFFE0E7FF),
-          const Color(0xFF4338CA),
-        ),
-      LabReferralStatus.sampleTaken => (
-          const Color(0xFFCCFBF1),
-          const Color(0xFF0F766E),
-        ),
-      LabReferralStatus.requested => (
-          const Color(0xFFFEF3C7),
-          const Color(0xFFD97706),
-        ),
+    final tone = switch (status) {
+      LabReferralStatus.resultReceived => BadgeTone.received,
+      LabReferralStatus.awaitingResult => BadgeTone.awaiting,
+      LabReferralStatus.sampleTaken => BadgeTone.sampleTaken,
+      LabReferralStatus.requested => BadgeTone.requested,
     };
 
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 4,
-      ),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(Dimensions.radiusPill),
-      ),
-      child: Text(
-        status.label,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: fg,
-        ),
-      ),
+    return StatusBadge(
+      label: status.label,
+      tone: tone,
     );
   }
 }

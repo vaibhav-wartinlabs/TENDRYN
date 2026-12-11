@@ -31,15 +31,16 @@ class _AppActionsBoxButtonState extends State<AppActionsBoxButton> {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final bgColor = _hovered
-        ? AppColors.brandTint
-        : (widget.color ?? const Color(0xFFF8FAFC));
+        ? scheme.primaryContainer
+        : (widget.color ?? AppColors.surfaceMuted);
     final borderCol = _hovered
-        ? AppColors.brandPrimary.withValues(alpha: 0.6)
-        : (widget.borderColor ?? AppColors.borderDefault);
+        ? scheme.primary.withValues(alpha: 0.6)
+        : (widget.borderColor ?? scheme.outline);
     final iColor = _hovered
-        ? AppColors.brandPrimary
-        : (widget.iconColor ?? const Color(0xFF535F69));
+        ? scheme.primary
+        : (widget.iconColor ?? scheme.onSurfaceVariant);
 
     return SizedBox(
       width: widget.touchTargetSize,
@@ -82,6 +83,7 @@ class AppActionMenuItem<T> extends PopupMenuEntry<T> {
     required this.label,
     this.height = Dimensions.touchTarget,
     this.icon,
+    this.trailingIcon,
     this.isHighlighted = false,
     this.isDestructive = false,
     this.textColor,
@@ -93,6 +95,7 @@ class AppActionMenuItem<T> extends PopupMenuEntry<T> {
   @override
   final double height;
   final IconData? icon;
+  final IconData? trailingIcon;
   final bool isHighlighted;
   final bool isDestructive;
   final Color? textColor;
@@ -110,19 +113,20 @@ class _AppActionMenuItemState<T> extends State<AppActionMenuItem<T>> {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final active = _hovered || widget.isHighlighted;
 
     final defaultColor = widget.isDestructive
         ? AppColors.safetyCriticalText
-        : (widget.textColor ?? const Color(0xFF1A1C1E));
+        : (widget.textColor ?? scheme.onSurface);
 
     final textCol = _hovered
-        ? (widget.isDestructive ? AppColors.safetyCriticalText : AppColors.brandHover)
-        : (widget.isHighlighted ? AppColors.brandPrimary : defaultColor);
+        ? (widget.isDestructive ? AppColors.safetyCriticalText : scheme.secondary)
+        : (widget.isHighlighted ? scheme.primary : defaultColor);
 
     final bgCol = _hovered
-        ? (widget.isDestructive ? AppColors.statusCancelledTint : AppColors.brandTint)
-        : (widget.isHighlighted ? AppColors.brandTint.withValues(alpha: 0.5) : Colors.transparent);
+        ? (widget.isDestructive ? AppColors.statusCancelledTint : scheme.primaryContainer)
+        : (widget.isHighlighted ? scheme.primaryContainer.withValues(alpha: 0.5) : Colors.transparent);
 
     return MouseRegion(
       cursor: SystemMouseCursors.click,
@@ -134,11 +138,60 @@ class _AppActionMenuItemState<T> extends State<AppActionMenuItem<T>> {
         child: Container(
           width: double.infinity,
           height: widget.height,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           alignment: widget.alignment,
           color: bgCol,
-          child: widget.icon != null
-              ? Row(
+          child: widget.trailingIcon != null
+              ? Stack(
+                  alignment: widget.alignment,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: widget.alignment == Alignment.center ? 24 : 0,
+                      ),
+                      child: Row(
+                        mainAxisSize: widget.alignment == Alignment.center
+                            ? MainAxisSize.min
+                            : MainAxisSize.max,
+                        mainAxisAlignment: widget.alignment == Alignment.center
+                            ? MainAxisAlignment.center
+                            : MainAxisAlignment.start,
+                        children: [
+                          if (widget.icon != null) ...[
+                            Icon(widget.icon, size: 16, color: textCol),
+                            const SizedBox(width: 8),
+                          ],
+                          Flexible(
+                            child: Text(
+                              widget.label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: widget.alignment == Alignment.center
+                                  ? TextAlign.center
+                                  : TextAlign.start,
+                              style: TextStyle(
+                                fontFamily: AppTextStyles.bodyFamily,
+                                fontSize: 14,
+                                fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+                                color: textCol,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      right: 0,
+                      child: Icon(
+                        widget.trailingIcon,
+                        size: 16,
+                        color: scheme.primary,
+                      ),
+                    ),
+                  ],
+                )
+              : widget.icon != null
+                  ? Row(
                   mainAxisSize: MainAxisSize.min,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

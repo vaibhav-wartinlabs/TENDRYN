@@ -9,6 +9,7 @@ import 'package:tendryn/features/lab_results/controllers/lab_referral_controller
 import 'package:tendryn/features/lab_results/models/lab_referral_model.dart';
 import 'package:tendryn/features/lab_results/views/lab_referral_details_view.dart';
 import 'package:tendryn/routes/app_routes.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
 import 'package:tendryn/widgets/common/app_shell.dart';
 
 /// Opens the Record Sample form across platforms:
@@ -339,7 +340,7 @@ class _MobileRecordSampleSheet extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: const Color(0xFFD1D5DB),
+              color: AppColors.borderDefault,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -539,7 +540,7 @@ class _RecordSampleFormState extends State<_RecordSampleForm> {
           width: double.infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFFE8F6F3),
+            color: AppColors.brandTint,
             borderRadius: BorderRadius.circular(Dimensions.radiusControl),
           ),
           child: Column(
@@ -720,44 +721,18 @@ class _RecordSampleFormState extends State<_RecordSampleForm> {
             child: Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
+                  child: AppButton.secondary(
+                    label: 'Cancel',
                     onPressed: widget.onClose,
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(0, 48),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-                      ),
-                      side: const BorderSide(color: AppColors.borderDefault),
-                      foregroundColor: AppColors.brandPrimary,
-                    ),
-                    child: const Text(
-                      'Cancel',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
+                    expand: true,
                   ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
-                  child: FilledButton(
+                  child: AppButton.primary(
+                    label: 'Save Sample',
                     onPressed: _handleSave,
-                    style: FilledButton.styleFrom(
-                      minimumSize: const Size(0, 48),
-                      backgroundColor: AppColors.brandPrimary,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-                      ),
-                    ),
-                    child: const Text(
-                      'Save Sample',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                    ),
+                    expand: true,
                   ),
                 ),
               ],
@@ -802,10 +777,9 @@ class _RecordSampleFormState extends State<_RecordSampleForm> {
 
 // ── Boxed Back Button ────────────────────────────────────────────────────────
 class _BoxedBackButton extends StatelessWidget {
-  const _BoxedBackButton({required this.onTap, this.size = 40});
+  const _BoxedBackButton({required this.onTap});
 
   final VoidCallback onTap;
-  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -818,10 +792,10 @@ class _BoxedBackButton extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
         onTap: onTap,
-        child: SizedBox(
-          width: size,
-          height: size,
-          child: const Center(
+        child: const SizedBox(
+          width: 40,
+          height: 40,
+          child: Center(
             child: Icon(
               AppIcons.chevronLeft,
               size: 20,
@@ -955,7 +929,7 @@ class _SampleRecordedDialogCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x26000000),
+            color: AppColors.shadowMenu,
             blurRadius: 24,
             offset: Offset(0, 12),
           ),
@@ -970,13 +944,13 @@ class _SampleRecordedDialogCard extends StatelessWidget {
             width: 52,
             height: 52,
             decoration: const BoxDecoration(
-              color: Color(0xFFE8F6F3),
+              color: AppColors.brandTint,
               shape: BoxShape.circle,
             ),
             child: const Center(
               child: Icon(
                 Icons.check_rounded,
-                color: Color(0xFF0F766E),
+                color: AppColors.brandPrimary,
                 size: 28,
               ),
             ),
@@ -1019,49 +993,18 @@ class _SampleRecordedDialogCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: OutlinedButton(
+                child: AppButton.secondary(
+                  label: 'View Referral',
                   onPressed: onViewReferral,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 48),
-                    shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(Dimensions.radiusControl),
-                    ),
-                    side: const BorderSide(color: AppColors.borderDefault),
-                    foregroundColor: AppColors.brandPrimary,
-                  ),
-                  child: const Text(
-                    'View Referral',
-                    style: TextStyle(
-                      fontFamily: AppTextStyles.bodyFamily,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.brandPrimary,
-                    ),
-                  ),
+                  expand: true,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: FilledButton(
+                child: AppButton.primary(
+                  label: 'Back to Lab Referral',
                   onPressed: onBackToLabReferral,
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(0, 48),
-                    backgroundColor: AppColors.brandPrimary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(Dimensions.radiusControl),
-                    ),
-                  ),
-                  child: const Text(
-                    'Back to Lab Referral',
-                    style: TextStyle(
-                      fontFamily: AppTextStyles.bodyFamily,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
+                  expand: true,
                 ),
               ),
             ],
@@ -1109,7 +1052,7 @@ class _SampleRecordedMobileSheet extends StatelessWidget {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFD1D5DB),
+                    color: AppColors.borderDefault,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -1121,13 +1064,13 @@ class _SampleRecordedMobileSheet extends StatelessWidget {
                 width: 52,
                 height: 52,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFE8F6F3),
+                  color: AppColors.brandTint,
                   shape: BoxShape.circle,
                 ),
                 child: const Center(
                   child: Icon(
                     Icons.check_rounded,
-                    color: Color(0xFF0F766E),
+                    color: AppColors.brandPrimary,
                     size: 28,
                   ),
                 ),
@@ -1170,49 +1113,18 @@ class _SampleRecordedMobileSheet extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: OutlinedButton(
+                    child: AppButton.secondary(
+                      label: 'View Referral',
                       onPressed: onViewReferral,
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(0, 48),
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                        side: const BorderSide(color: AppColors.borderDefault),
-                        foregroundColor: AppColors.brandPrimary,
-                      ),
-                      child: const Text(
-                        'View Referral',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.brandPrimary,
-                        ),
-                      ),
+                      expand: true,
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: FilledButton(
+                    child: AppButton.primary(
+                      label: 'Back to Lab Referral',
                       onPressed: onBackToLabReferral,
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size(0, 48),
-                        backgroundColor: AppColors.brandPrimary,
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                      ),
-                      child: const Text(
-                        'Back to Lab Referral',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
+                      expand: true,
                     ),
                   ),
                 ],
@@ -1246,7 +1158,7 @@ class _SampleSummaryMintCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F6F3),
+        color: AppColors.brandTint,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
       ),
       child: Column(
@@ -1288,7 +1200,7 @@ class _SampleSummaryMintCard extends StatelessWidget {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
               fontWeight: isStatus ? FontWeight.w600 : FontWeight.w600,
-              color: isStatus ? const Color(0xFF0F766E) : AppColors.textPrimary,
+              color: isStatus ? AppColors.brandPrimary : AppColors.textPrimary,
             ),
           ),
         ),
@@ -1420,7 +1332,7 @@ class _SyncConflictDialogCard extends StatelessWidget {
     return Material(
       color: Colors.white,
       elevation: 16,
-      shadowColor: const Color(0x260F172A),
+      shadowColor: AppColors.shadowMenu,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: ConstrainedBox(
@@ -1544,7 +1456,7 @@ class _SyncConflictMobileSheet extends StatelessWidget {
                   height: 4,
                   margin: const EdgeInsets.only(bottom: 16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFD6DCE2),
+                    color: AppColors.borderDefault,
                     borderRadius: BorderRadius.circular(Dimensions.radiusPill),
                   ),
                 ),
@@ -1605,8 +1517,8 @@ class _SyncConflictBody extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-            color: const Color(0xFFE8F6F3),
-            borderRadius: BorderRadius.circular(10),
+            color: AppColors.brandTint,
+            borderRadius: BorderRadius.circular(Dimensions.radiusControl),
           ),
           child: Column(
             children: [
@@ -1614,14 +1526,23 @@ class _SyncConflictBody extends StatelessWidget {
                 'Patient',
                 '${referral.patientName} · ${referral.folderNumber}',
               ),
-              const Divider(height: 18, color: Color(0x1A0F766E)),
+              Divider(
+                height: 18,
+                color: AppColors.brandPrimary.withValues(alpha: 0.1),
+              ),
               _buildRow(
                 'Referral',
                 '${referral.referenceNumber} · ${referral.testsRequested}',
               ),
-              const Divider(height: 18, color: Color(0x1A0F766E)),
+              Divider(
+                height: 18,
+                color: AppColors.brandPrimary.withValues(alpha: 0.1),
+              ),
               _buildRow('Saved on this device', deviceRecordText),
-              const Divider(height: 18, color: Color(0x1A0F766E)),
+              Divider(
+                height: 18,
+                color: AppColors.brandPrimary.withValues(alpha: 0.1),
+              ),
               _buildRow('Already synced', syncedRecordText),
             ],
           ),
@@ -1631,30 +1552,28 @@ class _SyncConflictBody extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
-            color: const Color(0xFFF0F4FF),
+            color: AppColors.feedbackInfoTint,
             borderRadius: BorderRadius.circular(Dimensions.radiusControl),
           ),
-          child: const Row(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ExcludeSemantics(
+              const ExcludeSemantics(
                 child: Padding(
                   padding: EdgeInsets.only(top: 1),
                   child: Icon(
                     Icons.info_outline_rounded,
                     size: 16,
-                    color: Color(0xFF1D4ED8),
+                    color: AppColors.feedbackInfo,
                   ),
                 ),
               ),
-              SizedBox(width: 10),
+              const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   'Only one sample record is kept per referral. Keep the synced record, or review the referral before deciding.',
-                  style: TextStyle(
-                    fontFamily: AppTextStyles.bodyFamily,
-                    fontSize: 12.5,
-                    color: Color(0xFF1D4ED8),
+                  style: AppTextStyles.caption.copyWith(
+                    color: AppColors.feedbackInfo,
                     height: 1.4,
                   ),
                 ),
@@ -1666,47 +1585,18 @@ class _SyncConflictBody extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: OutlinedButton(
+              child: AppButton.secondary(
+                label: 'Review Later',
                 onPressed: onReviewLater,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(Dimensions.buttonMinHeight),
-                  backgroundColor: Colors.white,
-                  foregroundColor: AppColors.brandPrimary,
-                  side: const BorderSide(color: AppColors.borderDefault),
-                  shape: RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.circular(Dimensions.radiusControl),
-                  ),
-                  textStyle: const TextStyle(
-                    fontFamily: AppTextStyles.bodyFamily,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                child: const Text('Review Later'),
+                expand: true,
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: FilledButton(
+              child: AppButton.primary(
+                label: 'Keep Synced Record',
                 onPressed: onKeepSyncedRecord,
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(Dimensions.buttonMinHeight),
-                  backgroundColor: AppColors.brandPrimary,
-                  shape: RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.circular(Dimensions.radiusControl),
-                  ),
-                ),
-                child: const Text(
-                  'Keep Synced Record',
-                  style: TextStyle(
-                    fontFamily: AppTextStyles.bodyFamily,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
-                  ),
-                ),
+                expand: true,
               ),
             ),
           ],

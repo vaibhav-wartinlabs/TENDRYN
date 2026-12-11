@@ -9,6 +9,9 @@ import 'package:tendryn/features/lab_results/controllers/lab_referral_controller
 import 'package:tendryn/features/lab_results/models/lab_referral_model.dart';
 import 'package:tendryn/widgets/common/app_action_menu.dart';
 import 'package:tendryn/widgets/common/app_button.dart';
+import 'package:tendryn/widgets/common/app_card.dart';
+import 'package:tendryn/widgets/common/app_page_header.dart';
+import 'package:tendryn/widgets/common/app_search_toolbar.dart';
 
 class LabReferralView extends StatefulWidget {
   const LabReferralView({super.key});
@@ -53,147 +56,75 @@ class _LabReferralViewState extends State<LabReferralView> {
             ? Dimensions.pageMarginTablet
             : Dimensions.pageMarginMobile;
 
-    return Scaffold(
-      backgroundColor: AppColors.backgroundApp,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
-            horizontal: horizontalPadding,
-            vertical: Dimensions.pageSectionGap,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Referral Updated Success Banner (if present)
-              Obx(() {
-                final notice = controller.updateNotice.value;
-                return AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 250),
-                  transitionBuilder: (child, animation) => FadeTransition(
-                    opacity: animation,
-                    child: SizeTransition(
-                      sizeFactor: animation,
-                      axisAlignment: -1.0,
-                      child: child,
-                    ),
-                  ),
-                  child: notice == null
-                      ? const SizedBox.shrink(key: ValueKey('empty_notice'))
-                      : Padding(
-                          key: const ValueKey('referral_notice'),
-                          padding: const EdgeInsets.only(bottom: 20),
-                          child: _ReferralUpdatedBanner(notice: notice),
-                        ),
-                );
-              }),
-
-              // Page Header: Lab Referral
-              _buildPageHeader(context),
-              const SizedBox(height: 18),
-
-              // Search & Filter Toolbar
-              _buildSearchAndFilterBar(context),
-              const SizedBox(height: 20),
-
-              // Responsive Content: Desktop Table vs Tablet 2-col Grid vs Mobile Card Stack
-              if (isDesktop)
-                _buildDesktopTable(context)
-              else if (isTablet)
-                _buildTabletContent(context)
-              else
-                _buildMobileContent(context),
-            ],
-          ),
-        ),
+    final scrollBody = SingleChildScrollView(
+      padding: EdgeInsets.symmetric(
+        horizontal: horizontalPadding,
+        vertical: Dimensions.pageSectionGap,
       ),
-    );
-  }
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Referral Updated Success Banner (if present)
+          Obx(() {
+            final notice = controller.updateNotice.value;
+            return AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: SizeTransition(
+                  sizeFactor: animation,
+                  alignment: Alignment.topCenter,
+                  child: child,
+                ),
+              ),
+              child: notice == null
+                  ? const SizedBox.shrink(key: ValueKey('empty_notice'))
+                  : Padding(
+                      key: const ValueKey('referral_notice'),
+                      padding: const EdgeInsets.only(bottom: 20),
+                      child: _ReferralUpdatedBanner(notice: notice),
+                    ),
+            );
+          }),
 
-  // ── Page Header ─────────────────────────────────────────────────────────────
-  Widget _buildPageHeader(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Lab Referral',
-          style: AppTextStyles.h2.copyWith(
-            fontSize: 24,
-            fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
+          // Page Header: Lab Referral
+          const AppPageHeader(
+            title: 'Lab Referral',
+            subtitle: 'View laboratory requests and track sample progress.',
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          'View laboratory requests and track sample progress.',
-          style: AppTextStyles.body.copyWith(
-            color: AppColors.textSecondary,
-            fontSize: 14,
-          ),
-        ),
-      ],
-    );
-  }
+          const SizedBox(height: Dimensions.spaceLg),
 
-  // ── Search & Filter Toolbar ─────────────────────────────────────────────────
-  Widget _buildSearchAndFilterBar(BuildContext context) {
-    final isDesktop = ResponsiveHelper.isDesktop(context);
-    return Row(
-      children: [
-        Expanded(
-          child: Container(
-            height: Dimensions.buttonMinHeight,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              border: Border.all(color: AppColors.borderDefault),
-            ),
-            child: TextField(
+          // Search & Filter Toolbar
+          Obx(
+            () => AppSearchToolbar(
               controller: _searchController,
               onChanged: controller.onSearchChanged,
-              style: const TextStyle(
-                fontFamily: AppTextStyles.bodyFamily,
-                fontSize: 14,
-                color: AppColors.textPrimary,
-              ),
-              decoration: InputDecoration(
-                hintText: isDesktop
-                    ? 'Search name, ID or queue number'
-                    : 'Search name, ID or queue no...',
-                hintStyle: const TextStyle(
-                  fontFamily: AppTextStyles.bodyFamily,
-                  fontSize: 14,
-                  color: AppColors.textDisabled,
-                ),
-                prefixIcon: const Icon(
-                  AppIcons.search,
-                  size: Dimensions.iconSize,
-                  color: AppColors.textDisabled,
-                ),
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
-                ),
-              ),
+              hint: isDesktop
+                  ? 'Search name, ID or queue number'
+                  : 'Search name, ID or queue no...',
+              showFilter: true,
+              isFilterActive: controller.selectedFilter.value != 'All',
+              onFilterTap: () => _showFilterDialog(context),
             ),
           ),
-        ),
-        const SizedBox(width: Dimensions.componentGap),
-        Container(
-          width: Dimensions.buttonMinHeight,
-          height: Dimensions.buttonMinHeight,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-            border: Border.all(color: AppColors.borderDefault),
-          ),
-          child: IconButton(
-            icon: const Icon(AppIcons.filter, size: 18, color: AppColors.textPrimary),
-            tooltip: 'Filter',
-            onPressed: () => _showFilterDialog(context),
-          ),
-        ),
-      ],
+          const SizedBox(height: Dimensions.spaceLg),
+
+          // Responsive Content: Desktop Table vs Tablet 2-col Grid vs Mobile Card Stack
+          if (isDesktop)
+            _buildDesktopTable(context)
+          else if (isTablet)
+            _buildTabletContent(context)
+          else
+            _buildMobileContent(context),
+        ],
+      ),
+    );
+
+    if (Scaffold.maybeOf(context) != null) return scrollBody;
+
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: SafeArea(child: scrollBody),
     );
   }
 
@@ -229,11 +160,12 @@ class _LabReferralViewState extends State<LabReferralView> {
 
   // ── Desktop Table ───────────────────────────────────────────────────────────
   Widget _buildDesktopTable(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: scheme.surface,
         borderRadius: BorderRadius.circular(Dimensions.radius),
-        border: Border.all(color: AppColors.borderDefault),
+        border: Border.all(color: scheme.outline),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -247,17 +179,17 @@ class _LabReferralViewState extends State<LabReferralView> {
                 Text(
                   'Referrals',
                   style: AppTextStyles.h3.copyWith(
-                    fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
+                    color: scheme.onSurface,
                   ),
                 ),
                 Obx(
                   () => Text(
                     '${controller.filteredReferrals.length} referrals',
-                    style: AppTextStyles.caption.copyWith(
-                      fontSize: 14,
-                      color: AppColors.textSecondary,
+                    style: AppTextStyles.tabular(
+                      AppTextStyles.bodySmall.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ),
@@ -265,7 +197,7 @@ class _LabReferralViewState extends State<LabReferralView> {
             ),
           ),
 
-          const Divider(height: 1, color: AppColors.borderDefault),
+          const Divider(height: 1),
 
           // Table Header Row
           _buildDesktopTableHeader(),
@@ -296,10 +228,10 @@ class _LabReferralViewState extends State<LabReferralView> {
 
   Widget _buildDesktopTableHeader() {
     return Container(
-      height: 48,
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+      height: Dimensions.tableHeaderHeight,
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.sectionPadding),
       decoration: const BoxDecoration(
-        color: Color(0xFFF8FAFC),
+        color: AppColors.surfaceMuted,
         border: Border(bottom: BorderSide(color: AppColors.borderDefault)),
       ),
       child: Row(
@@ -647,20 +579,10 @@ class _LabReferralViewState extends State<LabReferralView> {
 
   // ── Referral Card Widget (Tablet & Mobile) ──────────────────────────────────
   Widget _buildReferralCard(BuildContext context, LabReferralModel referral) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(Dimensions.radius),
-        border: Border.all(color: AppColors.borderDefault),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x06000000),
-            blurRadius: 4,
-            offset: Offset(0, 1),
-          ),
-        ],
-      ),
+    final scheme = Theme.of(context).colorScheme;
+    return AppCard(
+      elevation: AppCardElevation.soft,
+      padding: const EdgeInsets.all(Dimensions.spaceMd),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -680,35 +602,36 @@ class _LabReferralViewState extends State<LabReferralView> {
                             style: AppTextStyles.label.copyWith(
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
+                              color: scheme.onSurface,
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: Dimensions.spaceSm),
                         LabReferralStatusPill(status: referral.status),
                       ],
                     ),
                     const SizedBox(height: 2),
                     Text(
                       referral.folderNumber,
-                      style: AppTextStyles.caption.copyWith(
-                        fontSize: 12,
-                        color: AppColors.textSecondary,
+                      style: AppTextStyles.tabular(
+                        AppTextStyles.caption.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: Dimensions.spaceSm),
               // 3-dots action menu button
               _buildActionMenu(context, referral),
             ],
           ),
 
           const SizedBox(height: 12),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           const SizedBox(height: 10),
 
           // Detail Rows
@@ -729,19 +652,17 @@ class _LabReferralViewState extends State<LabReferralView> {
         Text(
           label,
           style: AppTextStyles.caption.copyWith(
-            fontSize: 12,
             color: AppColors.textSecondary,
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: Dimensions.spaceSm),
         Expanded(
           child: Text(
             value,
             textAlign: TextAlign.end,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.body.copyWith(
-              fontSize: 12,
+            style: AppTextStyles.caption.copyWith(
               fontWeight: FontWeight.w600,
               color: AppColors.textPrimary,
             ),
@@ -753,63 +674,49 @@ class _LabReferralViewState extends State<LabReferralView> {
 
   // ── 3-Dots Action Menu (View Detail, Record Sample, Patient Lab Information)
   Widget _buildActionMenu(BuildContext context, LabReferralModel referral) {
-    return Theme(
-      data: Theme.of(context).copyWith(
-        hoverColor: Colors.transparent,
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        focusColor: Colors.transparent,
-        splashFactory: NoSplash.splashFactory,
-        popupMenuTheme: const PopupMenuThemeData(
-          color: Colors.white,
-          elevation: 6,
-          shadowColor: Color(0x1F000000),
-          surfaceTintColor: Colors.transparent,
-        ),
+    final scheme = Theme.of(context).colorScheme;
+    return PopupMenuButton<String>(
+      tooltip: 'Actions',
+      position: PopupMenuPosition.under,
+      offset: const Offset(0, 4),
+      padding: EdgeInsets.zero,
+      color: scheme.surface,
+      elevation: 6,
+      shadowColor: AppColors.shadowMenu,
+      surfaceTintColor: Colors.transparent,
+      clipBehavior: Clip.antiAlias,
+      constraints: const BoxConstraints.tightFor(width: 212),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Dimensions.radiusControl),
+        side: BorderSide(color: scheme.outline),
       ),
-      child: PopupMenuButton<String>(
-        tooltip: 'Actions',
-        position: PopupMenuPosition.under,
-        offset: const Offset(0, 4),
-        padding: EdgeInsets.zero,
-        color: Colors.white,
-        elevation: 6,
-        shadowColor: const Color(0x1F000000),
-        surfaceTintColor: Colors.transparent,
-        clipBehavior: Clip.antiAlias,
-        constraints: const BoxConstraints.tightFor(width: 212),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-          side: const BorderSide(color: AppColors.borderDefault),
+      onSelected: (val) {
+        if (val == 'view_detail') {
+          controller.onViewDetail(context, referral);
+        } else if (val == 'record_sample') {
+          controller.onRecordSample(context, referral);
+        } else if (val == 'patient_lab_info') {
+          controller.onPatientLabInfo(context, referral);
+        }
+      },
+      itemBuilder: (context) => [
+        const AppActionMenuItem<String>(
+          value: 'view_detail',
+          label: 'View Detail',
+          alignment: Alignment.center,
         ),
-        onSelected: (val) {
-          if (val == 'view_detail') {
-            controller.onViewDetail(context, referral);
-          } else if (val == 'record_sample') {
-            controller.onRecordSample(context, referral);
-          } else if (val == 'patient_lab_info') {
-            controller.onPatientLabInfo(context, referral);
-          }
-        },
-        itemBuilder: (context) => [
-          const AppActionMenuItem<String>(
-            value: 'view_detail',
-            label: 'View Detail',
-            alignment: Alignment.center,
-          ),
-          const AppActionMenuItem<String>(
-            value: 'record_sample',
-            label: 'Record Sample',
-            alignment: Alignment.center,
-          ),
-          const AppActionMenuItem<String>(
-            value: 'patient_lab_info',
-            label: 'Patient Lab Information',
-            alignment: Alignment.center,
-          ),
-        ],
-        child: const AppActionsBoxButton(icon: AppIcons.rowMenu),
-      ),
+        const AppActionMenuItem<String>(
+          value: 'record_sample',
+          label: 'Record Sample',
+          alignment: Alignment.center,
+        ),
+        const AppActionMenuItem<String>(
+          value: 'patient_lab_info',
+          label: 'Patient Lab Information',
+          alignment: Alignment.center,
+        ),
+      ],
+      child: const AppActionsBoxButton(icon: AppIcons.rowMenu),
     );
   }
 
@@ -903,30 +810,10 @@ class _LabReferralViewState extends State<LabReferralView> {
 
   // ── Search Empty State (No referrals match your search) ─────────────────────
   Widget _buildSearchEmptyState(BuildContext context, {required bool isDesktop}) {
-    final buttonChild = Material(
-      color: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        side: const BorderSide(color: AppColors.borderDefault),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        onTap: _clearSearch,
-        child: Container(
-          height: 48,
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          alignment: Alignment.center,
-          child: const Text(
-            'Clear search',
-            style: TextStyle(
-              fontFamily: AppTextStyles.bodyFamily,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: AppColors.brandPrimary,
-            ),
-          ),
-        ),
-      ),
+    final buttonChild = AppButton.secondary(
+      label: 'Clear search',
+      onPressed: _clearSearch,
+      expand: true,
     );
 
     return Padding(
@@ -1292,11 +1179,14 @@ class _ReferralUpdatedBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimensions.spaceMd,
+        vertical: Dimensions.controlY,
+      ),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0FDF4),
+        color: AppColors.feedbackSuccessTint,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        border: Border.all(color: const Color(0xFFDCFCE7)),
+        border: Border.all(color: AppColors.statusResultReceivedTint),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1304,34 +1194,29 @@ class _ReferralUpdatedBanner extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.only(top: 2),
             child: Icon(
-              Icons.check,
-              size: 18,
-              color: Color(0xFF16A34A),
+              AppIcons.check,
+              size: Dimensions.iconSize,
+              color: AppColors.syncSynced,
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: Dimensions.controlY),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
+                Text(
                   'Referral updated',
-                  style: TextStyle(
-                    fontFamily: AppTextStyles.bodyFamily,
-                    fontSize: 14,
+                  style: AppTextStyles.label.copyWith(
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF15803D),
+                    color: AppColors.feedbackSuccess,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   notice.message,
-                  style: const TextStyle(
-                    fontFamily: AppTextStyles.bodyFamily,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w400,
-                    color: Color(0xFF166534),
+                  style: AppTextStyles.bodySmall.copyWith(
+                    color: AppColors.feedbackSuccess,
                   ),
                 ),
               ],

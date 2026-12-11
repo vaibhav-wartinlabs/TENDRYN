@@ -38,4 +38,11 @@ abstract class AppRoutes {
   static const labReferral = '/lab-referral';
   static const labReferralDetails = '/lab-referral-details';
   static const patientLabInfo = '/patient-lab-info';
+  static const dispensing = '/dispensing';
+  static const prescriptionDetails = '/prescription-details';
+  static const stockCheck = '/stock-check';
+  static const dispensingReview = '/dispensing-review';
+  static const dispensingCompleted = '/dispensing-completed';
+  static const pharmacyStock = '/pharmacy-stock';
+  static const pharmacySuppliers = '/pharmacy-suppliers';
 }

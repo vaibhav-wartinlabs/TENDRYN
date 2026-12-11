@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tendryn/core/constants/dimensions.dart';
 import 'package:tendryn/core/theme/app_colors.dart';
-import 'package:tendryn/core/theme/app_icons.dart';
 import 'package:tendryn/core/theme/app_text_styles.dart';
 import 'package:tendryn/features/dashboard/models/dashboard_model.dart';
 import 'package:tendryn/features/vitals_triage/controllers/vitals_triage_controller.dart';
 import 'package:tendryn/features/vitals_triage/models/vitals_triage_model.dart';
 import 'package:tendryn/widgets/common/app_action_menu.dart';
-import 'package:tendryn/widgets/common/app_search_field.dart';
+import 'package:tendryn/widgets/common/app_search_toolbar.dart';
 
 // ----------------------------------------------------------------- Badges
 
@@ -22,28 +21,28 @@ class VitalsTriageStatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (bgColor, textColor, border) = switch (status) {
       VitalsTriageStatus.waiting => (
-          const Color(0xFFFFF7ED),
-          const Color(0xFFC25E00),
+          AppColors.feedbackWarningTint,
+          AppColors.feedbackWarningStrong,
           null,
         ),
       VitalsTriageStatus.waitingForDoctor => (
-          const Color(0xFFE6F4F2),
-          const Color(0xFF006970),
+          AppColors.brandTint,
+          AppColors.brandPrimary,
           null,
         ),
       VitalsTriageStatus.withDoctor => (
-          const Color(0xFFEFF6FF),
-          const Color(0xFF2563EB),
+          AppColors.feedbackInfoTint,
+          AppColors.syncSyncing,
           null,
         ),
       VitalsTriageStatus.payment => (
-          const Color(0xFFF8FAFC),
-          const Color(0xFF475569),
-          Border.all(color: const Color(0xFFDDE7E5), width: 1),
+          AppColors.surfaceMuted,
+          AppColors.textSecondary,
+          Border.all(color: AppColors.borderDefault, width: 1),
         ),
       VitalsTriageStatus.done => (
-          const Color(0xFFECFDF5),
-          const Color(0xFF059669),
+          AppColors.feedbackSuccessTint,
+          AppColors.feedbackSuccess,
           null,
         ),
     };
@@ -52,7 +51,7 @@ class VitalsTriageStatusBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(Dimensions.radiusPill),
         border: border,
       ),
       child: Text(
@@ -78,18 +77,18 @@ class VitalsTriagePriorityTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (dotColor, label) = switch (priority) {
-      QueuePriority.routine => (const Color(0xFF10B981), 'Routine'),
-      QueuePriority.urgent => (const Color(0xFFF59E0B), 'Urgent'),
-      QueuePriority.emergency => (const Color(0xFFEF4444), 'Emergency'),
+      QueuePriority.routine => (AppColors.triageGreen, 'Routine'),
+      QueuePriority.urgent => (AppColors.priorityUrgent, 'Urgent'),
+      QueuePriority.emergency => (AppColors.priorityEmergency, 'Emergency'),
     };
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        color: AppColors.backgroundSurface,
+        borderRadius: BorderRadius.circular(Dimensions.radiusPill),
         border: Border.all(
-          color: const Color(0xFFE2E8F0),
+          color: AppColors.borderDefault,
           width: 1,
         ),
       ),
@@ -111,7 +110,7 @@ class VitalsTriagePriorityTag extends StatelessWidget {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF1A1C1E),
+              color: AppColors.textPrimary,
             ),
           ),
         ],
@@ -137,29 +136,11 @@ class VitalsTriageActionMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.find<VitalsTriageController>();
 
-    return Theme(
-      data: Theme.of(context).copyWith(
-        hoverColor: Colors.transparent,
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        focusColor: Colors.transparent,
-        splashFactory: NoSplash.splashFactory,
-        popupMenuTheme: const PopupMenuThemeData(
-          color: Colors.white,
-          elevation: 6,
-          shadowColor: Color(0x1F000000),
-          surfaceTintColor: Colors.transparent,
-        ),
-      ),
-      child: PopupMenuButton<String>(
+    return PopupMenuButton<String>(
         tooltip: 'Actions for ${entry.patientName}',
         position: PopupMenuPosition.under,
         offset: const Offset(0, 4),
         padding: EdgeInsets.zero,
-        color: Colors.white,
-        elevation: 6,
-        shadowColor: const Color(0x1F000000),
-        surfaceTintColor: Colors.transparent,
         clipBehavior: Clip.antiAlias,
         constraints: const BoxConstraints.tightFor(width: 212),
         shape: RoundedRectangleBorder(
@@ -188,8 +169,7 @@ class VitalsTriageActionMenu extends StatelessWidget {
         child: const AppActionsBoxButton(
           icon: Icons.more_vert,
         ),
-      ),
-    );
+      );
   }
 }
 
@@ -233,7 +213,7 @@ class VitalsTriageCard extends StatelessWidget {
                         fontFamily: AppTextStyles.headingFamily,
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF1A1C1E),
+                        color: AppColors.textPrimary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -244,7 +224,7 @@ class VitalsTriageCard extends StatelessWidget {
                       style: const TextStyle(
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 13,
-                        color: Color(0xFF535F69),
+                        color: AppColors.textSecondary,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -273,7 +253,7 @@ class VitalsTriageCard extends StatelessWidget {
                   fontFamily: AppTextStyles.headingFamily,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF1A1C1E),
+                  color: AppColors.textPrimary,
                 ),
               ),
               Row(
@@ -284,7 +264,7 @@ class VitalsTriageCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppTextStyles.bodyFamily,
                       fontSize: 13,
-                      color: Color(0xFF535F69),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                   Text(
@@ -293,7 +273,7 @@ class VitalsTriageCard extends StatelessWidget {
                       fontFamily: AppTextStyles.bodyFamily,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF1A1C1E),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                 ],
@@ -310,7 +290,7 @@ class VitalsTriageCard extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: AppTextStyles.bodyFamily,
                   fontSize: 13,
-                  color: Color(0xFF535F69),
+                  color: AppColors.textSecondary,
                 ),
               ),
               const SizedBox(width: 8),
@@ -322,7 +302,7 @@ class VitalsTriageCard extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF1A1C1E),
+                    color: AppColors.textPrimary,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -381,7 +361,7 @@ class VitalsTriageTable extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF535F69),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -393,7 +373,7 @@ class VitalsTriageTable extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF535F69),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -405,7 +385,7 @@ class VitalsTriageTable extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF535F69),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -417,7 +397,7 @@ class VitalsTriageTable extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF535F69),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -429,7 +409,7 @@ class VitalsTriageTable extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF535F69),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -441,7 +421,7 @@ class VitalsTriageTable extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF535F69),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -454,7 +434,7 @@ class VitalsTriageTable extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF535F69),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -497,7 +477,7 @@ class _VitalsTriageTableRow extends StatelessWidget {
                   fontFamily: AppTextStyles.headingFamily,
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF1A1C1E),
+                  color: AppColors.textPrimary,
                 ),
               ),
             ),
@@ -514,7 +494,7 @@ class _VitalsTriageTableRow extends StatelessWidget {
                       fontFamily: AppTextStyles.headingFamily,
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF1A1C1E),
+                      color: AppColors.textPrimary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -525,7 +505,7 @@ class _VitalsTriageTableRow extends StatelessWidget {
                     style: const TextStyle(
                       fontFamily: AppTextStyles.bodyFamily,
                       fontSize: 12,
-                      color: Color(0xFF535F69),
+                      color: AppColors.textSecondary,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -541,7 +521,7 @@ class _VitalsTriageTableRow extends StatelessWidget {
                 style: const TextStyle(
                   fontFamily: AppTextStyles.bodyFamily,
                   fontSize: 14,
-                  color: Color(0xFF1A1C1E),
+                  color: AppColors.textPrimary,
                 ),
               ),
             ),
@@ -553,7 +533,7 @@ class _VitalsTriageTableRow extends StatelessWidget {
                 style: const TextStyle(
                   fontFamily: AppTextStyles.bodyFamily,
                   fontSize: 14,
-                  color: Color(0xFF1A1C1E),
+                  color: AppColors.textPrimary,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -604,35 +584,10 @@ class VitalsTriageSearchToolbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Row(
-      children: [
-        Expanded(
-          child: AppSearchField(
-            hint: hint,
-            onChanged: onChanged,
-            hintStyle: AppTextStyles.label.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Container(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            color: scheme.surface,
-            borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-            border: Border.all(
-              color: scheme.outline,
-              width: Dimensions.strokeDivider,
-            ),
-          ),
-          child: Center(
-            child: Icon(AppIcons.filter, size: 22, color: scheme.primary),
-          ),
-        ),
-      ],
+    return AppSearchToolbar(
+      hint: hint,
+      onChanged: onChanged,
+      showFilter: true,
     );
   }
 }

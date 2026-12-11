@@ -16,6 +16,8 @@ import 'package:tendryn/features/lab_results/views/patient_lab_info_view.dart';
 import 'package:tendryn/features/lab_results/widgets/lab_result_drawer.dart';
 import 'package:tendryn/routes/app_navigation.dart';
 import 'package:tendryn/routes/app_routes.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
+import 'package:tendryn/widgets/common/app_page_header.dart';
 import 'package:tendryn/widgets/common/app_shell.dart';
 
 class LabResultDetailsView extends GetView<LabResultDetailsController> {
@@ -281,7 +283,7 @@ class _TabletView extends GetView<LabResultDetailsController> {
           border: Border(top: BorderSide(color: AppColors.borderDefault)),
           boxShadow: [
             BoxShadow(
-              color: Color(0x0A000000),
+              color: AppColors.shadowSubtle,
               blurRadius: 10,
               offset: Offset(0, -2),
             ),
@@ -402,7 +404,7 @@ class _MobileView extends GetView<LabResultDetailsController> {
           border: Border(top: BorderSide(color: AppColors.borderDefault)),
           boxShadow: [
             BoxShadow(
-              color: Color(0x0A000000),
+              color: AppColors.shadowSubtle,
               blurRadius: 10,
               offset: Offset(0, -2),
             ),
@@ -516,35 +518,11 @@ class _DesktopPageHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Lab Result Details',
-                style: AppTextStyles.h2.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 26,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                "Review the patient's laboratory report and related clinical information.",
-                style: AppTextStyles.body.copyWith(
-                  color: AppColors.textSecondary,
-                  fontSize: 14,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 16),
-        _ViewPatientProfileButton(onPressed: onViewProfile),
-      ],
+    return AppPageHeader(
+      title: 'Lab Result Details',
+      subtitle:
+          "Review the patient's laboratory report and related clinical information.",
+      trailing: _ViewPatientProfileButton(onPressed: onViewProfile),
     );
   }
 }
@@ -560,27 +538,10 @@ class _ViewPatientProfileButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
+    return AppButton.primary(
+      label: 'View Patient Profile',
       onPressed: onPressed,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.brandPrimary,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        minimumSize: Size(isFullWidth ? double.infinity : 0, 50),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      ),
-      child: const Text(
-        'View Patient Profile',
-        style: TextStyle(
-          fontFamily: AppTextStyles.bodyFamily,
-          fontSize: 15,
-          fontWeight: FontWeight.w600,
-          color: Colors.white,
-        ),
-      ),
+      expand: isFullWidth,
     );
   }
 }
@@ -679,7 +640,7 @@ class _DoctorReviewCard extends StatelessWidget {
       trailing: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
-          color: isAwaiting ? const Color(0xFFFFF4E5) : const Color(0xFFECFDF3),
+          color: isAwaiting ? AppColors.feedbackWarningTint : AppColors.feedbackSuccessTint,
           borderRadius: BorderRadius.circular(Dimensions.radiusPill),
         ),
         child: Text(
@@ -688,7 +649,7 @@ class _DoctorReviewCard extends StatelessWidget {
             fontFamily: AppTextStyles.bodyFamily,
             fontSize: 12,
             fontWeight: FontWeight.w600,
-            color: isAwaiting ? const Color(0xFFD97706) : const Color(0xFF15803D),
+            color: isAwaiting ? AppColors.priorityUrgent : AppColors.feedbackSuccess,
           ),
         ),
       ),
@@ -707,29 +668,10 @@ class _DoctorReviewCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            height: 44,
-            child: OutlinedButton(
-              onPressed: onRecordReview,
-              style: OutlinedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: AppColors.brandPrimary,
-                side: const BorderSide(color: AppColors.borderDefault),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-                ),
-              ),
-              child: Text(
-                isAwaiting ? 'Record Review' : 'Update Review',
-                style: const TextStyle(
-                  fontFamily: AppTextStyles.bodyFamily,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.brandPrimary,
-                ),
-              ),
-            ),
+          AppButton.secondary(
+            label: isAwaiting ? 'Record Review' : 'Update Review',
+            onPressed: onRecordReview,
+            expand: true,
           ),
         ],
       ),
@@ -868,7 +810,7 @@ class _ResultDocumentCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: AppColors.statusCancelledTint,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
         border: Border.all(color: AppColors.errorAlertBorder),
       ),
@@ -892,7 +834,7 @@ class _ResultDocumentCard extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 13,
                     height: 1.4,
-                    color: Color(0xFF4B5563),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -919,37 +861,16 @@ class _ResultDocumentCard extends StatelessWidget {
                           fontFamily: AppTextStyles.bodyFamily,
                           fontSize: 13,
                           height: 1.4,
-                          color: Color(0xFF4B5563),
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(width: 16),
-                OutlinedButton(
+                AppButton.secondary(
+                  label: 'Try again',
                   onPressed: onRetryLoad ?? () {},
-                  style: OutlinedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: AppColors.brandPrimary,
-                    side: const BorderSide(color: AppColors.borderDefault),
-                    shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(Dimensions.radiusControl),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 10,
-                    ),
-                  ),
-                  child: const Text(
-                    'Try again',
-                    style: TextStyle(
-                      fontFamily: AppTextStyles.bodyFamily,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.brandPrimary,
-                    ),
-                  ),
                 ),
               ],
             ),
@@ -964,7 +885,7 @@ class _ResultDocumentCard extends StatelessWidget {
       width: double.infinity,
       height: 380,
       decoration: BoxDecoration(
-        color: const Color(0xFFF4F7F6),
+        color: AppColors.gridHeader,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
       ),
       child: Center(
@@ -994,7 +915,7 @@ class _ResultDocumentCard extends StatelessWidget {
                     Icon(
                       isPdf ? Icons.description_outlined : Icons.image_outlined,
                       size: 20,
-                      color: const Color(0xFF6B7280),
+                      color: AppColors.textSecondary,
                     ),
                     const SizedBox(width: 4),
                     Text(
@@ -1003,7 +924,7 @@ class _ResultDocumentCard extends StatelessWidget {
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF374151),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ],
@@ -1066,9 +987,9 @@ class _ResultDocumentCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFFEF9EE),
+              color: AppColors.statusRescheduledTint,
               borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              border: Border.all(color: const Color(0xFFF5D58A)),
+              border: Border.all(color: AppColors.warningAlertBorder),
             ),
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1079,7 +1000,7 @@ class _ResultDocumentCard extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF92400E),
+                    color: AppColors.feedbackWarning,
                   ),
                 ),
                 SizedBox(height: 4),
@@ -1089,7 +1010,7 @@ class _ResultDocumentCard extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 13,
                     height: 1.4,
-                    color: Color(0xFF4B5563),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -1138,7 +1059,7 @@ class _AttachmentThumbnail extends StatelessWidget {
               width: 62,
               height: 52,
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F4),
+                color: AppColors.surfaceSubtle,
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Center(
@@ -1148,7 +1069,7 @@ class _AttachmentThumbnail extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF4B5563),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -1309,9 +1230,9 @@ class NoDocumentAttachedCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFFEF9EE),
+              color: AppColors.statusRescheduledTint,
               borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              border: Border.all(color: const Color(0xFFF5D58A)),
+              border: Border.all(color: AppColors.warningAlertBorder),
             ),
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1322,7 +1243,7 @@ class NoDocumentAttachedCard extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF92400E),
+                    color: AppColors.feedbackWarning,
                   ),
                 ),
                 SizedBox(height: 4),
@@ -1332,7 +1253,7 @@ class NoDocumentAttachedCard extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 13,
                     height: 1.4,
-                    color: Color(0xFF4B5563),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -1418,7 +1339,7 @@ class DocumentLoadErrorCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFFEF2F2),
+              color: AppColors.statusCancelledTint,
               borderRadius: BorderRadius.circular(Dimensions.radiusControl),
               border: Border.all(color: AppColors.errorAlertBorder),
             ),
@@ -1442,7 +1363,7 @@ class DocumentLoadErrorCard extends StatelessWidget {
                           fontFamily: AppTextStyles.bodyFamily,
                           fontSize: 13,
                           height: 1.4,
-                          color: Color(0xFF4B5563),
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ],
@@ -1469,38 +1390,16 @@ class DocumentLoadErrorCard extends StatelessWidget {
                                 fontFamily: AppTextStyles.bodyFamily,
                                 fontSize: 13,
                                 height: 1.4,
-                                color: Color(0xFF4B5563),
+                                color: AppColors.textSecondary,
                               ),
                             ),
                           ],
                         ),
                       ),
                       const SizedBox(width: 16),
-                      OutlinedButton(
+                      AppButton.secondary(
+                        label: 'Try again',
                         onPressed: onRetry,
-                        style: OutlinedButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          foregroundColor: AppColors.brandPrimary,
-                          side: const BorderSide(color: AppColors.borderDefault),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              Dimensions.radiusControl,
-                            ),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 10,
-                          ),
-                        ),
-                        child: const Text(
-                          'Try again',
-                          style: TextStyle(
-                            fontFamily: AppTextStyles.bodyFamily,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.brandPrimary,
-                          ),
-                        ),
                       ),
                     ],
                   ),
@@ -1636,91 +1535,88 @@ class _LabStaffDesktopView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundApp,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Dimensions.pageMarginDesktop,
-          vertical: 24,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _LabStaffBackPill(onTap: onClose),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Lab Result Details',
-                        style: AppTextStyles.h2.copyWith(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'View the uploaded laboratory document and its referral details.',
-                        style: AppTextStyles.body.copyWith(
-                          fontSize: 14,
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
+    final content = SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimensions.pageMarginDesktop,
+        vertical: 24,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _LabStaffBackPill(onTap: onClose),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _ViewPatientLabInfoButton(
-                      onPressed: () => openPatientLabInfoPage(
-                        context,
-                        referral: referral,
-                        activeSidebarRoute: AppRoutes.labResults,
-                        backLabel: 'Back to Result Details',
-                        preferResultState: true,
+                    Text(
+                      'Lab Result Details',
+                      style: AppTextStyles.h1.copyWith(
+                        color: AppColors.textPrimary,
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    _ViewRelatedReferralButton(
-                      onPressed: () => openLabReferralDetailsPage(
-                        context,
-                        referral: referral,
-                        preferResultState: true,
+                    const SizedBox(height: 4),
+                    Text(
+                      'View the uploaded laboratory document and its referral details.',
+                      style: AppTextStyles.body.copyWith(
+                        fontSize: 14,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ],
                 ),
-              ],
-            ),
-            const SizedBox(height: 20),
-            _LabStaffPatientBanner(referral: referral, isMobile: false),
-            const SizedBox(height: 20),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  flex: 5,
-                  child: _LabStaffResultInfoCard(referral: referral),
-                ),
-                const SizedBox(width: 20),
-                Expanded(
-                  flex: 6,
-                  child: _LabStaffResultDocumentCard(referral: referral),
-                ),
-              ],
-            ),
-          ],
-        ),
+              ),
+              const SizedBox(width: 16),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _ViewPatientLabInfoButton(
+                    onPressed: () => openPatientLabInfoPage(
+                      context,
+                      referral: referral,
+                      activeSidebarRoute: AppRoutes.labResults,
+                      backLabel: 'Back to Result Details',
+                      preferResultState: true,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  _ViewRelatedReferralButton(
+                    onPressed: () => openLabReferralDetailsPage(
+                      context,
+                      referral: referral,
+                      preferResultState: true,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          _LabStaffPatientBanner(referral: referral, isMobile: false),
+          const SizedBox(height: 20),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 5,
+                child: _LabStaffResultInfoCard(referral: referral),
+              ),
+              const SizedBox(width: 20),
+              Expanded(
+                flex: 6,
+                child: _LabStaffResultDocumentCard(referral: referral),
+              ),
+            ],
+          ),
+        ],
       ),
     );
+    if (Scaffold.maybeOf(context) != null) return content;
+    return Scaffold(backgroundColor: AppColors.backgroundApp, body: content);
   }
 }
 
@@ -1955,7 +1851,7 @@ class _LabStaffBackPill extends StatelessWidget {
       button: true,
       label: 'Back to Result',
       child: Material(
-        color: const Color(0xFFE8F6F3),
+        color: AppColors.brandTint,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
         child: InkWell(
           borderRadius: BorderRadius.circular(Dimensions.radiusControl),
@@ -2001,24 +1897,10 @@ class _ViewPatientLabInfoButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
+    return AppButton.secondary(
+      label: 'View Patient Lab Information',
       onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        minimumSize: Size(0, height),
-        backgroundColor: Colors.white,
-        foregroundColor: AppColors.textPrimary,
-        side: const BorderSide(color: AppColors.borderDefault),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        textStyle: const TextStyle(
-          fontFamily: AppTextStyles.bodyFamily,
-          fontSize: 13.5,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      child: const Text('View Patient Lab Information'),
+      height: height,
     );
   }
 }
@@ -2034,24 +1916,10 @@ class _ViewRelatedReferralButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
+    return AppButton.primary(
+      label: 'View Related Referral',
       onPressed: onPressed,
-      style: ElevatedButton.styleFrom(
-        minimumSize: Size(0, height),
-        backgroundColor: AppColors.brandPrimary,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-        textStyle: const TextStyle(
-          fontFamily: AppTextStyles.bodyFamily,
-          fontSize: 13.5,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      child: const Text('View Related Referral'),
+      height: height,
     );
   }
 }
@@ -2091,7 +1959,7 @@ class _LabStaffPatientBanner extends StatelessWidget {
               height: isMobile ? 42 : 46,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: const Color(0xFFE8F6F3),
+                color: AppColors.brandTint,
                 borderRadius: isMobile
                     ? BorderRadius.circular(10)
                     : BorderRadius.circular(Dimensions.radiusPill),
@@ -2169,25 +2037,25 @@ class _LabStaffResultInfoCard extends StatelessWidget {
       child: Column(
         children: [
           _InfoDividerRow(label: 'Patient', value: referral.patientName),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _InfoDividerRow(label: 'Patient ID', value: referral.folderNumber),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _InfoDividerRow(
             label: 'Requested test',
             value: referral.testsRequested,
           ),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _InfoDividerRow(
             label: 'Requesting doctor',
             value: referral.requestedBy,
           ),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _InfoDividerRow(label: 'Referral date', value: referral.referralDate),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _InfoDividerRow(label: 'Result received', value: receivedText),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _InfoDividerRow(label: 'Uploaded by', value: uploadedByText),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 11),
             child: Row(
@@ -2210,7 +2078,7 @@ class _LabStaffResultInfoCard extends StatelessWidget {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: AppColors.surfaceSubtle,
                         borderRadius: BorderRadius.circular(
                           Dimensions.radiusPill,
                         ),
@@ -2221,7 +2089,7 @@ class _LabStaffResultInfoCard extends StatelessWidget {
                           fontFamily: AppTextStyles.bodyFamily,
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF475569),
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ),
@@ -2235,7 +2103,7 @@ class _LabStaffResultInfoCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
-              color: const Color(0xFFF0F4FF),
+              color: AppColors.statusAwaitingTint,
               borderRadius: BorderRadius.circular(Dimensions.radiusControl),
             ),
             child: const Text(
@@ -2244,7 +2112,7 @@ class _LabStaffResultInfoCard extends StatelessWidget {
                 fontFamily: AppTextStyles.bodyFamily,
                 fontSize: 12.5,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF1D4ED8),
+                color: AppColors.feedbackInfo,
                 height: 1.4,
               ),
             ),
@@ -2504,7 +2372,7 @@ class _LabStaffResultDocumentCardState
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE8F6F3),
+                      color: AppColors.brandTint,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
@@ -2555,10 +2423,10 @@ class _LabStaffResultDocumentCardState
     final hasError = _validationError != null;
     final borderColor = hasError
         ? AppColors.fieldErrorBorder
-        : const Color(0xFFCBD5E1);
+        : AppColors.borderDefault;
     final dropzoneBg = hasError
-        ? const Color(0xFFFEF2F2)
-        : const Color(0xFFF8FAFA);
+        ? AppColors.statusCancelledTint
+        : AppColors.surfaceMuted;
 
     return _DetailsCardContainer(
       title: 'Result document',
@@ -2574,7 +2442,7 @@ class _LabStaffResultDocumentCardState
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
-                color: const Color(0xFFF0F4FF),
+                color: AppColors.statusAwaitingTint,
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Row(
@@ -2586,7 +2454,7 @@ class _LabStaffResultDocumentCardState
                       child: Icon(
                         Icons.check_rounded,
                         size: 16,
-                        color: Color(0xFF4F46E5),
+                        color: AppColors.statusAwaitingText,
                       ),
                     ),
                   ),
@@ -2598,7 +2466,7 @@ class _LabStaffResultDocumentCardState
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 12.5,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF1D4ED8),
+                        color: AppColors.feedbackInfo,
                         height: 1.4,
                       ),
                     ),
@@ -2630,7 +2498,7 @@ class _LabStaffResultDocumentCardState
                         width: 44,
                         height: 44,
                         decoration: const BoxDecoration(
-                          color: Color(0xFFE8F6F3),
+                          color: AppColors.brandTint,
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
@@ -2660,30 +2528,9 @@ class _LabStaffResultDocumentCardState
                       ),
                     ),
                     const SizedBox(height: 16),
-                    OutlinedButton(
+                    AppButton.secondary(
+                      label: 'Choose File',
                       onPressed: _pickFile,
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(140, 44),
-                        backgroundColor: Colors.white,
-                        foregroundColor: AppColors.brandPrimary,
-                        side: const BorderSide(color: AppColors.borderDefault),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(
-                            Dimensions.radiusControl,
-                          ),
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 10,
-                        ),
-                      ),
-                      child: const Text(
-                        'Choose File',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
                     ),
                   ],
                 ),
@@ -2714,26 +2561,10 @@ class _LabStaffResultDocumentCardState
             ),
           ],
           const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: _handleSavePdf,
-              style: FilledButton.styleFrom(
-                minimumSize: const Size(0, Dimensions.buttonMinHeight),
-                backgroundColor: AppColors.brandPrimary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-                ),
-              ),
-              child: const Text(
-                'Upload Result',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-            ),
+          AppButton.primary(
+            label: 'Upload Result',
+            onPressed: _handleSavePdf,
+            expand: true,
           ),
         ],
       ),
@@ -2758,7 +2589,7 @@ class _LabStaffResultDocumentCardState
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: const Color(0xFFE8F6F3),
+                color: AppColors.brandTint,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(
@@ -2822,7 +2653,7 @@ class _LabStaffResultDocumentCardState
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF6F9F8),
+        color: AppColors.backgroundApp,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
         border: Border.all(color: AppColors.borderDefault),
       ),
@@ -2834,7 +2665,7 @@ class _LabStaffResultDocumentCardState
           borderRadius: BorderRadius.circular(6),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x0D000000),
+              color: AppColors.shadowSubtle,
               blurRadius: 8,
               offset: Offset(0, 2),
             ),
@@ -2863,7 +2694,7 @@ class _LabStaffResultDocumentCardState
                     child: Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE2EBE9),
+                        color: AppColors.borderDefault,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),

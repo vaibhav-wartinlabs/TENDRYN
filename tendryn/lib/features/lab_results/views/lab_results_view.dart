@@ -14,6 +14,9 @@ import 'package:tendryn/features/lab_results/views/lab_result_details_view.dart'
 import 'package:tendryn/features/lab_results/widgets/lab_result_drawer.dart';
 import 'package:tendryn/features/lab_results/widgets/lab_result_status_pill.dart';
 import 'package:tendryn/widgets/common/app_action_menu.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
+import 'package:tendryn/widgets/common/app_page_header.dart';
+import 'package:tendryn/widgets/common/app_search_toolbar.dart';
 
 class LabResultsView extends StatefulWidget {
   const LabResultsView({super.key});
@@ -63,50 +66,61 @@ class _LabResultsViewState extends State<LabResultsView> {
 
     return Obx(() {
       final isReferralsTab = controller.selectedTab.value == 1;
+      final scrollBody = SingleChildScrollView(
+        padding: EdgeInsets.symmetric(
+          horizontal: horizontalPadding,
+          vertical: Dimensions.pageSectionGap,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Page Header
+            _buildPageHeader(context),
+            const SizedBox(height: Dimensions.spaceLg),
+
+            // Segmented Tab Bar: Lab Results vs Lab Referrals
+            _buildSegmentedTabs(),
+            const SizedBox(height: Dimensions.sectionContentGap),
+
+            // Search & Filter Toolbar
+            _buildSearchAndFilterBar(context),
+            const SizedBox(height: Dimensions.sectionContentGap),
+
+            // Empty state vs Normal populated view:
+            if (hasNoLabResults)
+              (isDesktop
+                  ? _buildDesktopEmptyState(context)
+                  : _buildMobileTabletEmptyState(context))
+            else if (isReferralsTab)
+              (isDesktop
+                  ? _buildDesktopLabReferralsCard(context)
+                  : _buildMobileAndTabletReferralsContent(context))
+            else
+              (isDesktop
+                  ? _buildDesktopLabResultsCard(context)
+                  : _buildMobileAndTabletContent(context)),
+          ],
+        ),
+      );
+
+      if (Scaffold.maybeOf(context) != null) {
+        if (isMobile && isReferralsTab) {
+          return Column(
+            children: [
+              Expanded(child: scrollBody),
+              _buildMobileCreateReferralStickyBottom(context),
+            ],
+          );
+        }
+        return scrollBody;
+      }
 
       return Scaffold(
-        backgroundColor: AppColors.backgroundApp,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         bottomNavigationBar: (isMobile && isReferralsTab)
             ? _buildMobileCreateReferralStickyBottom(context)
             : null,
-        body: SafeArea(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
-              horizontal: horizontalPadding,
-              vertical: Dimensions.pageSectionGap,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Page Header
-                _buildPageHeader(context),
-                const SizedBox(height: 18),
-
-                // Segmented Tab Bar: Lab Results vs Lab Referrals
-                _buildSegmentedTabs(),
-                const SizedBox(height: 20),
-
-                // Search & Filter Toolbar
-                _buildSearchAndFilterBar(context),
-                const SizedBox(height: 20),
-
-                // Empty state vs Normal populated view:
-                if (hasNoLabResults)
-                  (isDesktop
-                      ? _buildDesktopEmptyState(context)
-                      : _buildMobileTabletEmptyState(context))
-                else if (isReferralsTab)
-                  (isDesktop
-                      ? _buildDesktopLabReferralsCard(context)
-                      : _buildMobileAndTabletReferralsContent(context))
-                else
-                  (isDesktop
-                      ? _buildDesktopLabResultsCard(context)
-                      : _buildMobileAndTabletContent(context)),
-              ],
-            ),
-          ),
-        ),
+        body: SafeArea(child: scrollBody),
       );
     });
   }
@@ -115,91 +129,35 @@ class _LabResultsViewState extends State<LabResultsView> {
     final isMobile = ResponsiveHelper.isMobile(context);
     final isReferralsTab = controller.selectedTab.value == 1;
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Lab Results',
-                style: AppTextStyles.h2.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Review patient test results and track lab referrals.',
-                style: AppTextStyles.body.copyWith(
-                  fontSize: 14,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ],
-          ),
-        ),
-        if (!isMobile && isReferralsTab) ...[
-          const SizedBox(width: 16),
-          _buildCreateReferralButton(context),
-        ],
-      ],
+    return AppPageHeader(
+      title: 'Lab Results',
+      subtitle: 'Review patient test results and track lab referrals.',
+      trailing: (!isMobile && isReferralsTab)
+          ? _buildCreateReferralButton(context)
+          : null,
     );
   }
 
   Widget _buildCreateReferralButton(BuildContext context) {
-    return ElevatedButton(
+    return AppButton.primary(
+      label: 'Create Lab Referral',
       onPressed: () => controller.onCreateReferral(context),
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.brandPrimary,
-        foregroundColor: Colors.white,
-        elevation: 0,
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        ),
-      ),
-      child: const Text(
-        'Create Lab Referral',
-        style: TextStyle(
-          fontFamily: AppTextStyles.bodyFamily,
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: Colors.white,
-        ),
-      ),
     );
   }
 
   Widget _buildMobileCreateReferralStickyBottom(BuildContext context) {
     return Container(
-      color: AppColors.backgroundApp,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-      child: SizedBox(
-        width: double.infinity,
-        height: 50,
-        child: ElevatedButton(
-          onPressed: () => controller.onCreateReferral(context),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.brandPrimary,
-            foregroundColor: Colors.white,
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-            ),
-          ),
-          child: const Text(
-            'Create Lab Referral',
-            style: TextStyle(
-              fontFamily: AppTextStyles.bodyFamily,
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Colors.white,
-            ),
-          ),
-        ),
+      color: Theme.of(context).scaffoldBackgroundColor,
+      padding: const EdgeInsets.fromLTRB(
+        Dimensions.pageMarginMobile,
+        Dimensions.spaceSm,
+        Dimensions.pageMarginMobile,
+        Dimensions.spaceMd,
+      ),
+      child: AppButton.primary(
+        label: 'Create Lab Referral',
+        onPressed: () => controller.onCreateReferral(context),
+        expand: true,
       ),
     );
   }
@@ -210,10 +168,10 @@ class _LabResultsViewState extends State<LabResultsView> {
       return Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: const Color(0xFFEDF6F5),
+          color: AppColors.brandTint,
           borderRadius: BorderRadius.circular(Dimensions.radiusControl),
         ),
-        padding: const EdgeInsets.all(4),
+        padding: const EdgeInsets.all(Dimensions.spaceXs),
         child: Row(
           children: [
             Expanded(
@@ -238,102 +196,58 @@ class _LabResultsViewState extends State<LabResultsView> {
 
   Widget _buildSearchAndFilterBar(BuildContext context) {
     final isMobile = ResponsiveHelper.isMobile(context);
-    return Row(
-      children: [
-        // Search Input Field
-        Expanded(
-          child: Container(
-            height: Dimensions.buttonMinHeight,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              border: Border.all(color: AppColors.borderDefault),
-            ),
-            child: TextField(
-              controller: controller.searchController,
-              onChanged: controller.onSearchChanged,
-              style: const TextStyle(
-                fontFamily: AppTextStyles.bodyFamily,
-                fontSize: 14,
-                color: AppColors.textPrimary,
-              ),
-              decoration: InputDecoration(
-                hintText: isMobile
-                    ? 'Search by patient name, folder no.'
-                    : 'Search by patient name, folder number or test',
-                hintStyle: const TextStyle(
-                  fontFamily: AppTextStyles.bodyFamily,
-                  color: AppColors.textDisabled,
-                  fontSize: 14,
-                ),
-                prefixIcon: const Icon(
-                  AppIcons.search,
-                  size: 18,
-                  color: AppColors.textDisabled,
-                ),
-                suffixIcon: Obx(() {
-                  if (controller.searchQuery.value.isEmpty) {
-                    return const SizedBox.shrink();
-                  }
-                  return IconButton(
-                    icon: const Icon(
-                      AppIcons.close,
-                      size: Dimensions.iconSize,
-                      color: AppColors.textDisabled,
-                    ),
-                    onPressed: () {
-                      controller.searchController.clear();
-                      controller.onSearchChanged('');
-                    },
-                  );
-                }),
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(vertical: 12),
-              ),
-            ),
+    final scheme = Theme.of(context).colorScheme;
+    return AppSearchToolbar(
+      controller: controller.searchController,
+      onChanged: controller.onSearchChanged,
+      hint: isMobile
+          ? 'Search by patient name, folder no.'
+          : 'Search by patient name, folder number or test',
+      suffixIcon: Obx(() {
+        if (controller.searchQuery.value.isEmpty) {
+          return const SizedBox.shrink();
+        }
+        return IconButton(
+          icon: const Icon(
+            AppIcons.close,
+            size: Dimensions.iconSize,
+            color: AppColors.textDisabled,
+          ),
+          onPressed: () {
+            controller.searchController.clear();
+            controller.onSearchChanged('');
+          },
+        );
+      }),
+      filterWidget: PopupMenuButton<String>(
+        tooltip: 'Filter records',
+        onSelected: controller.setFilter,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
+          side: BorderSide(color: scheme.outline),
+        ),
+        color: scheme.surface,
+        itemBuilder: (context) => [
+          const PopupMenuItem(
+            value: 'All',
+            child: Text('All statuses'),
+          ),
+          const PopupMenuItem(
+            value: 'Awaiting review',
+            child: Text('Awaiting review'),
+          ),
+          const PopupMenuItem(
+            value: 'Reviewed',
+            child: Text('Reviewed'),
+          ),
+        ],
+        child: Obx(
+          () => AppFilterButton(
+            isActive: controller.selectedFilter.value != 'All',
+            tooltip: 'Filter records',
           ),
         ),
-        const SizedBox(width: 12),
-
-        // Filter button
-        PopupMenuButton<String>(
-          tooltip: 'Filter records',
-          onSelected: controller.setFilter,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-            side: const BorderSide(color: AppColors.borderDefault),
-          ),
-          color: Colors.white,
-          itemBuilder: (context) => [
-            const PopupMenuItem(
-              value: 'All',
-              child: Text('All statuses'),
-            ),
-            const PopupMenuItem(
-              value: 'Awaiting review',
-              child: Text('Awaiting review'),
-            ),
-            const PopupMenuItem(
-              value: 'Reviewed',
-              child: Text('Reviewed'),
-            ),
-          ],
-          child: Container(
-            width: Dimensions.buttonMinHeight,
-            height: Dimensions.buttonMinHeight,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              border: Border.all(color: AppColors.borderDefault),
-            ),
-            child: const Icon(
-              AppIcons.filter,
-              size: Dimensions.iconSize,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 
@@ -2223,54 +2137,40 @@ class _LabActionMenu extends StatefulWidget {
 class _LabActionMenuState extends State<_LabActionMenu> {
   @override
   Widget build(BuildContext context) {
-    return Theme(
-      data: Theme.of(context).copyWith(
-        hoverColor: Colors.transparent,
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        focusColor: Colors.transparent,
-        splashFactory: NoSplash.splashFactory,
-        popupMenuTheme: const PopupMenuThemeData(
-          color: Colors.white,
-          elevation: 6,
-          shadowColor: Color(0x1F000000),
-          surfaceTintColor: Colors.transparent,
-        ),
+    final scheme = Theme.of(context).colorScheme;
+    return PopupMenuButton<String>(
+      tooltip: 'Actions',
+      elevation: 6,
+      shadowColor: AppColors.shadowMenu,
+      surfaceTintColor: Colors.transparent,
+      color: scheme.surface,
+      clipBehavior: Clip.antiAlias,
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints.tightFor(width: 196),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Dimensions.radiusControl),
+        side: BorderSide(color: scheme.outline),
       ),
-      child: PopupMenuButton<String>(
-        tooltip: 'Actions',
-        elevation: 6,
-        shadowColor: const Color(0x1F000000),
-        surfaceTintColor: Colors.transparent,
-        color: Colors.white,
-        clipBehavior: Clip.antiAlias,
-        padding: EdgeInsets.zero,
-        constraints: const BoxConstraints.tightFor(width: 196),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-          side: const BorderSide(color: AppColors.borderDefault),
+      onSelected: (val) {
+        if (val == 'view_details') {
+          widget.onViewDetails();
+        } else if (val == 'record_review') {
+          widget.onRecordReview();
+        }
+      },
+      itemBuilder: (context) => [
+        const AppActionMenuItem<String>(
+          value: 'view_details',
+          label: 'View details',
+          alignment: Alignment.center,
         ),
-        onSelected: (val) {
-          if (val == 'view_details') {
-            widget.onViewDetails();
-          } else if (val == 'record_review') {
-            widget.onRecordReview();
-          }
-        },
-        itemBuilder: (context) => [
-          const AppActionMenuItem<String>(
-            value: 'view_details',
-            label: 'View details',
-            alignment: Alignment.center,
-          ),
-          const AppActionMenuItem<String>(
-            value: 'record_review',
-            label: 'Record review',
-            alignment: Alignment.center,
-          ),
-        ],
-        child: const AppActionsBoxButton(icon: AppIcons.rowMenu),
-      ),
+        const AppActionMenuItem<String>(
+          value: 'record_review',
+          label: 'Record review',
+          alignment: Alignment.center,
+        ),
+      ],
+      child: const AppActionsBoxButton(icon: AppIcons.rowMenu),
     );
   }
 }
@@ -2462,107 +2362,47 @@ class _LabStaffResultViewState extends State<_LabStaffResultView> {
             ? Dimensions.pageMarginTablet
             : Dimensions.pageMarginMobile;
 
-    return Scaffold(
-      backgroundColor: AppColors.backgroundApp,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
-            horizontal: horizontalPadding,
-            vertical: Dimensions.pageSectionGap,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Result',
-                style: AppTextStyles.h2.copyWith(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Upload and manage laboratory result documents.',
-                style: AppTextStyles.body.copyWith(
-                  fontSize: 14,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: 18),
-              _buildSearchAndFilterBar(context),
-              const SizedBox(height: 20),
-              if (isDesktop)
-                _buildDesktopTableCard(context)
-              else
-                _buildCardStackSection(context, isTablet: isTablet),
-            ],
-          ),
-        ),
+    final scrollBody = SingleChildScrollView(
+      padding: EdgeInsets.symmetric(
+        horizontal: horizontalPadding,
+        vertical: Dimensions.pageSectionGap,
       ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const AppPageHeader(
+            title: 'Result',
+            subtitle: 'Upload and manage laboratory result documents.',
+          ),
+          const SizedBox(height: Dimensions.spaceLg),
+          _buildSearchAndFilterBar(context),
+          const SizedBox(height: Dimensions.spaceLg),
+          if (isDesktop)
+            _buildDesktopTableCard(context)
+          else
+            _buildCardStackSection(context, isTablet: isTablet),
+        ],
+      ),
+    );
+
+    if (Scaffold.maybeOf(context) != null) return scrollBody;
+
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: SafeArea(child: scrollBody),
     );
   }
 
   Widget _buildSearchAndFilterBar(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: Container(
-            height: Dimensions.buttonMinHeight,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              border: Border.all(color: AppColors.borderDefault),
-            ),
-            child: TextField(
-              controller: _searchController,
-              onChanged: controller.onResultSearchChanged,
-              style: const TextStyle(
-                fontFamily: AppTextStyles.bodyFamily,
-                fontSize: 14,
-                color: AppColors.textPrimary,
-              ),
-              decoration: const InputDecoration(
-                hintText: 'Search name, ID or queue number',
-                hintStyle: TextStyle(
-                  fontFamily: AppTextStyles.bodyFamily,
-                  fontSize: 14,
-                  color: AppColors.textDisabled,
-                ),
-                prefixIcon: Icon(
-                  AppIcons.search,
-                  size: Dimensions.iconSize,
-                  color: AppColors.textDisabled,
-                ),
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
-                ),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(width: Dimensions.componentGap),
-        Container(
-          width: Dimensions.buttonMinHeight,
-          height: Dimensions.buttonMinHeight,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-            border: Border.all(color: AppColors.borderDefault),
-          ),
-          child: IconButton(
-            icon: const Icon(
-              AppIcons.filter,
-              size: 18,
-              color: AppColors.textPrimary,
-            ),
-            tooltip: 'Filter',
-            onPressed: () => _showFilterDialog(context),
-          ),
-        ),
-      ],
+    return Obx(
+      () => AppSearchToolbar(
+        controller: _searchController,
+        onChanged: controller.onResultSearchChanged,
+        hint: 'Search name, ID or queue number',
+        showFilter: true,
+        isFilterActive: controller.resultSelectedFilter.value != 'All',
+        onFilterTap: () => _showFilterDialog(context),
+      ),
     );
   }
 
@@ -2982,57 +2822,43 @@ class _LabStaffResultViewState extends State<_LabStaffResultView> {
   }
 
   Widget _buildActionDotsButton(LabReferralModel item) {
-    return Theme(
-      data: Theme.of(context).copyWith(
-        hoverColor: Colors.transparent,
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        focusColor: Colors.transparent,
-        splashFactory: NoSplash.splashFactory,
-        popupMenuTheme: const PopupMenuThemeData(
-          color: Colors.white,
-          elevation: 6,
-          shadowColor: Color(0x1F000000),
-          surfaceTintColor: Colors.transparent,
-        ),
+    final scheme = Theme.of(context).colorScheme;
+    return PopupMenuButton<String>(
+      tooltip: 'Actions',
+      position: PopupMenuPosition.under,
+      offset: const Offset(0, 4),
+      padding: EdgeInsets.zero,
+      color: scheme.surface,
+      elevation: 6,
+      shadowColor: AppColors.shadowMenu,
+      surfaceTintColor: Colors.transparent,
+      clipBehavior: Clip.antiAlias,
+      constraints: const BoxConstraints.tightFor(width: 196),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Dimensions.radiusControl),
+        side: BorderSide(color: scheme.outline),
       ),
-      child: PopupMenuButton<String>(
-        tooltip: 'Actions',
-        position: PopupMenuPosition.under,
-        offset: const Offset(0, 4),
-        padding: EdgeInsets.zero,
-        color: Colors.white,
-        elevation: 6,
-        shadowColor: const Color(0x1F000000),
-        surfaceTintColor: Colors.transparent,
-        clipBehavior: Clip.antiAlias,
-        constraints: const BoxConstraints.tightFor(width: 196),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-          side: const BorderSide(color: AppColors.borderDefault),
-        ),
-        onSelected: (val) {
-          if (val == 'upload_lab_results') {
-            showUploadLabResultPanel(context, referral: item);
-          } else if (val == 'view_details') {
-            openLabStaffResultDetailsPage(context, referral: item);
-          }
-        },
-        itemBuilder: (context) => [
-          if (item.status != LabReferralStatus.resultReceived)
-            const AppActionMenuItem<String>(
-              value: 'upload_lab_results',
-              label: 'Upload Lab Results',
-              alignment: Alignment.center,
-            ),
+      onSelected: (val) {
+        if (val == 'upload_lab_results') {
+          showUploadLabResultPanel(context, referral: item);
+        } else if (val == 'view_details') {
+          openLabStaffResultDetailsPage(context, referral: item);
+        }
+      },
+      itemBuilder: (context) => [
+        if (item.status != LabReferralStatus.resultReceived)
           const AppActionMenuItem<String>(
-            value: 'view_details',
-            label: 'View Details',
+            value: 'upload_lab_results',
+            label: 'Upload Lab Results',
             alignment: Alignment.center,
           ),
-        ],
-        child: const AppActionsBoxButton(icon: AppIcons.rowMenu),
-      ),
+        const AppActionMenuItem<String>(
+          value: 'view_details',
+          label: 'View Details',
+          alignment: Alignment.center,
+        ),
+      ],
+      child: const AppActionsBoxButton(icon: AppIcons.rowMenu),
     );
   }
 

@@ -42,9 +42,15 @@ class DesktopTopBar extends GetView<AuthController> {
         final clinicName = user?.clinicName ?? 'Ubuntu Family Clinic';
         final doctorName = user?.name ?? 'Dr. Maya Naidoo';
 
-        if (hasRole && (RoleController.to.currentRole.value == ClinicRole.nurse || RoleController.to.currentRole.value == ClinicRole.labStaff)) {
+        if (hasRole &&
+            (RoleController.to.currentRole.value == ClinicRole.nurse ||
+                RoleController.to.currentRole.value == ClinicRole.labStaff ||
+                RoleController.to.currentRole.value == ClinicRole.pharmacist)) {
           final role = RoleController.to.currentRole.value;
-          final effectiveClinic = role == ClinicRole.labStaff ? 'Soweto Community Health Centre' : clinicName;
+          final effectiveClinic =
+              (role == ClinicRole.labStaff || role == ClinicRole.pharmacist)
+                  ? 'Soweto Community Health Centre'
+                  : clinicName;
           return _staffBar(context, user?.name ?? role.demoUserName, effectiveClinic, role.jobTitle);
         }
 

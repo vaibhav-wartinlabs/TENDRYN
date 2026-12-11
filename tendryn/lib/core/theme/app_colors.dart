@@ -82,4 +82,23 @@ abstract class AppColors {
 
   // Elevation shadow: Tendryn/Elevation/Soft (#0F1F1D14)
   static const Color shadowSoft = Color(0x140F1F1D);
+  static const Color shadowMenu = Color(0x1F000000);
+  static const Color shadowSubtle = Color(0x0A000000);
+  static const Color barrierMuted = Color(0x850F1F1D);
+
+  // Neutral muted surfaces & hairline dividers
+  static const Color surfaceMuted = Color(0xFFF8FAFC);
+  static const Color surfaceSubtle = Color(0xFFF1F5F9);
+  static const Color borderActiveTint = Color(0xFF81C3B6);
+
+  // Lab referral & review status badges
+  static const Color statusRequestedTint = Color(0xFFFEF3C7);
+  static const Color statusRequestedText = priorityUrgent;
+  static const Color statusSampleTakenTint = Color(0xFFCCFBF1);
+  static const Color statusSampleTakenText = brandPrimary;
+  static const Color statusAwaitingTint = Color(0xFFE0E7FF);
+  static const Color statusAwaitingText = Color(0xFF4338CA);
+  static const Color statusResultReceivedTint = Color(0xFFDCFCE7);
+  static const Color statusResultReceivedText = feedbackSuccess;
+  static const Color feedbackWarningStrong = Color(0xFFC2410C);
 }

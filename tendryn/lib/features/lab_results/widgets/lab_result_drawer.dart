@@ -13,6 +13,7 @@ import 'package:tendryn/features/lab_results/models/lab_result_model.dart';
 import 'package:tendryn/features/lab_results/views/lab_result_details_view.dart';
 import 'package:tendryn/routes/app_navigation.dart';
 import 'package:tendryn/routes/app_routes.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
 import 'package:tendryn/widgets/common/app_shell.dart';
 
 /// States for the Record Review flow.
@@ -346,7 +347,7 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
           border: Border(top: BorderSide(color: AppColors.borderDefault)),
           boxShadow: [
             BoxShadow(
-              color: Color(0x0A000000),
+              color: AppColors.shadowSubtle,
               blurRadius: 10,
               offset: Offset(0, -2),
             ),
@@ -356,53 +357,18 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
           RecordReviewDrawerState.initial => Row(
               children: [
                 Expanded(
-                  child: SizedBox(
-                    height: 50,
-                    child: OutlinedButton(
-                      onPressed: _handleClose,
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.textPrimary,
-                        side: const BorderSide(color: AppColors.borderDefault),
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                      ),
-                      child: const Text(
-                        'Cancel',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                  child: AppButton.secondary(
+                    label: 'Cancel',
+                    onPressed: _handleClose,
+                    expand: true,
                   ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
-                  child: SizedBox(
-                    height: 50,
-                    child: ElevatedButton(
-                      onPressed: _onMarkAsReviewed,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.brandPrimary,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                      ),
-                      child: const Text(
-                        'Mark as reviewed',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                  child: AppButton.primary(
+                    label: 'Mark as reviewed',
+                    onPressed: _onMarkAsReviewed,
+                    expand: true,
                   ),
                 ),
               ],
@@ -410,80 +376,26 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
           RecordReviewDrawerState.saveError => Row(
               children: [
                 Expanded(
-                  child: SizedBox(
-                    height: 50,
-                    child: OutlinedButton(
-                      onPressed: _handleClose,
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.textPrimary,
-                        side: const BorderSide(color: AppColors.borderDefault),
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                      ),
-                      child: const Text(
-                        'Cancel',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                  child: AppButton.secondary(
+                    label: 'Cancel',
+                    onPressed: _handleClose,
+                    expand: true,
                   ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
-                  child: SizedBox(
-                    height: 50,
-                    child: ElevatedButton(
-                      onPressed: _onTryAgain,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.brandPrimary,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                      ),
-                      child: const Text(
-                        'Try Again',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                  child: AppButton.primary(
+                    label: 'Try Again',
+                    onPressed: _onTryAgain,
+                    expand: true,
                   ),
                 ),
               ],
             ),
-          RecordReviewDrawerState.reviewed => SizedBox(
-              width: double.infinity,
-              height: 50,
-              child: ElevatedButton(
-                onPressed: _onDone,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.brandPrimary,
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.circular(Dimensions.radiusControl),
-                  ),
-                ),
-                child: const Text(
-                  'Done',
-                  style: TextStyle(
-                    fontFamily: AppTextStyles.bodyFamily,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
+          RecordReviewDrawerState.reviewed => AppButton.primary(
+              label: 'Done',
+              onPressed: _onDone,
+              expand: true,
             ),
         },
       ),
@@ -496,7 +408,7 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 18),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: AppColors.statusCancelledTint,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
         border: Border.all(color: AppColors.errorAlertBorder),
       ),
@@ -519,7 +431,7 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
               height: 1.4,
-              color: Color(0xFF4B5563),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -533,9 +445,9 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 18),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0FDF4),
+        color: AppColors.feedbackSuccessTint,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        border: Border.all(color: const Color(0xFFBBF7D0)),
+        border: Border.all(color: AppColors.borderActiveTint),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -546,7 +458,7 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF15803D),
+              color: AppColors.feedbackSuccess,
             ),
           ),
           const SizedBox(height: 4),
@@ -556,7 +468,7 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
               height: 1.4,
-              color: Color(0xFF4B5563),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -625,8 +537,8 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                 decoration: BoxDecoration(
                   color: isReviewed
-                      ? const Color(0xFFECFDF3)
-                      : const Color(0xFFFFF4E5),
+                      ? AppColors.feedbackSuccessTint
+                      : AppColors.feedbackWarningTint,
                   borderRadius: BorderRadius.circular(Dimensions.radiusPill),
                 ),
                 child: Text(
@@ -636,8 +548,8 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: isReviewed
-                        ? const Color(0xFF15803D)
-                        : const Color(0xFFD97706),
+                        ? AppColors.feedbackSuccess
+                        : AppColors.priorityUrgent,
                   ),
                 ),
               ),
@@ -733,9 +645,9 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFEFF6FF),
+        color: AppColors.feedbackInfoTint,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        border: Border.all(color: const Color(0xFFDBEAFE)),
+        border: Border.all(color: AppColors.infoBorder),
       ),
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -743,7 +655,7 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
           Icon(
             Icons.info_outline,
             size: 18,
-            color: Color(0xFF2563EB),
+            color: AppColors.syncSyncing,
           ),
           SizedBox(width: 10),
           Expanded(
@@ -753,7 +665,7 @@ class _TabletRecordReviewViewState extends State<TabletRecordReviewView> {
                 fontFamily: AppTextStyles.bodyFamily,
                 fontSize: 12.5,
                 height: 1.4,
-                color: Color(0xFF1E3A8A),
+                color: AppColors.feedbackInfo,
               ),
             ),
           ),
@@ -890,7 +802,7 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                color: const Color(0xFFD1D5DB),
+                color: AppColors.borderDefault,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -1025,7 +937,7 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 18),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: AppColors.statusCancelledTint,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
         border: Border.all(color: AppColors.errorAlertBorder),
       ),
@@ -1048,7 +960,7 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
               height: 1.4,
-              color: Color(0xFF4B5563),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -1062,9 +974,9 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 18),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0FDF4),
+        color: AppColors.feedbackSuccessTint,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        border: Border.all(color: const Color(0xFFBBF7D0)),
+        border: Border.all(color: AppColors.borderActiveTint),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1075,7 +987,7 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF15803D),
+              color: AppColors.feedbackSuccess,
             ),
           ),
           const SizedBox(height: 4),
@@ -1085,7 +997,7 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
               height: 1.4,
-              color: Color(0xFF4B5563),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -1154,8 +1066,8 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                 decoration: BoxDecoration(
                   color: isReviewed
-                      ? const Color(0xFFECFDF3)
-                      : const Color(0xFFFFF4E5),
+                      ? AppColors.feedbackSuccessTint
+                      : AppColors.feedbackWarningTint,
                   borderRadius: BorderRadius.circular(Dimensions.radiusPill),
                 ),
                 child: Text(
@@ -1165,8 +1077,8 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: isReviewed
-                        ? const Color(0xFF15803D)
-                        : const Color(0xFFD97706),
+                        ? AppColors.feedbackSuccess
+                        : AppColors.priorityUrgent,
                   ),
                 ),
               ),
@@ -1262,9 +1174,9 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFEFF6FF),
+        color: AppColors.feedbackInfoTint,
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        border: Border.all(color: const Color(0xFFDBEAFE)),
+        border: Border.all(color: AppColors.infoBorder),
       ),
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1272,7 +1184,7 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
           Icon(
             Icons.info_outline,
             size: 18,
-            color: Color(0xFF2563EB),
+            color: AppColors.syncSyncing,
           ),
           SizedBox(width: 10),
           Expanded(
@@ -1282,7 +1194,7 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
                 fontFamily: AppTextStyles.bodyFamily,
                 fontSize: 12.5,
                 height: 1.4,
-                color: Color(0xFF1E3A8A),
+                color: AppColors.feedbackInfo,
               ),
             ),
           ),
@@ -1324,53 +1236,18 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
           RecordReviewDrawerState.initial => Row(
               children: [
                 Expanded(
-                  child: SizedBox(
-                    height: 48,
-                    child: OutlinedButton(
-                      onPressed: _handleClose,
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.textPrimary,
-                        side: const BorderSide(color: AppColors.borderDefault),
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                      ),
-                      child: const Text(
-                        'Cancel',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                  child: AppButton.secondary(
+                    label: 'Cancel',
+                    onPressed: _handleClose,
+                    expand: true,
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: SizedBox(
-                    height: 48,
-                    child: ElevatedButton(
-                      onPressed: _onMarkAsReviewed,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.brandPrimary,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                      ),
-                      child: const Text(
-                        'Mark as Reviewed',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                  child: AppButton.primary(
+                    label: 'Mark as Reviewed',
+                    onPressed: _onMarkAsReviewed,
+                    expand: true,
                   ),
                 ),
               ],
@@ -1378,80 +1255,26 @@ class _LabResultDrawerState extends State<LabResultDrawer> {
           RecordReviewDrawerState.saveError => Row(
               children: [
                 Expanded(
-                  child: SizedBox(
-                    height: 48,
-                    child: OutlinedButton(
-                      onPressed: _handleClose,
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.textPrimary,
-                        side: const BorderSide(color: AppColors.borderDefault),
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                      ),
-                      child: const Text(
-                        'Cancel',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                  child: AppButton.secondary(
+                    label: 'Cancel',
+                    onPressed: _handleClose,
+                    expand: true,
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: SizedBox(
-                    height: 48,
-                    child: ElevatedButton(
-                      onPressed: _onTryAgain,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.brandPrimary,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                      ),
-                      child: const Text(
-                        'Try Again',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                  child: AppButton.primary(
+                    label: 'Try Again',
+                    onPressed: _onTryAgain,
+                    expand: true,
                   ),
                 ),
               ],
             ),
-          RecordReviewDrawerState.reviewed => SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: ElevatedButton(
-                onPressed: _onDone,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.brandPrimary,
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                    borderRadius:
-                        BorderRadius.circular(Dimensions.radiusControl),
-                  ),
-                ),
-                child: const Text(
-                  'Done',
-                  style: TextStyle(
-                    fontFamily: AppTextStyles.bodyFamily,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
+          RecordReviewDrawerState.reviewed => AppButton.primary(
+              label: 'Done',
+              onPressed: _onDone,
+              expand: true,
             ),
         },
       ),
@@ -1805,7 +1628,7 @@ class _MobileUploadLabResultSheet extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: const Color(0xFFD1D5DB),
+              color: AppColors.borderDefault,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -1917,8 +1740,8 @@ class _UploadLabResultFormState extends State<_UploadLabResultForm> {
     final hasFile = _selectedFileName != null;
     final hasError = _validationError != null;
     final borderColor =
-        hasError ? AppColors.fieldErrorBorder : const Color(0xFFD1D5DB);
-    const dropzoneBg = Color(0xFFF8FAFC);
+        hasError ? AppColors.fieldErrorBorder : AppColors.borderDefault;
+    const dropzoneBg = AppColors.surfaceMuted;
 
     final chooseButton = OutlinedButton(
       onPressed: _pickFile,
@@ -1958,25 +1781,25 @@ class _UploadLabResultFormState extends State<_UploadLabResultForm> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE8F6F3),
+                    color: AppColors.brandTint,
                     borderRadius: BorderRadius.circular(Dimensions.radiusControl),
                   ),
                   child: Column(
                     children: [
                       _buildMintRow('Patient', widget.referral.patientName),
-                      const Divider(height: 16, color: Color(0x180F766E)),
+                      const Divider(height: 16, color: AppColors.borderDefault),
                       _buildMintRow('Patient ID', widget.referral.folderNumber),
-                      const Divider(height: 16, color: Color(0x180F766E)),
+                      const Divider(height: 16, color: AppColors.borderDefault),
                       _buildMintRow(
                         widget.testLabel,
                         widget.referral.testsRequested,
                       ),
-                      const Divider(height: 16, color: Color(0x180F766E)),
+                      const Divider(height: 16, color: AppColors.borderDefault),
                       _buildMintRow(
                         'Requesting doctor',
                         widget.referral.requestedBy,
                       ),
-                      const Divider(height: 16, color: Color(0x180F766E)),
+                      const Divider(height: 16, color: AppColors.borderDefault),
                       _buildMintRow(
                         widget.referenceLabel,
                         '${widget.referral.referenceNumber} · ${widget.referral.referralDate}',
@@ -2023,7 +1846,7 @@ class _UploadLabResultFormState extends State<_UploadLabResultForm> {
                             width: 44,
                             height: 44,
                             decoration: const BoxDecoration(
-                              color: Color(0xFFE8F6F3),
+                              color: AppColors.brandTint,
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
@@ -2174,7 +1997,7 @@ class _UploadLabResultFormState extends State<_UploadLabResultForm> {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE8F6F3),
+                  color: AppColors.brandTint,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(
@@ -2238,7 +2061,7 @@ class _UploadLabResultFormState extends State<_UploadLabResultForm> {
           width: double.infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: const Color(0xFFF6F9F8),
+            color: AppColors.backgroundApp,
             borderRadius: BorderRadius.circular(Dimensions.radiusControl),
             border: Border.all(color: AppColors.borderDefault),
           ),
@@ -2250,7 +2073,7 @@ class _UploadLabResultFormState extends State<_UploadLabResultForm> {
               borderRadius: BorderRadius.circular(6),
               boxShadow: const [
                 BoxShadow(
-                  color: Color(0x0D000000),
+                  color: AppColors.shadowSubtle,
                   blurRadius: 8,
                   offset: Offset(0, 2),
                 ),
@@ -2278,7 +2101,7 @@ class _UploadLabResultFormState extends State<_UploadLabResultForm> {
                       child: Container(
                         height: 6,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE2EBE9),
+                          color: AppColors.borderDefault,
                           borderRadius: BorderRadius.circular(3),
                         ),
                       ),
@@ -2296,7 +2119,7 @@ class _UploadLabResultFormState extends State<_UploadLabResultForm> {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
-            color: const Color(0xFFF0F4FF),
+            color: AppColors.statusAwaitingTint,
             borderRadius: BorderRadius.circular(6),
           ),
           child: Row(
@@ -2307,7 +2130,7 @@ class _UploadLabResultFormState extends State<_UploadLabResultForm> {
                 child: Icon(
                   Icons.check_rounded,
                   size: 16,
-                  color: Color(0xFF4F46E5),
+                  color: AppColors.statusAwaitingText,
                 ),
               ),
               const SizedBox(width: 8),
@@ -2318,7 +2141,7 @@ class _UploadLabResultFormState extends State<_UploadLabResultForm> {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 12.5,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF4338CA),
+                    color: AppColors.statusAwaitingText,
                   ),
                 ),
               ),
@@ -2431,7 +2254,7 @@ Future<String?> showReportFilePicker(
                 width: 34,
                 height: 34,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFE8F6F3),
+                  color: AppColors.brandTint,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -2499,7 +2322,7 @@ Future<String?> showReportFilePicker(
                         width: 36,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFD1D5DB),
+                          color: AppColors.borderDefault,
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -2707,7 +2530,7 @@ class _LabResultUploadedDialogCard extends StatelessWidget {
     return Material(
       color: Colors.white,
       elevation: 16,
-      shadowColor: const Color(0x260F172A),
+      shadowColor: AppColors.shadowMenu,
       borderRadius: BorderRadius.circular(16),
       clipBehavior: Clip.antiAlias,
       child: ConstrainedBox(
@@ -2761,7 +2584,7 @@ class _LabResultUploadedMobileSheet extends StatelessWidget {
                 height: 4,
                 margin: const EdgeInsets.only(bottom: 18),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD6DCE2),
+                  color: AppColors.borderDefault,
                   borderRadius: BorderRadius.circular(Dimensions.radiusPill),
                 ),
               ),
@@ -2804,13 +2627,13 @@ class _LabResultUploadedContent extends StatelessWidget {
           width: 52,
           height: 52,
           decoration: const BoxDecoration(
-            color: Color(0xFFE8F6F3),
+            color: AppColors.brandTint,
             shape: BoxShape.circle,
           ),
           child: const Icon(
             Icons.check_rounded,
             size: 26,
-            color: Color(0xFF0F766E),
+            color: AppColors.brandPrimary,
           ),
         ),
         SizedBox(height: isCompact ? 16 : 20),
@@ -2899,7 +2722,7 @@ class _LabResultUploadedContent extends StatelessWidget {
           valueWidget: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
+              color: AppColors.surfaceSubtle,
               borderRadius: BorderRadius.circular(Dimensions.radiusPill),
             ),
             child: const Text(
@@ -2917,7 +2740,7 @@ class _LabResultUploadedContent extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
-            color: const Color(0xFFF0F4FF),
+            color: AppColors.statusAwaitingTint,
             borderRadius: BorderRadius.circular(Dimensions.radiusControl),
           ),
           child: Row(
@@ -2928,7 +2751,7 @@ class _LabResultUploadedContent extends StatelessWidget {
                 child: Icon(
                   Icons.check_rounded,
                   size: 16,
-                  color: Color(0xFF4F46E5),
+                  color: AppColors.statusAwaitingText,
                 ),
               ),
               const SizedBox(width: 10),
@@ -2937,7 +2760,7 @@ class _LabResultUploadedContent extends StatelessWidget {
                   '${referral.requestedBy} can now access this result and has been notified. Clinical review is done by the doctor.',
                   style: const TextStyle(
                     fontSize: 12.5,
-                    color: Color(0xFF4338CA),
+                    color: AppColors.statusAwaitingText,
                     height: 1.4,
                   ),
                 ),

@@ -182,6 +182,46 @@ abstract class AppTheme {
         selectedLabelTextStyle: AppTextStyles.caption.copyWith(color: scheme.primary),
         unselectedLabelTextStyle: AppTextStyles.caption.copyWith(color: scheme.onSurfaceVariant),
       ),
+
+      popupMenuTheme: PopupMenuThemeData(
+        color: scheme.surface,
+        elevation: 6,
+        shadowColor: AppColors.shadowMenu,
+        surfaceTintColor: Colors.transparent,
+        shape: controlShape.copyWith(
+          side: BorderSide(color: scheme.outline, width: Dimensions.strokeDivider),
+        ),
+      ),
+
+      dialogTheme: DialogThemeData(
+        backgroundColor: scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 8,
+        shape: cardShape,
+      ),
+
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        modalBarrierColor: AppColors.scrim,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(Dimensions.radiusModalTop)),
+        ),
+      ),
+
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? scheme.primary : Colors.transparent,
+        ),
+        side: BorderSide(color: scheme.outline, width: Dimensions.strokeDivider),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      ),
+
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant,
+        ),
+      ),
     );
   }
 

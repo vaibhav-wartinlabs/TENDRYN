@@ -17,6 +17,13 @@ abstract class RouteNames {
   static const labReferral = 'Lab Referral';
   static const labReferralDetails = 'Lab Referral Details';
   static const patientLabInfo = 'Patient Lab Information';
+  static const dispensing = 'Dispensing';
+  static const prescriptionDetails = 'Prescription Details';
+  static const stockCheck = 'Stock check & batch selection';
+  static const dispensingReview = 'Dispensing review';
+  static const dispensingCompleted = 'Dispensing completed';
+  static const pharmacyStock = 'Stock';
+  static const pharmacySuppliers = 'Suppliers';
 
   static String titleOf(String route) => switch (route) {
         AppRoutes.dashboard => dashboard,
@@ -34,6 +41,13 @@ abstract class RouteNames {
         AppRoutes.labReferral => labReferral,
         AppRoutes.labReferralDetails => labReferralDetails,
         AppRoutes.patientLabInfo => patientLabInfo,
+        AppRoutes.dispensing => dispensing,
+        AppRoutes.prescriptionDetails => prescriptionDetails,
+        AppRoutes.stockCheck => stockCheck,
+        AppRoutes.dispensingReview => dispensingReview,
+        AppRoutes.dispensingCompleted => dispensingCompleted,
+        AppRoutes.pharmacyStock => pharmacyStock,
+        AppRoutes.pharmacySuppliers => pharmacySuppliers,
         _ => '',
       };
 }

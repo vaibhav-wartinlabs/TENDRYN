@@ -86,7 +86,7 @@ class PatientsNurseMobile extends GetView<PatientsController> {
                       fontFamily: AppTextStyles.headingFamily,
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF1A1C1E),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   Text(
@@ -94,7 +94,7 @@ class PatientsNurseMobile extends GetView<PatientsController> {
                     style: const TextStyle(
                       fontFamily: AppTextStyles.bodyFamily,
                       fontSize: 13,
-                      color: Color(0xFF535F69),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -157,7 +157,7 @@ class PatientsNurseTablet extends GetView<PatientsController> {
                       fontFamily: AppTextStyles.headingFamily,
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF1A1C1E),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   Text(
@@ -165,7 +165,7 @@ class PatientsNurseTablet extends GetView<PatientsController> {
                     style: const TextStyle(
                       fontFamily: AppTextStyles.bodyFamily,
                       fontSize: 13,
-                      color: Color(0xFF535F69),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -204,7 +204,7 @@ class PatientsNurseTablet extends GetView<PatientsController> {
                     style: TextStyle(
                       fontFamily: AppTextStyles.bodyFamily,
                       fontSize: 13,
-                      color: Color(0xFF535F69),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                   _PaginationControls(),
@@ -448,7 +448,7 @@ class NursePatientCard extends StatelessWidget {
                           fontFamily: AppTextStyles.headingFamily,
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF1A1C1E),
+                          color: AppColors.textPrimary,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -476,7 +476,7 @@ class NursePatientCard extends StatelessWidget {
                   style: const TextStyle(
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 13,
-                    color: Color(0xFF535F69),
+                    color: AppColors.textSecondary,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -496,7 +496,7 @@ class NursePatientCard extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 13,
-                        color: Color(0xFF535F69),
+                        color: AppColors.textSecondary,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -508,7 +508,7 @@ class NursePatientCard extends StatelessWidget {
                           fontFamily: AppTextStyles.bodyFamily,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF1A1C1E),
+                          color: AppColors.textPrimary,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

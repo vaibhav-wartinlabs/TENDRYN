@@ -1334,6 +1334,7 @@ void main() {
 
     expect(find.byType(DoctorComingSoonView), findsNothing);
     expect(find.text('Coming Soon'), findsNothing);
+    expect(find.text('Back to lab referral'), findsNothing);
     expect(find.text('Patient Lab Information'), findsWidgets);
     expect(find.text('John Smith'), findsOneWidget);
     expect(find.text('TND-000124 · Male · 42 yrs'), findsOneWidget);
@@ -1356,6 +1357,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(DoctorComingSoonView), findsNothing);
     expect(find.byType(AppBottomNavigation), findsOneWidget);
+    expect(find.byIcon(AppIcons.chevronLeft), findsNothing);
     expect(find.text('Patient Lab Information'), findsOneWidget);
     expect(find.text('John Smith'), findsOneWidget);
 
@@ -1372,6 +1374,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(DoctorComingSoonView), findsNothing);
     expect(find.byType(AppBottomNavigation), findsOneWidget);
+    expect(find.byIcon(AppIcons.chevronLeft), findsNothing);
     expect(find.text('Patient Lab Information'), findsOneWidget);
     expect(find.text('UE_John-Smith_LR-0017.pdf'), findsOneWidget);
   });

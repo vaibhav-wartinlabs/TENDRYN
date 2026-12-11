@@ -11,13 +11,15 @@ enum ClinicRole {
   doctor,
   receptionist,
   nurse,
-  labStaff;
+  labStaff,
+  pharmacist;
 
   String get label => switch (this) {
         ClinicRole.doctor => 'Doctor',
         ClinicRole.receptionist => 'Receptionist',
         ClinicRole.nurse => 'Nurse',
         ClinicRole.labStaff => 'Lab Staff',
+        ClinicRole.pharmacist => 'Pharmacist',
       };
 
   String get demoUserName => switch (this) {
@@ -25,6 +27,7 @@ enum ClinicRole {
         ClinicRole.receptionist => 'Lerato Mokoena',
         ClinicRole.nurse => 'Sister Naledi Naidoo',
         ClinicRole.labStaff => 'Lerato Mokoena',
+        ClinicRole.pharmacist => 'Sipho Mokoena',
       };
 
   String get jobTitle => switch (this) {
@@ -32,6 +35,7 @@ enum ClinicRole {
         ClinicRole.receptionist => 'Receptionist',
         ClinicRole.nurse => 'Nurse',
         ClinicRole.labStaff => 'Lab Staff',
+        ClinicRole.pharmacist => 'Pharmacist',
       };
 }
 
@@ -87,6 +91,16 @@ class RoleController extends GetxController {
           route == AppRoutes.labResultDetails ||
           route == AppRoutes.nurseLabReferral ||
           route == AppRoutes.nurseRecordSample ||
+          currentDestinations.any((d) => d.route == route);
+    }
+    if (currentRole.value == ClinicRole.pharmacist) {
+      return route == AppRoutes.dispensing ||
+          route == AppRoutes.prescriptionDetails ||
+          route == AppRoutes.stockCheck ||
+          route == AppRoutes.dispensingReview ||
+          route == AppRoutes.dispensingCompleted ||
+          route == AppRoutes.pharmacyStock ||
+          route == AppRoutes.pharmacySuppliers ||
           currentDestinations.any((d) => d.route == route);
     }
     return !_nurseOnlyRoutes.contains(route);

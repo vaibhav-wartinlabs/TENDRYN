@@ -4,6 +4,7 @@ import 'package:tendryn/core/constants/dimensions.dart';
 import 'package:tendryn/core/responsive/responsive_helper.dart';
 import 'package:tendryn/core/theme/app_colors.dart';
 import 'package:tendryn/core/theme/app_icons.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
 import 'package:tendryn/features/appointments/controllers/appointment_conflicts_controller.dart';
 import 'package:tendryn/features/appointments/models/appointment_conflict_model.dart';
 import 'package:tendryn/routes/app_routes.dart';
@@ -410,16 +411,9 @@ class AppointmentConflictsView extends GetView<AppointmentConflictsController> {
             style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
           ),
           const SizedBox(height: Dimensions.pageSectionGap),
-          ElevatedButton(
+          AppButton.primary(
+            label: 'Return to Dashboard',
             onPressed: controller.onBack,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.brandPrimary,
-              foregroundColor: Colors.white,
-              minimumSize: const Size(0, Dimensions.buttonMinHeight),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusControl)),
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.controlX, vertical: Dimensions.controlY),
-            ),
-            child: const Text('Return to Dashboard', style: TextStyle(fontWeight: FontWeight.w600)),
           ),
         ],
       ),
