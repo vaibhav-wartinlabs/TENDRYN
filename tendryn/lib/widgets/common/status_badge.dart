@@ -4,17 +4,34 @@ import 'package:tendryn/core/constants/dimensions.dart';
 import 'package:tendryn/core/theme/app_colors.dart';
 import 'package:tendryn/core/theme/app_text_styles.dart';
 
-enum BadgeTone { neutral, brand, success, info, warning }
+enum BadgeTone {
+  neutral,
+  brand,
+  success,
+  info,
+  warning,
+  critical,
+  requested,
+  sampleTaken,
+  awaiting,
+  received,
+}
 
-/// Soft tinted pill with a 12px label, used in table cells (Priority, Status).
+/// Soft tinted pill with a 12px label, used in table cells and status cards.
 /// The dot-style [StatusPill] is used on cards; this one is for dense tables.
 /// It keeps its natural width: in a table cell it may be wider than the column
 /// (as in the design) rather than being truncated.
 class StatusBadge extends StatelessWidget {
-  const StatusBadge({super.key, required this.label, required this.tone});
+  const StatusBadge({
+    super.key,
+    required this.label,
+    required this.tone,
+    this.fontWeight = FontWeight.w500,
+  });
 
   final String label;
   final BadgeTone tone;
+  final FontWeight fontWeight;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +52,26 @@ class StatusBadge extends StatelessWidget {
         AppColors.feedbackWarningTint,
         AppColors.feedbackWarning,
       ),
+      BadgeTone.critical => (
+        AppColors.safetyCriticalBackground,
+        AppColors.safetyCriticalText,
+      ),
+      BadgeTone.requested => (
+        AppColors.statusRequestedTint,
+        AppColors.statusRequestedText,
+      ),
+      BadgeTone.sampleTaken => (
+        AppColors.statusSampleTakenTint,
+        AppColors.statusSampleTakenText,
+      ),
+      BadgeTone.awaiting => (
+        AppColors.statusAwaitingTint,
+        AppColors.statusAwaitingText,
+      ),
+      BadgeTone.received => (
+        AppColors.statusResultReceivedTint,
+        AppColors.statusResultReceivedText,
+      ),
     };
 
     return OverflowBox(
@@ -53,7 +90,10 @@ class StatusBadge extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: AppTextStyles.caption.copyWith(color: foreground),
+          style: AppTextStyles.caption.copyWith(
+            color: foreground,
+            fontWeight: fontWeight,
+          ),
           softWrap: false,
         ),
       ),

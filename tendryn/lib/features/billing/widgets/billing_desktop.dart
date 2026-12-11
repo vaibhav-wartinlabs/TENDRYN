@@ -6,6 +6,9 @@ import 'package:tendryn/core/theme/app_colors.dart';
 import 'package:tendryn/core/theme/app_text_styles.dart';
 import 'package:tendryn/features/billing/controllers/billing_controller.dart';
 import 'package:tendryn/features/billing/widgets/billing_invoice_card.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
+import 'package:tendryn/widgets/common/app_page_header.dart';
+import 'package:tendryn/widgets/common/app_search_toolbar.dart';
 
 class BillingDesktop extends GetView<BillingController> {
   const BillingDesktop({super.key});
@@ -15,44 +18,14 @@ class BillingDesktop extends GetView<BillingController> {
     return ListView(
       padding: const EdgeInsets.all(Dimensions.pageMarginDesktop),
       children: [
-        // Header Row with Subtitle & Cash Up Button
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              child: Text(
-                'Invoices, payments and cash up for Ubuntu Family Clinic.',
-                style: AppTextStyles.body.copyWith(
-                  color: AppColors.textSecondary,
-                  fontSize: 14,
-                ),
-              ),
-            ),
-            InkWell(
-              onTap: controller.onCashUp,
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              splashColor: Colors.transparent,
-              highlightColor: Colors.transparent,
-              hoverColor: AppColors.brandHover,
-              child: Container(
-                height: Dimensions.buttonMinHeight,
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: AppColors.brandPrimary,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-                ),
-                child: const Text(
-                  'Cash Up',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-          ],
+        // Header Row with Title, Subtitle & Cash Up Button
+        AppPageHeader(
+          title: 'Billing',
+          subtitle: 'Invoices, payments and cash up for Ubuntu Family Clinic.',
+          trailing: AppButton.primary(
+            label: 'Cash Up',
+            onPressed: controller.onCashUp,
+          ),
         ),
         const SizedBox(height: 24),
 
@@ -87,52 +60,11 @@ class BillingDesktop extends GetView<BillingController> {
         const SizedBox(height: Dimensions.sectionContentGap),
 
         // Search and Filter Bar
-        Row(
-          children: [
-            Expanded(
-              child: Container(
-                height: Dimensions.buttonMinHeight,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-                  border: Border.all(color: AppColors.borderDefault),
-                ),
-                child: TextField(
-                  onChanged: controller.search,
-                  decoration: const InputDecoration(
-                    hintText: 'Search Patients or Invoice',
-                    hintStyle: TextStyle(color: AppColors.textDisabled, fontSize: 14),
-                    prefixIcon: Icon(AppIcons.search, size: 18, color: AppColors.textDisabled),
-                    border: InputBorder.none,
-                    contentPadding: EdgeInsets.symmetric(vertical: 12),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            InkWell(
-              onTap: controller.onFilter,
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              hoverColor: AppColors.brandTint,
-              splashColor: Colors.transparent,
-              highlightColor: Colors.transparent,
-              child: Container(
-                width: Dimensions.buttonMinHeight,
-                height: Dimensions.buttonMinHeight,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-                  border: Border.all(color: AppColors.borderDefault),
-                ),
-                child: const Icon(
-                  AppIcons.filter,
-                  size: 20,
-                  color: AppColors.brandPrimary,
-                ),
-              ),
-            ),
-          ],
+        AppSearchToolbar(
+          hint: 'Search Patients or Invoice',
+          onChanged: controller.search,
+          showFilter: true,
+          onFilterTap: controller.onFilter,
         ),
         const SizedBox(height: Dimensions.sectionContentGap),
 

@@ -81,7 +81,7 @@ class BookAppointmentView extends GetView<BookAppointmentController> {
               onTap: controller.cancel,
               behavior: HitTestBehavior.opaque,
               child: Container(
-                color: Colors.black.withValues(alpha: 0.45),
+                color: AppColors.barrierMuted,
               ),
             ),
           ),

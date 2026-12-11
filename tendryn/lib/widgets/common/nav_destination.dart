@@ -91,6 +91,13 @@ abstract class NavDestinations {
     NavDestination(route: AppRoutes.patientLabInfo, icon: AppIcons.consultations, customLabel: 'Patient Lab Info'),
   ];
 
+  /// Pharmacist navigation (side and bottom): Dispensing, Stock, Suppliers
+  static const List<NavDestination> pharmacist = [
+    NavDestination(route: AppRoutes.dispensing, icon: AppIcons.dispensing, customLabel: 'Dispensing'),
+    NavDestination(route: AppRoutes.pharmacyStock, icon: AppIcons.stock, customLabel: 'Stock'),
+    NavDestination(route: AppRoutes.pharmacySuppliers, icon: AppIcons.suppliers, customLabel: 'Suppliers'),
+  ];
+
   static const List<NavDestination> all = receptionist;
 
   static List<NavDestination> forRole(ClinicRole role) => switch (role) {
@@ -98,6 +105,7 @@ abstract class NavDestinations {
         ClinicRole.receptionist => receptionist,
         ClinicRole.nurse => nurse,
         ClinicRole.labStaff => labStaff,
+        ClinicRole.pharmacist => pharmacist,
       };
 
   /// Bottom navigation destinations for mobile & tablet per role.
@@ -106,6 +114,7 @@ abstract class NavDestinations {
         ClinicRole.receptionist => receptionist,
         ClinicRole.nurse => nurse,
         ClinicRole.labStaff => labStaffBottom,
+        ClinicRole.pharmacist => pharmacist,
       };
 
   static int indexOf(String route, [List<NavDestination>? destinations]) {

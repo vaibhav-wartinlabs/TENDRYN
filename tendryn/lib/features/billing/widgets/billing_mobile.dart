@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tendryn/core/theme/app_icons.dart';
 import 'package:tendryn/core/constants/dimensions.dart';
 import 'package:tendryn/core/theme/app_colors.dart';
 import 'package:tendryn/core/theme/app_text_styles.dart';
 import 'package:tendryn/features/billing/controllers/billing_controller.dart';
 import 'package:tendryn/features/billing/widgets/billing_invoice_card.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
+import 'package:tendryn/widgets/common/app_page_header.dart';
+import 'package:tendryn/widgets/common/app_search_toolbar.dart';
 
 class BillingMobile extends GetView<BillingController> {
   const BillingMobile({super.key});
@@ -16,18 +18,9 @@ class BillingMobile extends GetView<BillingController> {
       padding: const EdgeInsets.all(Dimensions.pageMarginMobile),
       children: [
         // 1. Header
-        Text(
-          'Billing',
-          style: AppTextStyles.h1Mobile.copyWith(
-            color: AppColors.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '29 Sep 2026 · 12 patients currently in queue',
-          style: AppTextStyles.caption.copyWith(
-            color: AppColors.textSecondary,
-          ),
+        const AppPageHeader(
+          title: 'Billing',
+          subtitle: '29 Sep 2026 · 12 patients currently in queue',
         ),
         const SizedBox(height: 16),
 
@@ -58,23 +51,9 @@ class BillingMobile extends GetView<BillingController> {
         const SizedBox(height: 16),
 
         // 3. Search Bar
-        Container(
-          height: Dimensions.buttonMinHeight,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-            border: Border.all(color: AppColors.borderDefault),
-          ),
-          child: TextField(
-            onChanged: controller.search,
-            decoration: const InputDecoration(
-              hintText: 'Search patients or invoice',
-              hintStyle: TextStyle(color: AppColors.textDisabled, fontSize: 14),
-              prefixIcon: Icon(AppIcons.search, size: 18, color: AppColors.textDisabled),
-              border: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(vertical: 12),
-            ),
-          ),
+        AppSearchToolbar(
+          hint: 'Search patients or invoice',
+          onChanged: controller.search,
         ),
         const SizedBox(height: Dimensions.pageSectionGap),
 
@@ -111,54 +90,16 @@ class BillingMobile extends GetView<BillingController> {
         const SizedBox(height: 16),
 
         // 5. Bottom Action Buttons
-        InkWell(
-          onTap: controller.onCashUp,
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          child: Container(
-            width: double.infinity,
-            height: 48,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: AppColors.brandPrimary,
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-            ),
-            child: const Text(
-              'Cash Up',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
+        AppButton.primary(
+          label: 'Cash Up',
+          onPressed: controller.onCashUp,
+          expand: true,
         ),
         const SizedBox(height: 10),
-        InkWell(
-          onTap: controller.onOutstandingBalances,
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-          hoverColor: AppColors.brandTint.withValues(alpha: 0.5),
-          splashColor: Colors.transparent,
-          highlightColor: Colors.transparent,
-          child: Container(
-            width: double.infinity,
-            height: 48,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              border: Border.all(color: AppColors.brandPrimary),
-            ),
-            child: const Text(
-              'Outstanding balances',
-              style: TextStyle(
-                color: AppColors.brandPrimary,
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
+        AppButton.secondary(
+          label: 'Outstanding balances',
+          onPressed: controller.onOutstandingBalances,
+          expand: true,
         ),
         const SizedBox(height: 24),
       ],

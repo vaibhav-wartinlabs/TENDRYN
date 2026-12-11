@@ -12,6 +12,7 @@ import 'package:tendryn/features/lab_results/views/patient_lab_info_view.dart';
 import 'package:tendryn/features/lab_results/widgets/lab_result_drawer.dart';
 import 'package:tendryn/features/lab_results/widgets/record_sample_drawer.dart';
 import 'package:tendryn/routes/app_routes.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
 import 'package:tendryn/widgets/common/app_shell.dart';
 
 /// Opens the full-page Lab Referral Details view inside AppShell:
@@ -205,24 +206,10 @@ class _LabReferralDetailsViewState extends State<LabReferralDetailsView> {
     required double height,
     EdgeInsetsGeometry? padding,
   }) {
-    return OutlinedButton(
+    return AppButton.secondary(
+      label: 'View Patient Lab Information',
+      height: height,
       onPressed: () => openPatientLabInfoPage(context, referral: current),
-      style: OutlinedButton.styleFrom(
-        minimumSize: Size(0, height),
-        padding: padding,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        ),
-        side: const BorderSide(color: AppColors.borderDefault),
-        foregroundColor: AppColors.brandPrimary,
-      ),
-      child: const Text(
-        'View Patient Lab Information',
-        style: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
     );
   }
 
@@ -240,7 +227,9 @@ class _LabReferralDetailsViewState extends State<LabReferralDetailsView> {
             ? 'View Result'
             : 'Upload Result';
 
-    return FilledButton(
+    return AppButton.primary(
+      label: label,
+      height: height,
       onPressed: () {
         if (!hasSample) {
           _onRecordSampleTap(context, current);
@@ -250,22 +239,6 @@ class _LabReferralDetailsViewState extends State<LabReferralDetailsView> {
           showUploadLabResultPanel(context, referral: current);
         }
       },
-      style: FilledButton.styleFrom(
-        minimumSize: Size(0, height),
-        padding: padding,
-        backgroundColor: AppColors.brandPrimary,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        ),
-      ),
-      child: Text(
-        label,
-        style: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w600,
-          color: Colors.white,
-        ),
-      ),
     );
   }
 
@@ -299,17 +272,14 @@ class _LabReferralDetailsViewState extends State<LabReferralDetailsView> {
                     children: [
                       Text(
                         'Lab Referral Details',
-                        style: AppTextStyles.h2.copyWith(
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
+                        style: AppTextStyles.h1.copyWith(
                           color: AppColors.textPrimary,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: Dimensions.spaceXs),
                       Text(
                         'Review the requested tests and associated patient information.',
                         style: AppTextStyles.body.copyWith(
-                          fontSize: 14,
                           color: AppColors.textSecondary,
                         ),
                       ),
@@ -491,9 +461,9 @@ class _LabReferralDetailsViewState extends State<LabReferralDetailsView> {
     BuildContext context,
     LabReferralModel current,
   ) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundApp,
-      body: Column(
+    final content = ColoredBox(
+      color: AppColors.backgroundApp,
+      child: Column(
         children: [
           // Mobile Top Header with Boxed Back Button
           Container(
@@ -582,6 +552,8 @@ class _LabReferralDetailsViewState extends State<LabReferralDetailsView> {
         ],
       ),
     );
+    if (Scaffold.maybeOf(context) != null) return content;
+    return Scaffold(backgroundColor: AppColors.backgroundApp, body: content);
   }
 
   Widget _buildInteractiveStatusPill(
@@ -632,7 +604,7 @@ class _LabReferralDetailsViewState extends State<LabReferralDetailsView> {
             height: 46,
             alignment: Alignment.center,
             decoration: const BoxDecoration(
-              color: Color(0xFFE8F6F3),
+              color: AppColors.brandTint,
               shape: BoxShape.circle,
             ),
             child: Text(
@@ -718,36 +690,34 @@ class _LabReferralDetailsViewState extends State<LabReferralDetailsView> {
       child: Column(
         children: [
           _buildDetailRow('Test name', current.testsRequested),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _buildDetailRow('Request information', 'Requested during consultation'),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _buildDetailRow('Doctor\'s clinical notes', 'No clinical notes added'),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _buildDetailRow('ICD-10 codes', 'None shared with this referral'),
           const SizedBox(height: 16),
           // Blue lock alert box
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
-              color: const Color(0xFFF0F4FF),
-              borderRadius: BorderRadius.circular(6),
+              color: AppColors.statusAwaitingTint,
+              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
             ),
             child: Row(
               children: [
                 const Icon(
                   Icons.lock_outline_rounded,
                   size: 16,
-                  color: Color(0xFF4F46E5),
+                  color: AppColors.statusAwaitingText,
                 ),
                 const SizedBox(width: 10),
-                const Expanded(
+                Expanded(
                   child: Text(
                     'Read only. Tests, diagnosis and clinical notes are managed by the requesting doctor.',
-                    style: TextStyle(
-                      fontFamily: AppTextStyles.bodyFamily,
-                      fontSize: 12.5,
+                    style: AppTextStyles.caption.copyWith(
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF4338CA),
+                      color: AppColors.statusAwaitingText,
                     ),
                   ),
                 ),
@@ -770,11 +740,11 @@ class _LabReferralDetailsViewState extends State<LabReferralDetailsView> {
       child: Column(
         children: [
           _buildDetailRow('Referral reference', refNumber),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _buildDetailRow('Requesting doctor', current.requestedBy),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _buildDetailRow('Referral date', current.referralDate),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _buildDetailRow(
             'Current status',
             _buildInteractiveStatusPill(
@@ -813,11 +783,11 @@ class _LabReferralDetailsViewState extends State<LabReferralDetailsView> {
       child: Column(
         children: [
           _buildDetailRow('Collection date', date),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _buildDetailRow('Collection time', time),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _buildDetailRow('Recorded by', recordedBy),
-          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const Divider(height: 1, color: AppColors.surfaceSubtle),
           _buildDetailRow('Sample notes', notes),
         ],
       ),
@@ -878,10 +848,10 @@ class _LabReferralDetailsViewState extends State<LabReferralDetailsView> {
       children: [
         Container(
           margin: const EdgeInsets.only(top: 5),
-          width: 8,
-          height: 8,
+          width: Dimensions.stateDot,
+          height: Dimensions.stateDot,
           decoration: const BoxDecoration(
-            color: Color(0xFF0F766E),
+            color: AppColors.brandPrimary,
             shape: BoxShape.circle,
           ),
         ),
@@ -1029,7 +999,7 @@ class _DesktopBackPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xFFE8F6F3),
+      color: AppColors.brandTint,
       borderRadius: BorderRadius.circular(Dimensions.radiusControl),
       child: InkWell(
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),
@@ -1132,7 +1102,7 @@ class _UpdateStatusDialog extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? AppColors.brandPrimary.withOpacity(0.04)
+                            ? AppColors.brandPrimary.withValues(alpha: 0.04)
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
@@ -1202,7 +1172,7 @@ class _UpdateStatusBottomSheet extends StatelessWidget {
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFD1D5DB),
+                    color: AppColors.borderDefault,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -1251,7 +1221,7 @@ class _UpdateStatusBottomSheet extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? AppColors.brandPrimary.withOpacity(0.04)
+                            ? AppColors.brandPrimary.withValues(alpha: 0.04)
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(

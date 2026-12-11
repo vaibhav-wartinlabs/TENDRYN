@@ -11,6 +11,7 @@ import 'package:tendryn/features/lab_results/views/lab_referral_details_view.dar
 import 'package:tendryn/features/lab_results/views/lab_result_details_view.dart';
 import 'package:tendryn/routes/app_navigation.dart';
 import 'package:tendryn/routes/app_routes.dart';
+import 'package:tendryn/widgets/common/app_page_header.dart';
 import 'package:tendryn/widgets/common/app_shell.dart';
 
 /// Opens the full-page Patient Lab Information view inside [AppShell] with
@@ -21,6 +22,7 @@ void openPatientLabInfoPage(
   String activeSidebarRoute = AppRoutes.labReferral,
   String backLabel = 'Back to lab referral',
   bool preferResultState = false,
+  bool showBackNavigation = true,
 }) {
   Navigator.of(context).push<void>(
     PageRouteBuilder<void>(
@@ -33,6 +35,7 @@ void openPatientLabInfoPage(
           referral: referral,
           backLabel: backLabel,
           preferResultState: preferResultState,
+          showBackNavigation: showBackNavigation,
           onClose: () => Navigator.of(ctx).pop(),
         ),
       ),
@@ -49,12 +52,14 @@ class PatientLabInfoView extends StatelessWidget {
     this.onClose,
     this.backLabel = 'Back to lab referral',
     this.preferResultState = false,
+    this.showBackNavigation,
   });
 
   final LabReferralModel? referral;
   final VoidCallback? onClose;
   final String backLabel;
   final bool preferResultState;
+  final bool? showBackNavigation;
 
   LabReferralModel _resolveInitialReferral() {
     if (referral != null) return referral!;
@@ -103,6 +108,7 @@ class PatientLabInfoView extends StatelessWidget {
   Widget build(BuildContext context) {
     final initial = _resolveInitialReferral();
     final handleClose = _resolveOnClose(context);
+    final effectiveShowBack = showBackNavigation ?? (onClose != null);
 
     if (Get.isRegistered<LabReferralController>()) {
       return Obx(() {
@@ -114,6 +120,7 @@ class PatientLabInfoView extends StatelessWidget {
           referral: live,
           backLabel: backLabel,
           preferResultState: preferResultState,
+          showBackNavigation: effectiveShowBack,
           onClose: handleClose,
         );
       });
@@ -123,6 +130,7 @@ class PatientLabInfoView extends StatelessWidget {
       referral: initial,
       backLabel: backLabel,
       preferResultState: preferResultState,
+      showBackNavigation: effectiveShowBack,
       onClose: handleClose,
     );
   }
@@ -134,12 +142,14 @@ class _PatientLabInfoContent extends StatelessWidget {
     required this.onClose,
     required this.backLabel,
     required this.preferResultState,
+    required this.showBackNavigation,
   });
 
   final LabReferralModel referral;
   final VoidCallback onClose;
   final String backLabel;
   final bool preferResultState;
+  final bool showBackNavigation;
 
   List<LabReferralModel> _buildReferralHistory() {
     final historical = LabReferralModel(
@@ -263,35 +273,23 @@ class _PatientLabInfoContent extends StatelessWidget {
     required List<_SampleTrackingEntry> sampleTracking,
     required List<_UploadedResultEntry> uploadedResults,
   }) {
-    return Scaffold(
-      backgroundColor: AppColors.backgroundApp,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Dimensions.pageMarginDesktop,
-          vertical: 24,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+    final content = SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Dimensions.pageMarginDesktop,
+        vertical: Dimensions.pageSectionGap,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (showBackNavigation) ...[
             _DesktopBackPill(onTap: onClose, label: backLabel),
-            const SizedBox(height: 16),
-            Text(
-              'Patient Lab Information',
-              style: AppTextStyles.h2.copyWith(
-                fontSize: 24,
-                fontWeight: FontWeight.w700,
-                color: AppColors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'Lab referrals, sample tracking and uploaded results for this patient.',
-              style: AppTextStyles.body.copyWith(
-                fontSize: 14,
-                color: AppColors.textSecondary,
-              ),
-            ),
-            const SizedBox(height: 20),
+            const SizedBox(height: Dimensions.spaceMd),
+          ],
+          const AppPageHeader(
+            title: 'Patient Lab Information',
+            subtitle: 'Lab referrals, sample tracking and uploaded results for this patient.',
+          ),
+          const SizedBox(height: Dimensions.spaceLg),
             _buildPatientBannerCard(isMobile: false),
             const SizedBox(height: 14),
             _buildReadOnlyNotice(),
@@ -337,9 +335,10 @@ class _PatientLabInfoContent extends StatelessWidget {
               headers: const [
                 _TableColumn('Referral', 2),
                 _TableColumn('Test', 3),
-                _TableColumn('Collected', 3),
-                _TableColumn('Recorded By', 4),
+                _TableColumn('Collected', 2),
+                _TableColumn('Recorded By', 3),
                 _TableColumn('Status', 2),
+                _TableColumn('', 0, fixedWidth: 88, alignEnd: true),
               ],
               rows: sampleTracking.map((entry) {
                 return [
@@ -351,6 +350,7 @@ class _PatientLabInfoContent extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: LabReferralStatusPill(status: entry.status),
                   ),
+                  const SizedBox.shrink(),
                 ];
               }).toList(),
             ),
@@ -383,7 +383,11 @@ class _PatientLabInfoContent extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      );
+    if (Scaffold.maybeOf(context) != null) return content;
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: SafeArea(child: content),
     );
   }
 
@@ -409,8 +413,10 @@ class _PatientLabInfoContent extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                _BoxedBackButton(onTap: onClose),
-                const SizedBox(width: 14),
+                if (showBackNavigation) ...[
+                  _BoxedBackButton(onTap: onClose),
+                  const SizedBox(width: 14),
+                ],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -475,8 +481,10 @@ class _PatientLabInfoContent extends StatelessWidget {
             ),
             child: Row(
               children: [
-                _BoxedBackButton(onTap: onClose, size: 38),
-                const SizedBox(width: 12),
+                if (showBackNavigation) ...[
+                  _BoxedBackButton(onTap: onClose, size: 38),
+                  const SizedBox(width: 12),
+                ],
                 Expanded(
                   child: Text(
                     'Patient Lab Information',
@@ -631,7 +639,7 @@ class _PatientLabInfoContent extends StatelessWidget {
             height: 46,
             alignment: Alignment.center,
             decoration: const BoxDecoration(
-              color: Color(0xFFE8F6F3),
+              color: AppColors.brandTint,
               shape: BoxShape.circle,
             ),
             child: Text(
@@ -683,25 +691,23 @@ class _PatientLabInfoContent extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF0F4FF),
-        borderRadius: BorderRadius.circular(6),
+        color: AppColors.statusAwaitingTint,
+        borderRadius: BorderRadius.circular(Dimensions.radiusControl),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(
+          const Icon(
             Icons.lock_outline_rounded,
             size: 16,
-            color: Color(0xFF4F46E5),
+            color: AppColors.statusAwaitingText,
           ),
-          SizedBox(width: 10),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
               'Read only. Tests, diagnosis and clinical notes are managed by the requesting doctor.',
-              style: TextStyle(
-                fontFamily: AppTextStyles.bodyFamily,
-                fontSize: 12.5,
+              style: AppTextStyles.caption.copyWith(
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF4338CA),
+                color: AppColors.statusAwaitingText,
               ),
             ),
           ),
@@ -768,28 +774,36 @@ class _PatientLabInfoContent extends StatelessWidget {
             ),
           ),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+            height: Dimensions.tableHeaderHeight,
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             decoration: const BoxDecoration(
+              color: AppColors.surfaceMuted,
               border: Border(
-                bottom: BorderSide(color: Color(0xFFF1F5F9)),
+                top: BorderSide(color: AppColors.borderDefault),
+                bottom: BorderSide(color: AppColors.borderDefault),
               ),
             ),
             child: Row(
-              children: headers.map((col) {
-                final child = Text(
-                  col.label,
-                  textAlign: col.alignEnd ? TextAlign.end : TextAlign.start,
-                  style: AppTextStyles.label.copyWith(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textSecondary,
+              children: List.generate(headers.length, (colIndex) {
+                final col = headers[colIndex];
+                final rightPad = colIndex == headers.length - 1 ? 0.0 : 12.0;
+                final child = Padding(
+                  padding: EdgeInsets.only(right: rightPad),
+                  child: Text(
+                    col.label,
+                    textAlign: col.alignEnd ? TextAlign.end : TextAlign.start,
+                    style: AppTextStyles.label.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textSecondary,
+                    ),
                   ),
                 );
                 if (col.fixedWidth != null) {
-                  return SizedBox(width: col.fixedWidth, child: child);
+                  return SizedBox(width: col.fixedWidth! + rightPad, child: child);
                 }
                 return Expanded(flex: col.flex, child: child);
-              }).toList(),
+              }),
             ),
           ),
           ...List.generate(rows.length, (rowIndex) {
@@ -802,25 +816,36 @@ class _PatientLabInfoContent extends StatelessWidget {
                   ? null
                   : const BoxDecoration(
                       border: Border(
-                        bottom: BorderSide(color: Color(0xFFF1F5F9)),
+                        bottom: BorderSide(color: AppColors.surfaceSubtle),
                       ),
                     ),
               child: Row(
                 children: List.generate(headers.length, (colIndex) {
                   final col = headers[colIndex];
+                  final isLastCol = colIndex == headers.length - 1;
                   final cell = cells[colIndex];
+                  final rightPad = isLastCol ? 0.0 : 12.0;
                   if (col.fixedWidth != null) {
-                    return SizedBox(
-                      width: col.fixedWidth,
-                      child: Align(
-                        alignment: col.alignEnd
-                            ? Alignment.centerRight
-                            : Alignment.centerLeft,
-                        child: cell,
+                    return Padding(
+                      padding: EdgeInsets.only(right: rightPad),
+                      child: SizedBox(
+                        width: col.fixedWidth,
+                        child: Align(
+                          alignment: col.alignEnd
+                              ? Alignment.centerRight
+                              : Alignment.centerLeft,
+                          child: cell,
+                        ),
                       ),
                     );
                   }
-                  return Expanded(flex: col.flex, child: cell);
+                  return Expanded(
+                    flex: col.flex,
+                    child: Padding(
+                      padding: EdgeInsets.only(right: rightPad),
+                      child: cell,
+                    ),
+                  );
                 }),
               ),
             );
@@ -880,7 +905,7 @@ class _PatientLabInfoContent extends StatelessWidget {
                   ],
                 ),
               ),
-              if (!isLast) const Divider(height: 1, color: Color(0xFFF1F5F9)),
+              if (!isLast) const Divider(height: 1, color: AppColors.surfaceSubtle),
             ],
           );
         }),
@@ -1038,7 +1063,7 @@ class _DesktopBackPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xFFE8F6F3),
+      color: AppColors.brandTint,
       borderRadius: BorderRadius.circular(Dimensions.radiusControl),
       child: InkWell(
         borderRadius: BorderRadius.circular(Dimensions.radiusControl),

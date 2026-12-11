@@ -9,6 +9,7 @@ import 'package:tendryn/core/utils/app_notice.dart';
 import 'package:tendryn/features/lab_results/controllers/lab_results_controller.dart';
 import 'package:tendryn/features/lab_results/models/lab_referral_model.dart';
 import 'package:tendryn/routes/app_routes.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
 import 'package:tendryn/widgets/common/app_shell.dart';
 
 /// Opens the Create Lab Referral UI across platforms:
@@ -127,7 +128,7 @@ class _MobileCreateLabReferralSheet extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: const Color(0xFFD1D5DB),
+              color: AppColors.borderDefault,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -445,11 +446,11 @@ class _CreateLabReferralFormState extends State<_CreateLabReferralForm> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: const BoxDecoration(
-            color: Colors.white,
+            color: AppColors.backgroundSurface,
             border: Border(top: BorderSide(color: AppColors.borderDefault)),
             boxShadow: [
               BoxShadow(
-                color: Color(0x0A000000),
+                color: AppColors.shadowSubtle,
                 blurRadius: 10,
                 offset: Offset(0, -2),
               ),
@@ -460,53 +461,18 @@ class _CreateLabReferralFormState extends State<_CreateLabReferralForm> {
             child: Row(
               children: [
                 Expanded(
-                  child: SizedBox(
-                    height: 50,
-                    child: OutlinedButton(
-                      onPressed: widget.onClose,
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.textPrimary,
-                        side: const BorderSide(color: AppColors.borderDefault),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                        backgroundColor: Colors.white,
-                      ),
-                      child: const Text(
-                        'Back',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
+                  child: AppButton.secondary(
+                    label: 'Back',
+                    onPressed: widget.onClose,
+                    expand: true,
                   ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
-                  child: SizedBox(
-                    height: 50,
-                    child: ElevatedButton(
-                      onPressed: _onSubmit,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.brandPrimary,
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-                        ),
-                      ),
-                      child: const Text(
-                        'Create Refferal',
-                        style: TextStyle(
-                          fontFamily: AppTextStyles.bodyFamily,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
+                  child: AppButton.primary(
+                    label: 'Create Refferal',
+                    onPressed: _onSubmit,
+                    expand: true,
                   ),
                 ),
               ],

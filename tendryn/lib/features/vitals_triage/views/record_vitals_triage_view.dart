@@ -8,6 +8,7 @@ import 'package:tendryn/core/theme/app_text_styles.dart';
 import 'package:tendryn/core/utils/app_notice.dart';
 import 'package:tendryn/features/dashboard/models/dashboard_model.dart';
 import 'package:tendryn/features/vitals_triage/controllers/record_vitals_triage_controller.dart';
+import 'package:tendryn/widgets/common/app_page_header.dart';
 
 /// Full "Vitals & Triage" record observations screen matching Figma designs:
 /// - Desktop: `media_1794409673687_1bb40c7c.jpg`
@@ -113,26 +114,10 @@ class _DesktopVitalsTriage extends GetView<RecordVitalsTriageController> {
           child: _BackToProfileButton(onTap: controller.cancel),
         ),
         const SizedBox(height: 16),
-        Semantics(
-          header: true,
-          child: const Text(
-            'Vitals & Triage',
-            style: TextStyle(
-              fontFamily: AppTextStyles.headingFamily,
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              color: Color(0xFF1A1C1E),
-            ),
-          ),
-        ),
-        const SizedBox(height: 4),
-        const Text(
-          'Record patient observations and prepare the patient for clinical assessment.',
-          style: TextStyle(
-            fontFamily: AppTextStyles.bodyFamily,
-            fontSize: 14,
-            color: Color(0xFF535F69),
-          ),
+        const AppPageHeader(
+          title: 'Vitals & Triage',
+          subtitle:
+              'Record patient observations and prepare the patient for clinical assessment.',
         ),
         const SizedBox(height: 16),
         _PatientBannerCard(controller: controller, isDesktop: true),
@@ -246,7 +231,7 @@ class _RecordVitalsTriageTopBar extends StatelessWidget {
                     fontFamily: AppTextStyles.headingFamily,
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF1A1C1E),
+                    color: AppColors.textPrimary,
                     height: 1.2,
                   ),
                   maxLines: 1,
@@ -258,7 +243,7 @@ class _RecordVitalsTriageTopBar extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 12,
-                    color: Color(0xFF535F69),
+                    color: AppColors.textSecondary,
                     height: 1.2,
                   ),
                   maxLines: 1,
@@ -283,7 +268,7 @@ class _BackToProfileButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xFFE6F4F1),
+      color: AppColors.brandTint,
       borderRadius: BorderRadius.circular(6),
       child: InkWell(
         borderRadius: BorderRadius.circular(6),
@@ -293,7 +278,7 @@ class _BackToProfileButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: const [
-              Icon(Icons.chevron_left, size: 16, color: Color(0xFF00685F)),
+              Icon(Icons.chevron_left, size: 16, color: AppColors.brandPrimary),
               SizedBox(width: 4),
               Text(
                 'Back to Patient profile',
@@ -301,7 +286,7 @@ class _BackToProfileButton extends StatelessWidget {
                   fontFamily: AppTextStyles.bodyFamily,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF00685F),
+                  color: AppColors.brandPrimary,
                 ),
               ),
             ],
@@ -362,7 +347,7 @@ class _PatientBannerCard extends StatelessWidget {
       width: 48,
       height: 48,
       decoration: const BoxDecoration(
-        color: Color(0xFFE6F4F1),
+        color: AppColors.brandTint,
         shape: BoxShape.circle,
       ),
       alignment: Alignment.center,
@@ -372,7 +357,7 @@ class _PatientBannerCard extends StatelessWidget {
           fontFamily: AppTextStyles.headingFamily,
           fontSize: 16,
           fontWeight: FontWeight.w700,
-          color: Color(0xFF00685F),
+          color: AppColors.brandPrimary,
         ),
       ),
     );
@@ -388,7 +373,7 @@ class _PatientBannerCard extends StatelessWidget {
             fontFamily: AppTextStyles.headingFamily,
             fontSize: 16,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF1A1C1E),
+            color: AppColors.textPrimary,
           ),
         ),
         const SizedBox(height: 2),
@@ -398,7 +383,7 @@ class _PatientBannerCard extends StatelessWidget {
             style: const TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
-              color: Color(0xFF535F69),
+              color: AppColors.textSecondary,
             ),
           )
         else ...[
@@ -407,7 +392,7 @@ class _PatientBannerCard extends StatelessWidget {
             style: const TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
-              color: Color(0xFF535F69),
+              color: AppColors.textSecondary,
             ),
           ),
           Text(
@@ -415,7 +400,7 @@ class _PatientBannerCard extends StatelessWidget {
             style: const TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
-              color: Color(0xFF535F69),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -435,14 +420,14 @@ class _PatientBannerCard extends StatelessWidget {
               style: TextStyle(
                 fontFamily: AppTextStyles.bodyFamily,
                 fontSize: 11,
-                color: Color(0xFF64748B),
+                color: AppColors.textSecondary,
               ),
             ),
             const SizedBox(height: 4),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: AppColors.feedbackInfoTint,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: const Text(
@@ -451,7 +436,7 @@ class _PatientBannerCard extends StatelessWidget {
                   fontFamily: AppTextStyles.bodyFamily,
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF1D4ED8),
+                  color: AppColors.feedbackInfo,
                 ),
               ),
             ),
@@ -466,23 +451,23 @@ class _PatientBannerCard extends StatelessWidget {
               style: TextStyle(
                 fontFamily: AppTextStyles.bodyFamily,
                 fontSize: 11,
-                color: Color(0xFF64748B),
+                color: AppColors.textSecondary,
               ),
             ),
             const SizedBox(height: 4),
             Obx(() {
               final priority = controller.selectedPriority.value;
               final (dotColor, label) = switch (priority) {
-                QueuePriority.routine => (const Color(0xFF10B981), 'Routine'),
-                QueuePriority.urgent => (const Color(0xFFF59E0B), 'Urgent'),
-                QueuePriority.emergency => (const Color(0xFFEF4444), 'Emergency'),
+                QueuePriority.routine => (AppColors.triageGreen, 'Routine'),
+                QueuePriority.urgent => (AppColors.priorityUrgent, 'Urgent'),
+                QueuePriority.emergency => (AppColors.priorityEmergency, 'Emergency'),
               };
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
+                  border: Border.all(color: AppColors.borderDefault, width: 1),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -499,7 +484,7 @@ class _PatientBannerCard extends StatelessWidget {
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF1A1C1E),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ],
@@ -525,13 +510,13 @@ class _AllergyBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEE2E2),
+        color: AppColors.safetyCriticalBackground,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFFCA5A5), width: 1),
+        border: Border.all(color: AppColors.errorAlertBorder, width: 1),
       ),
       child: Row(
         children: [
-          const Icon(AppIcons.alert, size: 18, color: Color(0xFFDC2626)),
+          const Icon(AppIcons.alert, size: 18, color: AppColors.priorityEmergency),
           const SizedBox(width: 10),
           Text(
             'Allergy: $allergy',
@@ -539,7 +524,7 @@ class _AllergyBanner extends StatelessWidget {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 14,
               fontWeight: FontWeight.w600,
-              color: Color(0xFFDC2626),
+              color: AppColors.priorityEmergency,
             ),
           ),
         ],
@@ -573,7 +558,7 @@ class _PresentingComplaintCard extends StatelessWidget {
               fontFamily: AppTextStyles.headingFamily,
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF1A1C1E),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 2),
@@ -582,7 +567,7 @@ class _PresentingComplaintCard extends StatelessWidget {
             style: const TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
-              color: Color(0xFF535F69),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 16),
@@ -592,7 +577,7 @@ class _PresentingComplaintCard extends StatelessWidget {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF1A1C1E),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 6),
@@ -603,7 +588,7 @@ class _PresentingComplaintCard extends StatelessWidget {
             style: const TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 14,
-              color: Color(0xFF1A1C1E),
+              color: AppColors.textPrimary,
               fontWeight: FontWeight.w500,
             ),
             decoration: InputDecoration(
@@ -620,7 +605,7 @@ class _PresentingComplaintCard extends StatelessWidget {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFF00685F), width: 1.5),
+                borderSide: const BorderSide(color: AppColors.brandPrimary, width: 1.5),
               ),
             ),
           ),
@@ -630,7 +615,7 @@ class _PresentingComplaintCard extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 12,
-              color: Color(0xFF64748B),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -664,7 +649,7 @@ class _TriagePriorityCard extends StatelessWidget {
               fontFamily: AppTextStyles.headingFamily,
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF1A1C1E),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 2),
@@ -673,7 +658,7 @@ class _TriagePriorityCard extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
-              color: Color(0xFF535F69),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 16),
@@ -683,7 +668,7 @@ class _TriagePriorityCard extends StatelessWidget {
                 _PriorityRadioItem(
                   priority: QueuePriority.routine,
                   label: 'Routine',
-                  dotColor: const Color(0xFF10B981),
+                  dotColor: AppColors.triageGreen,
                   description: 'Stable, can wait for the doctor',
                   isSelected: controller.selectedPriority.value == QueuePriority.routine,
                   onTap: () => controller.setPriority(QueuePriority.routine),
@@ -692,7 +677,7 @@ class _TriagePriorityCard extends StatelessWidget {
                 _PriorityRadioItem(
                   priority: QueuePriority.urgent,
                   label: 'Urgent',
-                  dotColor: const Color(0xFFF59E0B),
+                  dotColor: AppColors.priorityUrgent,
                   description: 'Needs to be seen soon',
                   isSelected: controller.selectedPriority.value == QueuePriority.urgent,
                   onTap: () => controller.setPriority(QueuePriority.urgent),
@@ -701,7 +686,7 @@ class _TriagePriorityCard extends StatelessWidget {
                 _PriorityRadioItem(
                   priority: QueuePriority.emergency,
                   label: 'Emergency',
-                  dotColor: const Color(0xFFEF4444),
+                  dotColor: AppColors.priorityEmergency,
                   description: 'Needs immediate attention',
                   isSelected: controller.selectedPriority.value == QueuePriority.emergency,
                   onTap: () => controller.setPriority(QueuePriority.emergency),
@@ -734,8 +719,8 @@ class _PriorityRadioItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderColor = isSelected ? const Color(0xFF00685F) : AppColors.borderDefault;
-    final bgColor = isSelected ? const Color(0xFFE6F4F1) : Colors.white;
+    final borderColor = isSelected ? AppColors.brandPrimary : AppColors.borderDefault;
+    final bgColor = isSelected ? AppColors.brandTint : Colors.white;
 
     return Material(
       color: bgColor,
@@ -757,7 +742,7 @@ class _PriorityRadioItem extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: isSelected ? const Color(0xFF00685F) : const Color(0xFF94A3B8),
+                    color: isSelected ? AppColors.brandPrimary : AppColors.textDisabled,
                     width: 2,
                   ),
                 ),
@@ -768,7 +753,7 @@ class _PriorityRadioItem extends StatelessWidget {
                         height: 10,
                         decoration: const BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Color(0xFF00685F),
+                          color: AppColors.brandPrimary,
                         ),
                       )
                     : null,
@@ -780,7 +765,7 @@ class _PriorityRadioItem extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
+                  border: Border.all(color: AppColors.borderDefault, width: 1),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -797,7 +782,7 @@ class _PriorityRadioItem extends StatelessWidget {
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF1A1C1E),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                   ],
@@ -811,7 +796,7 @@ class _PriorityRadioItem extends StatelessWidget {
                   style: const TextStyle(
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 13,
-                    color: Color(0xFF535F69),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -849,7 +834,7 @@ class _VitalSignsCard extends StatelessWidget {
               fontFamily: AppTextStyles.headingFamily,
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF1A1C1E),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 2),
@@ -858,7 +843,7 @@ class _VitalSignsCard extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
-              color: Color(0xFF535F69),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 16),
@@ -1047,7 +1032,7 @@ class _VitalInputField extends StatelessWidget {
             fontFamily: AppTextStyles.bodyFamily,
             fontSize: 13,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF1A1C1E),
+            color: AppColors.textPrimary,
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -1057,7 +1042,7 @@ class _VitalInputField extends StatelessWidget {
           height: 44,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
-            color: isReadOnly ? const Color(0xFFF8FAFC) : Colors.white,
+            color: isReadOnly ? AppColors.surfaceMuted : Colors.white,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(color: AppColors.borderDefault, width: 1),
           ),
@@ -1071,7 +1056,7 @@ class _VitalInputField extends StatelessWidget {
                           fontFamily: AppTextStyles.bodyFamily,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF1A1C1E),
+                          color: AppColors.textPrimary,
                         ),
                       )
                     : TextField(
@@ -1080,7 +1065,7 @@ class _VitalInputField extends StatelessWidget {
                           fontFamily: AppTextStyles.bodyFamily,
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF1A1C1E),
+                          color: AppColors.textPrimary,
                         ),
                         decoration: const InputDecoration(
                           border: InputBorder.none,
@@ -1104,11 +1089,11 @@ class _VitalInputField extends StatelessWidget {
                   style: const TextStyle(
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 13,
-                    color: Color(0xFF64748B),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               if (suffixIcon != null)
-                Icon(suffixIcon, size: 16, color: const Color(0xFF94A3B8)),
+                Icon(suffixIcon, size: 16, color: AppColors.textDisabled),
             ],
           ),
         ),
@@ -1118,7 +1103,7 @@ class _VitalInputField extends StatelessWidget {
           style: const TextStyle(
             fontFamily: AppTextStyles.bodyFamily,
             fontSize: 12,
-            color: Color(0xFF64748B),
+            color: AppColors.textSecondary,
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -1153,7 +1138,7 @@ class _TriageNotesCard extends StatelessWidget {
               fontFamily: AppTextStyles.headingFamily,
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF1A1C1E),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 2),
@@ -1162,7 +1147,7 @@ class _TriageNotesCard extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
-              color: Color(0xFF535F69),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 16),
@@ -1172,7 +1157,7 @@ class _TriageNotesCard extends StatelessWidget {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF1A1C1E),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 6),
@@ -1183,7 +1168,7 @@ class _TriageNotesCard extends StatelessWidget {
             style: const TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 14,
-              color: Color(0xFF1A1C1E),
+              color: AppColors.textPrimary,
               fontWeight: FontWeight.w500,
             ),
             decoration: InputDecoration(
@@ -1200,7 +1185,7 @@ class _TriageNotesCard extends StatelessWidget {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8),
-                borderSide: const BorderSide(color: Color(0xFF00685F), width: 1.5),
+                borderSide: const BorderSide(color: AppColors.brandPrimary, width: 1.5),
               ),
             ),
           ),
@@ -1210,7 +1195,7 @@ class _TriageNotesCard extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 12,
-              color: Color(0xFF64748B),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -1243,7 +1228,7 @@ class _DesktopActionBar extends StatelessWidget {
               style: TextStyle(
                 fontFamily: AppTextStyles.bodyFamily,
                 fontSize: 13,
-                color: Color(0xFF535F69),
+                color: AppColors.textSecondary,
               ),
             ),
           ),
@@ -1257,7 +1242,7 @@ class _DesktopActionBar extends StatelessWidget {
           _ActionButton(
             label: 'Save triage',
             isPrimary: false,
-            textColor: const Color(0xFF00685F),
+            textColor: AppColors.brandPrimary,
             onTap: controller.saveTriage,
           ),
           const SizedBox(width: 12),
@@ -1306,7 +1291,7 @@ class _TabletActionBar extends StatelessWidget {
             child: _ActionButton(
               label: 'Save triage',
               isPrimary: false,
-              textColor: const Color(0xFF00685F),
+              textColor: AppColors.brandPrimary,
               onTap: controller.saveTriage,
             ),
           ),
@@ -1346,7 +1331,7 @@ class _MobileActionBar extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
-              color: Color(0xFF535F69),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 16),
@@ -1379,7 +1364,7 @@ class _MobileActionBar extends StatelessWidget {
                   label: 'Save triage',
                   isPrimary: false,
                   height: 48,
-                  textColor: const Color(0xFF00685F),
+                  textColor: AppColors.brandPrimary,
                   onTap: controller.saveTriage,
                 ),
               ),
@@ -1420,14 +1405,14 @@ class _ActionButtonState extends State<_ActionButton> {
     final BorderSide borderSide;
 
     if (widget.isPrimary) {
-      bgColor = _hovered ? AppColors.brandHover : const Color(0xFF00685F);
+      bgColor = _hovered ? AppColors.brandHover : AppColors.brandPrimary;
       effectiveText = Colors.white;
       borderSide = BorderSide.none;
     } else {
       bgColor = _hovered ? AppColors.brandTint : Colors.white;
-      effectiveText = widget.textColor ?? const Color(0xFF535F69);
+      effectiveText = widget.textColor ?? AppColors.textSecondary;
       borderSide = BorderSide(
-        color: _hovered ? const Color(0xFF00685F) : AppColors.borderDefault,
+        color: _hovered ? AppColors.brandPrimary : AppColors.borderDefault,
         width: 1,
       );
     }
@@ -1473,9 +1458,9 @@ class _ActionButtonState extends State<_ActionButton> {
 
 Color _reviewPriorityColor(QueuePriority priority) {
   return switch (priority) {
-    QueuePriority.emergency => const Color(0xFFDC2626),
-    QueuePriority.urgent => const Color(0xFFEA580C),
-    QueuePriority.routine => const Color(0xFF16A34A),
+    QueuePriority.emergency => AppColors.priorityEmergency,
+    QueuePriority.urgent => AppColors.triageOrange,
+    QueuePriority.routine => AppColors.triageGreen,
   };
 }
 
@@ -1505,7 +1490,7 @@ void _showMobileReviewSheet(
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFCBD5E1),
+                  color: AppColors.borderDefault,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -1524,7 +1509,7 @@ void _showMobileReviewSheet(
                             fontFamily: AppTextStyles.headingFamily,
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF1E293B),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -1533,20 +1518,20 @@ void _showMobileReviewSheet(
                           style: const TextStyle(
                             fontFamily: AppTextStyles.bodyFamily,
                             fontSize: 13,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close, color: Color(0xFF64748B)),
+                    icon: const Icon(Icons.close, color: AppColors.textSecondary),
                     onPressed: () => Navigator.of(ctx).pop(),
                   ),
                 ],
               ),
             ),
-            const Divider(height: 1, thickness: 1, color: Color(0xFFF1F5F9)),
+            const Divider(height: 1, thickness: 1, color: AppColors.surfaceSubtle),
             Flexible(
               child: ListView(
                 shrinkWrap: true,
@@ -1560,7 +1545,7 @@ void _showMobileReviewSheet(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
               decoration: const BoxDecoration(
                 color: Colors.white,
-                border: Border(top: BorderSide(color: Color(0xFFF1F5F9), width: 1)),
+                border: Border(top: BorderSide(color: AppColors.surfaceSubtle, width: 1)),
               ),
               child: Row(
                 children: [
@@ -1569,7 +1554,7 @@ void _showMobileReviewSheet(
                       label: 'Back to edit',
                       isPrimary: false,
                       height: 48,
-                      textColor: const Color(0xFF00685F),
+                      textColor: AppColors.brandPrimary,
                       onTap: () => Navigator.of(ctx).pop(),
                     ),
                   ),
@@ -1664,7 +1649,7 @@ class _TabletReviewTriageView extends StatelessWidget {
                         fontFamily: AppTextStyles.headingFamily,
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF1E293B),
+                        color: AppColors.textPrimary,
                         height: 1.2,
                       ),
                     ),
@@ -1674,7 +1659,7 @@ class _TabletReviewTriageView extends StatelessWidget {
                       style: const TextStyle(
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 14,
-                        color: Color(0xFF535F69),
+                        color: AppColors.textSecondary,
                         height: 1.2,
                       ),
                     ),
@@ -1780,7 +1765,7 @@ class _DesktopReviewDrawer extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 18, 16, 16),
             decoration: const BoxDecoration(
               border: Border(
-                bottom: BorderSide(color: Color(0xFFF1F5F9), width: 1),
+                bottom: BorderSide(color: AppColors.surfaceSubtle, width: 1),
               ),
             ),
             child: Row(
@@ -1795,7 +1780,7 @@ class _DesktopReviewDrawer extends StatelessWidget {
                           fontFamily: AppTextStyles.headingFamily,
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF1E293B),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 2),
@@ -1804,7 +1789,7 @@ class _DesktopReviewDrawer extends StatelessWidget {
                         style: const TextStyle(
                           fontFamily: AppTextStyles.bodyFamily,
                           fontSize: 13,
-                          color: Color(0xFF64748B),
+                          color: AppColors.textSecondary,
                         ),
                       ),
                     ],
@@ -1819,14 +1804,14 @@ class _DesktopReviewDrawer extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(
-                        color: const Color(0xFFE2E8F0),
+                        color: AppColors.borderDefault,
                         width: 1,
                       ),
                     ),
                     child: const Icon(
                       Icons.close,
                       size: 18,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ),
@@ -1846,7 +1831,7 @@ class _DesktopReviewDrawer extends StatelessWidget {
             decoration: const BoxDecoration(
               color: Colors.white,
               border: Border(
-                top: BorderSide(color: Color(0xFFF1F5F9), width: 1),
+                top: BorderSide(color: AppColors.surfaceSubtle, width: 1),
               ),
             ),
             child: Row(
@@ -1856,7 +1841,7 @@ class _DesktopReviewDrawer extends StatelessWidget {
                     label: 'Back to edit',
                     isPrimary: false,
                     height: 44,
-                    textColor: const Color(0xFF00685F),
+                    textColor: AppColors.brandPrimary,
                     onTap: onClose ?? () => controller.isReviewing.value = false,
                   ),
                 ),
@@ -1950,7 +1935,7 @@ class _ReviewTriageContent extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE6F4F1),
+                  color: AppColors.brandTint,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -1961,7 +1946,7 @@ class _ReviewTriageContent extends StatelessWidget {
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF005149),
+                        color: AppColors.brandHover,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -1972,7 +1957,7 @@ class _ReviewTriageContent extends StatelessWidget {
                           fontFamily: AppTextStyles.bodyFamily,
                           fontSize: 14,
                           fontWeight: FontWeight.w400,
-                          color: Color(0xFF1E293B),
+                          color: AppColors.textPrimary,
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -1988,7 +1973,7 @@ class _ReviewTriageContent extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFFE2E8F0), width: 1),
+                border: Border.all(color: AppColors.borderDefault, width: 1),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -2009,7 +1994,7 @@ class _ReviewTriageContent extends StatelessWidget {
                       fontFamily: AppTextStyles.bodyFamily,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF1E293B),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                 ],
@@ -2026,24 +2011,24 @@ class _ReviewTriageContent extends StatelessWidget {
             fontFamily: AppTextStyles.headingFamily,
             fontSize: 16,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF1E293B),
+            color: AppColors.textPrimary,
           ),
         ),
         const SizedBox(height: 12),
         _ReviewVitalRow(label: 'Blood pressure', value: '$bpText mmHg'),
-        const Divider(height: 1, thickness: 1, color: Color(0xFFF1F5F9)),
+        const Divider(height: 1, thickness: 1, color: AppColors.surfaceSubtle),
         _ReviewVitalRow(label: 'Pulse', value: '$pulseText bpm'),
-        const Divider(height: 1, thickness: 1, color: Color(0xFFF1F5F9)),
+        const Divider(height: 1, thickness: 1, color: AppColors.surfaceSubtle),
         _ReviewVitalRow(label: 'Temperature', value: '$tempText °C'),
-        const Divider(height: 1, thickness: 1, color: Color(0xFFF1F5F9)),
+        const Divider(height: 1, thickness: 1, color: AppColors.surfaceSubtle),
         _ReviewVitalRow(label: 'Weight', value: '$weightText kg'),
-        const Divider(height: 1, thickness: 1, color: Color(0xFFF1F5F9)),
+        const Divider(height: 1, thickness: 1, color: AppColors.surfaceSubtle),
         _ReviewVitalRow(label: 'Height', value: '$heightText cm'),
-        const Divider(height: 1, thickness: 1, color: Color(0xFFF1F5F9)),
+        const Divider(height: 1, thickness: 1, color: AppColors.surfaceSubtle),
         _ReviewVitalRow(label: 'BMI', value: bmiVal),
-        const Divider(height: 1, thickness: 1, color: Color(0xFFF1F5F9)),
+        const Divider(height: 1, thickness: 1, color: AppColors.surfaceSubtle),
         _ReviewVitalRow(label: 'Blood glucose', value: '$glucoseText mmol/L'),
-        const Divider(height: 1, thickness: 1, color: Color(0xFFF1F5F9)),
+        const Divider(height: 1, thickness: 1, color: AppColors.surfaceSubtle),
         _ReviewVitalRow(label: 'Oxygen saturation', value: '$o2Text %'),
         const SizedBox(height: 20),
 
@@ -2052,7 +2037,7 @@ class _ReviewTriageContent extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: const Color(0xFFF8FAFC),
+            color: AppColors.surfaceMuted,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Column(
@@ -2064,7 +2049,7 @@ class _ReviewTriageContent extends StatelessWidget {
                   fontFamily: AppTextStyles.headingFamily,
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF1E293B),
+                  color: AppColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 8),
@@ -2073,7 +2058,7 @@ class _ReviewTriageContent extends StatelessWidget {
                 style: const TextStyle(
                   fontFamily: AppTextStyles.bodyFamily,
                   fontSize: 14,
-                  color: Color(0xFF334155),
+                  color: AppColors.textPrimary,
                   height: 1.4,
                 ),
               ),
@@ -2087,7 +2072,7 @@ class _ReviewTriageContent extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: const Color(0xFFEFF6FF),
+            color: AppColors.feedbackInfoTint,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
@@ -2098,7 +2083,7 @@ class _ReviewTriageContent extends StatelessWidget {
                 child: Icon(
                   Icons.info_outline,
                   size: 20,
-                  color: Color(0xFF2563EB),
+                  color: AppColors.syncSyncing,
                 ),
               ),
               const SizedBox(width: 12),
@@ -2112,7 +2097,7 @@ class _ReviewTriageContent extends StatelessWidget {
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF1D4ED8),
+                        color: AppColors.feedbackInfo,
                       ),
                     ),
                     SizedBox(height: 3),
@@ -2121,7 +2106,7 @@ class _ReviewTriageContent extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 13,
-                        color: Color(0xFF1E40AF),
+                        color: AppColors.feedbackInfo,
                         height: 1.3,
                       ),
                     ),
@@ -2154,7 +2139,7 @@ class _ReviewVitalRow extends StatelessWidget {
             style: const TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 14,
-              color: Color(0xFF64748B),
+              color: AppColors.textSecondary,
               fontWeight: FontWeight.w400,
             ),
           ),
@@ -2164,7 +2149,7 @@ class _ReviewVitalRow extends StatelessWidget {
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 14,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF1E293B),
+              color: AppColors.textPrimary,
             ),
           ),
         ],
@@ -2200,7 +2185,7 @@ void _showTriageCompleted(
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFCBD5E1),
+                    color: AppColors.borderDefault,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -2301,13 +2286,13 @@ class _TriageCompletedContent extends StatelessWidget {
           width: 52,
           height: 52,
           decoration: const BoxDecoration(
-            color: Color(0xFFE6F5F3),
+            color: AppColors.brandTint,
             shape: BoxShape.circle,
           ),
           child: const Icon(
             Icons.check,
             size: 26,
-            color: Color(0xFF00685F),
+            color: AppColors.brandPrimary,
           ),
         ),
         const SizedBox(height: 16),
@@ -2318,7 +2303,7 @@ class _TriageCompletedContent extends StatelessWidget {
             fontFamily: AppTextStyles.headingFamily,
             fontSize: 22,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF1A1C1E),
+            color: AppColors.textPrimary,
           ),
         ),
         const SizedBox(height: 8),
@@ -2328,7 +2313,7 @@ class _TriageCompletedContent extends StatelessWidget {
           style: TextStyle(
             fontFamily: AppTextStyles.bodyFamily,
             fontSize: 14,
-            color: Color(0xFF535F69),
+            color: AppColors.textSecondary,
             height: 1.4,
           ),
         ),
@@ -2336,8 +2321,8 @@ class _TriageCompletedContent extends StatelessWidget {
         Container(
           decoration: const BoxDecoration(
             border: Border(
-              top: BorderSide(color: Color(0xFFF1F5F9), width: 1),
-              bottom: BorderSide(color: Color(0xFFF1F5F9), width: 1),
+              top: BorderSide(color: AppColors.surfaceSubtle, width: 1),
+              bottom: BorderSide(color: AppColors.surfaceSubtle, width: 1),
             ),
           ),
           child: Column(
@@ -2350,18 +2335,18 @@ class _TriageCompletedContent extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF1A1C1E),
+                    color: AppColors.textPrimary,
                   ),
                 ),
               ),
-              const Divider(height: 1, color: Color(0xFFF1F5F9)),
+              const Divider(height: 1, color: AppColors.surfaceSubtle),
               _TriageDetailRow(
                 label: 'Triage priority',
                 valueWidget: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borderDefault),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -2381,20 +2366,20 @@ class _TriageCompletedContent extends StatelessWidget {
                           fontFamily: AppTextStyles.bodyFamily,
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF1E293B),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ],
                   ),
                 ),
               ),
-              const Divider(height: 1, color: Color(0xFFF1F5F9)),
+              const Divider(height: 1, color: AppColors.surfaceSubtle),
               _TriageDetailRow(
                 label: 'Queue status',
                 valueWidget: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE6F5F3),
+                    color: AppColors.brandTint,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: const Text(
@@ -2403,12 +2388,12 @@ class _TriageCompletedContent extends StatelessWidget {
                       fontFamily: AppTextStyles.bodyFamily,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF00685F),
+                      color: AppColors.brandPrimary,
                     ),
                   ),
                 ),
               ),
-              const Divider(height: 1, color: Color(0xFFF1F5F9)),
+              const Divider(height: 1, color: AppColors.surfaceSubtle),
               _TriageDetailRow(
                 label: 'Assigned practitioner',
                 valueWidget: const Text(
@@ -2417,7 +2402,7 @@ class _TriageCompletedContent extends StatelessWidget {
                     fontFamily: AppTextStyles.bodyFamily,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF1A1C1E),
+                    color: AppColors.textPrimary,
                   ),
                 ),
               ),
@@ -2432,7 +2417,7 @@ class _TriageCompletedContent extends StatelessWidget {
                 label: 'View patient',
                 isPrimary: false,
                 height: 44,
-                textColor: const Color(0xFF00685F),
+                textColor: AppColors.brandPrimary,
                 onTap: onViewPatient,
               ),
             ),
@@ -2473,7 +2458,7 @@ class _TriageDetailRow extends StatelessWidget {
             style: const TextStyle(
               fontFamily: AppTextStyles.bodyFamily,
               fontSize: 13,
-              color: Color(0xFF535F69),
+              color: AppColors.textSecondary,
             ),
           ),
           valueWidget,

@@ -86,14 +86,10 @@ class _PatientsDesktopState extends State<PatientsDesktop> {
                 children: [
                   Semantics(
                     header: true,
-                    child: const Text(
+                    child: Text(
                       'Patients',
-                      style: TextStyle(
-                        fontFamily: AppTextStyles.bodyFamily,
-                        fontSize: 30,
-                        fontWeight: FontWeight.w700,
+                      style: AppTextStyles.h1.copyWith(
                         color: AppColors.textPrimary,
-                        letterSpacing: -0.5,
                       ),
                     ),
                   ),
@@ -467,7 +463,8 @@ class _PatientsDesktopState extends State<PatientsDesktop> {
                       ),
                     ),
                   ),
-                  Expanded(
+                  SizedBox(
+                    width: 72,
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: Text(
@@ -549,7 +546,8 @@ class _PatientsDesktopState extends State<PatientsDesktop> {
                       ),
                     ),
                     // Action
-                    Expanded(
+                    SizedBox(
+                      width: 72,
                       child: Align(
                         alignment: Alignment.centerRight,
                         child: _DoctorPatientActionMenu(
@@ -594,58 +592,38 @@ class _DoctorPatientActionMenu extends StatefulWidget {
 class _DoctorPatientActionMenuState extends State<_DoctorPatientActionMenu> {
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Theme(
-      data: theme.copyWith(
-        hoverColor: Colors.transparent,
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        focusColor: Colors.transparent,
-        splashFactory: NoSplash.splashFactory,
-        popupMenuTheme: const PopupMenuThemeData(
-          color: Colors.white,
-          elevation: 6,
-          shadowColor: Color(0x1F000000),
-          surfaceTintColor: Colors.transparent,
-        ),
+    return PopupMenuButton<String>(
+      tooltip: 'Actions for ${widget.patient.name}',
+      padding: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      constraints: const BoxConstraints.tightFor(width: 212),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Dimensions.radiusControl),
+        side: const BorderSide(color: AppColors.borderDefault),
       ),
-      child: PopupMenuButton<String>(
-        tooltip: 'Actions for ${widget.patient.name}',
-        padding: EdgeInsets.zero,
-        color: Colors.white,
-        elevation: 6,
-        shadowColor: const Color(0x1F000000),
-        surfaceTintColor: Colors.transparent,
-        clipBehavior: Clip.antiAlias,
-        constraints: const BoxConstraints.tightFor(width: 212),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-          side: const BorderSide(color: AppColors.borderDefault),
+      onSelected: (action) {
+        if (action == 'profile') {
+          widget.onViewProfile(widget.patient);
+        } else {
+          AppNavigation.goToConsultationWorkspace(
+            returnRoute: AppRoutes.patients,
+            patient: widget.patient,
+          );
+        }
+      },
+      itemBuilder: (_) => [
+        const AppActionMenuItem<String>(
+          value: 'profile',
+          label: 'View Profile',
+          alignment: Alignment.center,
         ),
-        onSelected: (action) {
-          if (action == 'profile') {
-            widget.onViewProfile(widget.patient);
-          } else {
-            AppNavigation.goToConsultationWorkspace(
-              returnRoute: AppRoutes.patients,
-              patient: widget.patient,
-            );
-          }
-        },
-        itemBuilder: (_) => [
-          const AppActionMenuItem<String>(
-            value: 'profile',
-            label: 'View Profile',
-            alignment: Alignment.center,
-          ),
-          const AppActionMenuItem<String>(
-            value: 'consultation',
-            label: 'Start Consultation',
-            alignment: Alignment.center,
-          ),
-        ],
-        child: const AppActionsBoxButton(icon: Icons.more_vert),
-      ),
+        const AppActionMenuItem<String>(
+          value: 'consultation',
+          label: 'Start Consultation',
+          alignment: Alignment.center,
+        ),
+      ],
+      child: const AppActionsBoxButton(icon: Icons.more_vert),
     );
   }
 }

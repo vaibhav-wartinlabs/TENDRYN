@@ -14,6 +14,9 @@ abstract class AppIcons {
   static const IconData notifications = LucideIcons.bell;
   static const IconData consultations = LucideIcons.fileText;
   static const IconData labResults = LucideIcons.flaskConical;
+  static const IconData dispensing = LucideIcons.pill;
+  static const IconData stock = LucideIcons.package;
+  static const IconData suppliers = LucideIcons.truck;
   static const IconData more = LucideIcons.menu;
 
   // Actions and status

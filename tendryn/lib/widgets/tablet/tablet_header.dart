@@ -50,7 +50,10 @@ class TabletHeader extends GetView<AuthController> {
         final user = hasAuth ? controller.user : null;
         final clinicName = user?.clinicName ?? 'Ubuntu Family Clinic';
 
-        if (hasRole && (RoleController.to.currentRole.value == ClinicRole.nurse || RoleController.to.currentRole.value == ClinicRole.labStaff)) {
+        if (hasRole &&
+            (RoleController.to.currentRole.value == ClinicRole.nurse ||
+                RoleController.to.currentRole.value == ClinicRole.labStaff ||
+                RoleController.to.currentRole.value == ClinicRole.pharmacist)) {
           final role = RoleController.to.currentRole.value;
           final name = user?.name ?? role.demoUserName;
           return Row(

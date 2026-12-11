@@ -130,6 +130,8 @@ class AppShell extends StatelessWidget {
                 route == AppRoutes.recordVitalsTriage);
         final isLabStaff =
             RoleController.to.currentRole.value == ClinicRole.labStaff;
+        final isPharmacist =
+            RoleController.to.currentRole.value == ClinicRole.pharmacist;
         final isImplementedInDoctor =
             route == AppRoutes.dashboard ||
             route == AppRoutes.queue ||
@@ -145,9 +147,16 @@ class AppShell extends StatelessWidget {
             route == AppRoutes.labResults ||
             route == AppRoutes.labResultDetails ||
             route == AppRoutes.patientLabInfo;
+        final isImplementedInPharmacist =
+            route == AppRoutes.dispensing ||
+            route == AppRoutes.prescriptionDetails ||
+            route == AppRoutes.stockCheck ||
+            route == AppRoutes.dispensingReview ||
+            route == AppRoutes.dispensingCompleted;
         final isComingSoon =
             (isDoctor && !isImplementedInDoctor) ||
-            (isLabStaff && !isImplementedInLabStaff);
+            (isLabStaff && !isImplementedInLabStaff) ||
+            (isPharmacist && !isImplementedInPharmacist);
         final pageContent = isComingSoon
             ? DoctorComingSoonView(title: RouteNames.titleOf(route))
             : child;

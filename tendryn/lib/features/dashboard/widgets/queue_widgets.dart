@@ -519,13 +519,15 @@ class DoctorQueueTable extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Expanded(
+                  const SizedBox(
+                    width: 72,
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: Text(
                         'Action',
-                        style: AppTextStyles.caption.copyWith(
-                          color: scheme.onSurfaceVariant,
+                        style: TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -599,7 +601,8 @@ class DoctorQueueTable extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Expanded(
+                  SizedBox(
+                    width: 72,
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: InkWell(

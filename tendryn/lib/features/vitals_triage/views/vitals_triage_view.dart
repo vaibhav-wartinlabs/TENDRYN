@@ -6,6 +6,7 @@ import 'package:tendryn/core/theme/app_colors.dart';
 import 'package:tendryn/core/theme/app_text_styles.dart';
 import 'package:tendryn/features/vitals_triage/controllers/vitals_triage_controller.dart';
 import 'package:tendryn/features/vitals_triage/widgets/vitals_triage_widgets.dart';
+import 'package:tendryn/widgets/common/app_page_header.dart';
 
 /// Main screen for Vitals & Triage (Nurse role).
 class VitalsTriageView extends GetView<VitalsTriageController> {
@@ -31,44 +32,30 @@ class _VitalsTriageMobile extends GetView<VitalsTriageController> {
     return ListView(
       padding: const EdgeInsets.all(Dimensions.pageMarginMobile),
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            'Vitals & Triage',
-            style: AppTextStyles.h2Bold.copyWith(color: AppColors.textPrimary),
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          'Patients waiting for or currently in triage. Select a patient to record observations.',
-          style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
+        const AppPageHeader(
+          title: 'Vitals & Triage',
+          subtitle: 'Patients waiting for or currently in triage. Select a patient to record observations.',
         ),
         const SizedBox(height: Dimensions.spaceLg),
         VitalsTriageSearchToolbar(onChanged: controller.search),
         const SizedBox(height: Dimensions.spaceLg),
-        const Text(
+        Text(
           'Awaiting triage',
-          style: TextStyle(
-            fontFamily: AppTextStyles.headingFamily,
-            fontSize: 18,
+          style: AppTextStyles.h3Mobile.copyWith(
             fontWeight: FontWeight.w700,
-            color: Color(0xFF1A1C1E),
+            color: AppColors.textPrimary,
           ),
         ),
         const SizedBox(height: Dimensions.spaceSm),
         Obx(() {
           final rows = controller.filteredEntries;
           if (rows.isEmpty) {
-            return const Padding(
-              padding: EdgeInsets.symmetric(vertical: 32),
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
               child: Center(
                 child: Text(
                   'No patients found',
-                  style: TextStyle(
-                    fontFamily: AppTextStyles.bodyFamily,
-                    fontSize: 14,
-                    color: Color(0xFF535F69),
-                  ),
+                  style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
                 ),
               ),
             );
@@ -101,17 +88,9 @@ class _VitalsTriageTablet extends GetView<VitalsTriageController> {
     return ListView(
       padding: const EdgeInsets.all(Dimensions.pageMarginTablet),
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            'Vitals & Triage',
-            style: AppTextStyles.h2Bold.copyWith(color: AppColors.textPrimary),
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          'Patients waiting for or currently in triage. Select a patient to record observations.',
-          style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
+        const AppPageHeader(
+          title: 'Vitals & Triage',
+          subtitle: 'Patients waiting for or currently in triage. Select a patient to record observations.',
         ),
         const SizedBox(height: Dimensions.spaceLg),
         VitalsTriageSearchToolbar(onChanged: controller.search),
@@ -122,21 +101,20 @@ class _VitalsTriageTablet extends GetView<VitalsTriageController> {
           return Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 "Today's queue",
-                style: TextStyle(
-                  fontFamily: AppTextStyles.headingFamily,
-                  fontSize: 18,
+                style: AppTextStyles.h3Mobile.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF1A1C1E),
+                  color: AppColors.textPrimary,
                 ),
               ),
               Text(
                 '$count patients · $awaiting awaiting triage',
-                style: const TextStyle(
-                  fontFamily: AppTextStyles.bodyFamily,
-                  fontSize: 13,
-                  color: Color(0xFF535F69),
+                style: AppTextStyles.tabular(
+                  AppTextStyles.caption.copyWith(
+                    fontSize: 13,
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
             ],
@@ -146,16 +124,12 @@ class _VitalsTriageTablet extends GetView<VitalsTriageController> {
         Obx(() {
           final rows = controller.filteredEntries;
           if (rows.isEmpty) {
-            return const Padding(
-              padding: EdgeInsets.symmetric(vertical: 32),
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
               child: Center(
                 child: Text(
                   'No patients found',
-                  style: TextStyle(
-                    fontFamily: AppTextStyles.bodyFamily,
-                    fontSize: 14,
-                    color: Color(0xFF535F69),
-                  ),
+                  style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
                 ),
               ),
             );
@@ -185,10 +159,11 @@ class _VitalsTriageTablet extends GetView<VitalsTriageController> {
                   children: [
                     Text(
                       'Showing 1–5 of ${controller.totalCount} patients',
-                      style: const TextStyle(
-                        fontFamily: AppTextStyles.bodyFamily,
-                        fontSize: 13,
-                        color: Color(0xFF535F69),
+                      style: AppTextStyles.tabular(
+                        AppTextStyles.caption.copyWith(
+                          fontSize: 13,
+                          color: AppColors.textSecondary,
+                        ),
                       ),
                     ),
                     const VitalsTriagePagination(),
@@ -213,17 +188,9 @@ class _VitalsTriageDesktop extends GetView<VitalsTriageController> {
     return ListView(
       padding: const EdgeInsets.all(Dimensions.pageMarginDesktop),
       children: [
-        Semantics(
-          header: true,
-          child: Text(
-            'Vitals & Triage',
-            style: AppTextStyles.h2Bold.copyWith(color: AppColors.textPrimary),
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          'Patients waiting for or currently in triage. Select a patient to record observations.',
-          style: AppTextStyles.bodySmall.copyWith(color: AppColors.textSecondary),
+        const AppPageHeader(
+          title: 'Vitals & Triage',
+          subtitle: 'Patients waiting for or currently in triage. Select a patient to record observations.',
         ),
         const SizedBox(height: Dimensions.spaceLg),
         VitalsTriageSearchToolbar(

@@ -48,7 +48,10 @@ class MobileHeader extends GetView<AuthController> {
             final isDoctor = hasRole && RoleController.to.currentRole.value == ClinicRole.doctor;
             final user = hasAuth ? controller.user : null;
 
-            if (hasRole && (RoleController.to.currentRole.value == ClinicRole.nurse || RoleController.to.currentRole.value == ClinicRole.labStaff)) {
+            if (hasRole &&
+                (RoleController.to.currentRole.value == ClinicRole.nurse ||
+                    RoleController.to.currentRole.value == ClinicRole.labStaff ||
+                    RoleController.to.currentRole.value == ClinicRole.pharmacist)) {
               final role = RoleController.to.currentRole.value;
               final name = user?.name ?? role.demoUserName;
               return SizedBox(

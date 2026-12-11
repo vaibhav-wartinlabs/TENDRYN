@@ -1389,7 +1389,8 @@ class DoctorQueueTableWidget extends GetView<QueueController> {
                       ),
                     ),
                   ),
-                  Expanded(
+                  SizedBox(
+                    width: 72,
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: Text(
@@ -1505,7 +1506,8 @@ class DoctorQueueTableWidget extends GetView<QueueController> {
                             child: DoctorPriorityBadge(priority: item.priority),
                           ),
                         ),
-                        Expanded(
+                        SizedBox(
+                          width: 72,
                           child: Align(
                             alignment: Alignment.centerRight,
                             child: QueueRowMenu(entry: item, isDoctor: true),
@@ -1545,7 +1547,7 @@ Future<void> showCallNextPatientDialog(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.white,
-      barrierColor: const Color(0x850F1F1D),
+      barrierColor: AppColors.barrierMuted,
       showDragHandle: false,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
@@ -1555,7 +1557,7 @@ Future<void> showCallNextPatientDialog(
   }
   return showDialog<void>(
     context: context,
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     builder: (ctx) => CallNextPatientDialog(patient: patient),
   );
 }
@@ -1604,7 +1606,7 @@ class CallNextPatientDialog extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x1F000000),
+                color: AppColors.shadowMenu,
                 blurRadius: 24,
                 offset: Offset(0, 8),
               ),
@@ -2084,7 +2086,7 @@ void showDoctorQueuePatientDrawer(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'Close',
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     transitionDuration: const Duration(milliseconds: 200),
     pageBuilder: (dialogContext, animation, secondaryAnimation) {
       return Align(
@@ -2115,7 +2117,7 @@ void showDoctorQueuePatientBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.white,
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     showDragHandle: false,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
@@ -2647,7 +2649,7 @@ class DoctorQueuePatientContent extends StatelessWidget {
             border: Border.all(color: AppColors.borderDefault, width: 1),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x06000000),
+                color: AppColors.shadowSubtle,
                 blurRadius: 6,
                 offset: Offset(0, 2),
               ),
@@ -2983,7 +2985,7 @@ void showDoctorUpdateStatusDrawer(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'Close',
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     transitionDuration: const Duration(milliseconds: 200),
     pageBuilder: (dialogContext, animation, secondaryAnimation) {
       return Align(
@@ -3014,7 +3016,7 @@ void showDoctorUpdateStatusBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.white,
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     showDragHandle: false,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
@@ -3885,7 +3887,7 @@ void showDoctorMarkUnavailableDrawer(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'Close',
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     transitionDuration: const Duration(milliseconds: 200),
     pageBuilder: (dialogContext, animation, secondaryAnimation) {
       return Align(
@@ -3916,7 +3918,7 @@ void showDoctorMarkUnavailableBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.white,
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     showDragHandle: false,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),

@@ -62,23 +62,27 @@ class _StatusFilterButton extends GetView<QueueController> {
 
       if (isDoc) {
         return Material(
-          color: Colors.white,
+          color: AppColors.backgroundSurface,
           borderRadius: radius,
           child: InkWell(
             onTap: () {},
             borderRadius: radius,
             child: Container(
-              width: 51,
+              width: Dimensions.touchTarget,
               height: Dimensions.touchTarget,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.backgroundSurface,
                 borderRadius: radius,
                 border: Border.all(
                   color: AppColors.borderDefault,
                   width: Dimensions.strokeDivider,
                 ),
               ),
-              child: const Icon(AppIcons.filter, size: 22, color: AppColors.textPrimary),
+              child: const Icon(
+                AppIcons.filter,
+                size: Dimensions.iconSize,
+                color: AppColors.textPrimary,
+              ),
             ),
           ),
         );
@@ -103,7 +107,7 @@ class _StatusFilterButton extends GetView<QueueController> {
           for (final s in QueueStatus.values) _item(s, s.label),
         ],
         child: Container(
-          width: 51,
+          width: Dimensions.touchTarget,
           height: Dimensions.touchTarget,
           decoration: BoxDecoration(
             color: active ? scheme.primaryContainer : scheme.surface,
@@ -113,7 +117,7 @@ class _StatusFilterButton extends GetView<QueueController> {
               width: Dimensions.strokeDivider,
             ),
           ),
-          child: Icon(AppIcons.filter, size: 24, color: scheme.primary),
+          child: Icon(AppIcons.filter, size: Dimensions.iconSize, color: scheme.primary),
         ),
       );
     });

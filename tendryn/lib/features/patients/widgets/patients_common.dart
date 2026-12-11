@@ -12,7 +12,7 @@ import 'package:tendryn/routes/app_navigation.dart';
 import 'package:tendryn/routes/app_routes.dart';
 import 'package:tendryn/widgets/common/app_action_menu.dart';
 import 'package:tendryn/widgets/common/app_card.dart';
-import 'package:tendryn/widgets/common/app_search_field.dart';
+import 'package:tendryn/widgets/common/app_search_toolbar.dart';
 
 /// The headline figures. Desktop: three cards with a detail line. Tablet: four
 /// cards in a row. Mobile: four compact cards, two per row.
@@ -177,34 +177,10 @@ class PatientsToolbar extends GetView<PatientsController> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Row(
-      spacing: Dimensions.statusX,
-      children: [
-        Expanded(
-          child: AppSearchField(
-            hint: hint,
-            onChanged: controller.search,
-            hintStyle: AppTextStyles.label.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
-          ),
-        ),
-        if (showFilter)
-          Container(
-            width: 51,
-            height: Dimensions.touchTarget,
-            decoration: BoxDecoration(
-              color: scheme.surface,
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              border: Border.all(
-                color: scheme.outline,
-                width: Dimensions.strokeDivider,
-              ),
-            ),
-            child: Icon(AppIcons.filter, size: 24, color: scheme.primary),
-          ),
-      ],
+    return AppSearchToolbar(
+      hint: hint,
+      onChanged: controller.search,
+      showFilter: showFilter,
     );
   }
 }

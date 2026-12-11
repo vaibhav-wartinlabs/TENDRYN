@@ -8,6 +8,7 @@ import 'package:tendryn/core/theme/app_text_styles.dart';
 import 'package:tendryn/features/dashboard/controllers/dashboard_controller.dart';
 import 'package:tendryn/routes/app_navigation.dart';
 import 'package:tendryn/routes/app_routes.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
 import 'package:tendryn/widgets/common/connectivity_sync_chip.dart';
 
 /// Top of the Dashboard. Adapts dynamically based on active role (Doctor vs Receptionist).
@@ -41,22 +42,9 @@ class DashboardPageHeader extends GetView<DashboardController> {
           ),
         ),
         if (isDoctor)
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: scheme.primary,
-              padding: const EdgeInsets.symmetric(
-                horizontal: Dimensions.controlX + 4,
-                vertical: Dimensions.controlY + 2,
-              ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              ),
-            ),
+          AppButton.primary(
+            label: 'View Patient Queue',
             onPressed: () => AppNavigation.goTo(AppRoutes.queue),
-            child: const Text(
-              'View Patient Queue',
-              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
-            ),
           )
         else
           Container(

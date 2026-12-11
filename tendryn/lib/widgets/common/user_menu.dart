@@ -159,6 +159,36 @@ class UserMenu extends StatelessWidget {
               ],
             ),
           ),
+          PopupMenuItem<void>(
+            onTap: () => roleController.switchRole(ClinicRole.pharmacist),
+            child: Row(
+              children: [
+                Icon(
+                  AppIcons.dispensing,
+                  size: Dimensions.iconSize,
+                  color: roleController.currentRole.value == ClinicRole.pharmacist
+                      ? scheme.primary
+                      : scheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: Dimensions.componentGap),
+                Expanded(
+                  child: Text(
+                    'Pharmacist (Sipho Mokoena)',
+                    style: AppTextStyles.label.copyWith(
+                      fontWeight: roleController.currentRole.value == ClinicRole.pharmacist
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                      color: roleController.currentRole.value == ClinicRole.pharmacist
+                          ? scheme.primary
+                          : scheme.onSurface,
+                    ),
+                  ),
+                ),
+                if (roleController.currentRole.value == ClinicRole.pharmacist)
+                  Icon(AppIcons.check, size: 16, color: scheme.primary),
+              ],
+            ),
+          ),
           const PopupMenuDivider(),
         ],
         PopupMenuItem<void>(

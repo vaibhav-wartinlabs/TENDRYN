@@ -17,7 +17,7 @@ class LabResultStatusPill extends StatelessWidget {
     final (bg, fg) = switch (status) {
       LabReviewStatus.awaitingReview => (
           AppColors.feedbackWarningTint,
-          const Color(0xFFC2410C),
+          AppColors.feedbackWarningStrong,
         ),
       LabReviewStatus.reviewed => (
           AppColors.feedbackSuccessTint,

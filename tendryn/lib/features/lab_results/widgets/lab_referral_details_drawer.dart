@@ -7,6 +7,7 @@ import 'package:tendryn/core/theme/app_icons.dart';
 import 'package:tendryn/core/theme/app_text_styles.dart';
 import 'package:tendryn/features/lab_results/models/lab_referral_model.dart';
 import 'package:tendryn/routes/app_routes.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
 import 'package:tendryn/widgets/common/app_shell.dart';
 
 /// Opens the Lab Referral Details across platforms:
@@ -135,7 +136,7 @@ class _MobileLabReferralSheet extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: const Color(0xFFD1D5DB),
+              color: AppColors.borderDefault,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -366,30 +367,26 @@ class _LabReferralDetailsBody extends StatelessWidget {
       children: [
         // Blue Read-only status Info Alert
         Container(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(Dimensions.spaceMd),
           decoration: BoxDecoration(
-            color: const Color(0xFFEFF6FF),
+            color: AppColors.feedbackInfoTint,
             borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-            border: Border.all(color: const Color(0xFFBFDBFE)),
+            border: Border.all(color: AppColors.infoBorder),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
+            children: [
               Text(
                 'Read-only status',
-                style: TextStyle(
-                  fontFamily: AppTextStyles.bodyFamily,
-                  fontSize: 14,
+                style: AppTextStyles.label.copyWith(
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF1D4ED8),
+                  color: AppColors.feedbackInfo,
                 ),
               ),
-              SizedBox(height: 4),
+              const SizedBox(height: Dimensions.spaceXs),
               Text(
                 'The laboratory updates the referral status. Doctors can view it but not change it.',
-                style: TextStyle(
-                  fontFamily: AppTextStyles.bodyFamily,
-                  fontSize: 13,
+                style: AppTextStyles.bodySmall.copyWith(
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -458,18 +455,19 @@ class _LabReferralDetailsBody extends StatelessWidget {
               _buildRow(
                 label: 'Tests requested',
                 valueWidget: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: Dimensions.badgePaddingX,
+                    vertical: Dimensions.badgePaddingY,
+                  ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE6F4EA),
+                    color: AppColors.brandTint,
                     borderRadius: BorderRadius.circular(Dimensions.radiusPill),
                   ),
                   child: Text(
                     referral.testsRequested,
-                    style: const TextStyle(
-                      fontFamily: AppTextStyles.bodyFamily,
-                      fontSize: 12,
+                    style: AppTextStyles.caption.copyWith(
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF0F766E),
+                      color: AppColors.brandPrimary,
                     ),
                   ),
                 ),
@@ -580,11 +578,11 @@ class _LabReferralActions extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: const BoxDecoration(
-        color: Colors.white,
+        color: AppColors.backgroundSurface,
         border: Border(top: BorderSide(color: AppColors.borderDefault)),
         boxShadow: [
           BoxShadow(
-            color: Color(0x0A000000),
+            color: AppColors.shadowSubtle,
             blurRadius: 10,
             offset: Offset(0, -2),
           ),
@@ -595,55 +593,21 @@ class _LabReferralActions extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
-              child: SizedBox(
-                height: 50,
-                child: OutlinedButton(
-                  onPressed: onClose,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.textPrimary,
-                    side: const BorderSide(color: AppColors.borderDefault),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-                    ),
-                    backgroundColor: Colors.white,
-                  ),
-                  child: const Text(
-                    'Back',
-                    style: TextStyle(
-                      fontFamily: AppTextStyles.bodyFamily,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
+              child: AppButton.secondary(
+                label: 'Back',
+                onPressed: onClose,
+                expand: true,
               ),
             ),
             const SizedBox(width: 14),
             Expanded(
-              child: SizedBox(
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: () {
-                    onClose();
-                    Get.toNamed(AppRoutes.patientDetails);
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.brandPrimary,
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-                    ),
-                  ),
-                  child: const Text(
-                    'View Patient Profile',
-                    style: TextStyle(
-                      fontFamily: AppTextStyles.bodyFamily,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
+              child: AppButton.primary(
+                label: 'View Patient Profile',
+                onPressed: () {
+                  onClose();
+                  Get.toNamed(AppRoutes.patientDetails);
+                },
+                expand: true,
               ),
             ),
           ],

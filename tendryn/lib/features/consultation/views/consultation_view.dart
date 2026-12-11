@@ -13,6 +13,8 @@ import 'package:tendryn/features/patients/widgets/patients_desktop.dart';
 import 'package:tendryn/routes/app_navigation.dart';
 import 'package:tendryn/routes/app_routes.dart';
 import 'package:tendryn/widgets/common/app_action_menu.dart';
+import 'package:tendryn/widgets/common/app_page_header.dart';
+import 'package:tendryn/widgets/common/app_search_toolbar.dart';
 
 /// Consultations directory view showing consultation records, status, and management.
 class ConsultationView extends StatefulWidget {
@@ -115,159 +117,91 @@ class _ConsultationViewState extends State<ConsultationView> {
               ? Dimensions.pageMarginTablet
               : Dimensions.pageMarginDesktop);
 
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: horizontalPadding,
-          vertical: isMobile
-              ? Dimensions.pageMarginMobile
-              : Dimensions.pageMarginTablet,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ── Header Row ──────────────────────────────────────────────────
-            _buildHeader(context),
-            const SizedBox(height: 24),
+    final scrollBody = SingleChildScrollView(
+      padding: EdgeInsets.symmetric(
+        horizontal: horizontalPadding,
+        vertical: isMobile
+            ? Dimensions.pageMarginMobile
+            : Dimensions.pageMarginTablet,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // ── Header Row ──────────────────────────────────────────────────
+          const AppPageHeader(
+            title: 'Consultations',
+            subtitle: 'Manage drafts, signed notes, and follow-up actions.',
+          ),
+          const SizedBox(height: Dimensions.pageSectionGap),
 
-            // ── Search & Filter Bar ─────────────────────────────────────────
-            _buildSearchAndFilterBar(context),
-            const SizedBox(height: 24),
+          // ── Search & Filter Bar ─────────────────────────────────────────
+          _buildSearchAndFilterBar(context),
+          const SizedBox(height: Dimensions.pageSectionGap),
 
-            // ── Consultation Records ────────────────────────────────────────
-            if (isDesktop)
-              _buildDesktopRecordsCard(context)
-            else
-              _buildMobileAndTabletContent(context),
-            const SizedBox(height: Dimensions.pageSectionGap),
-          ],
-        ),
+          // ── Consultation Records ────────────────────────────────────────
+          if (isDesktop)
+            _buildDesktopRecordsCard(context)
+          else
+            _buildMobileAndTabletContent(context),
+          const SizedBox(height: Dimensions.pageSectionGap),
+        ],
       ),
     );
-  }
 
-  Widget _buildHeader(BuildContext context) {
-    final isMobile = ResponsiveHelper.isMobile(context);
+    if (Scaffold.maybeOf(context) != null) return scrollBody;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Consultations',
-          style: TextStyle(
-            fontFamily: AppTextStyles.bodyFamily,
-            fontSize: isMobile ? 26 : 32,
-            fontWeight: FontWeight.w700,
-            color: AppColors.textPrimary,
-            letterSpacing: -0.5,
-          ),
-        ),
-        const SizedBox(height: 4),
-        const Text(
-          'Manage drafts, signed notes, and follow-up actions.',
-          style: TextStyle(
-            fontFamily: AppTextStyles.bodyFamily,
-            fontSize: 14,
-            fontWeight: FontWeight.w400,
-            color: AppColors.textSecondary,
-          ),
-        ),
-      ],
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: scrollBody,
     );
   }
 
   Widget _buildSearchAndFilterBar(BuildContext context) {
-    return Row(
-      children: [
-        // Search Input
-        Expanded(
-          child: Container(
-            height: Dimensions.buttonMinHeight,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              border: Border.all(color: AppColors.borderDefault),
-            ),
-            child: TextField(
-              controller: controller.searchController,
-              onChanged: controller.onSearchChanged,
-              style: const TextStyle(
-                fontFamily: AppTextStyles.bodyFamily,
-                fontSize: 14,
-                color: AppColors.textPrimary,
-              ),
-              decoration: InputDecoration(
-                hintText: 'Search Patients or consultation...',
-                hintStyle: const TextStyle(
-                  fontFamily: AppTextStyles.bodyFamily,
-                  color: AppColors.textDisabled,
-                  fontSize: 14,
-                ),
-                prefixIcon: const Icon(
-                  AppIcons.search,
-                  size: 18,
-                  color: AppColors.textDisabled,
-                ),
-                suffixIcon: Obx(() {
-                  if (controller.searchQuery.value.isEmpty) {
-                    return const SizedBox.shrink();
-                  }
-                  return IconButton(
-                    icon: const Icon(
-                      AppIcons.close,
-                      size: Dimensions.iconSize,
-                      color: AppColors.textDisabled,
-                    ),
-                    onPressed: () {
-                      controller.searchController.clear();
-                      controller.onSearchChanged('');
-                    },
-                  );
-                }),
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(vertical: 12),
-              ),
-            ),
+    final scheme = Theme.of(context).colorScheme;
+    return AppSearchToolbar(
+      controller: controller.searchController,
+      onChanged: controller.onSearchChanged,
+      hint: 'Search Patients or consultation...',
+      suffixIcon: Obx(() {
+        if (controller.searchQuery.value.isEmpty) {
+          return const SizedBox.shrink();
+        }
+        return IconButton(
+          icon: const Icon(
+            AppIcons.close,
+            size: Dimensions.iconSize,
+            color: AppColors.textDisabled,
+          ),
+          onPressed: () {
+            controller.searchController.clear();
+            controller.onSearchChanged('');
+          },
+        );
+      }),
+      filterWidget: PopupMenuButton<String>(
+        tooltip: 'Filter records',
+        onSelected: controller.setFilter,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
+          side: BorderSide(color: scheme.outline),
+        ),
+        color: scheme.surface,
+        itemBuilder: (context) => [
+          const PopupMenuItem(value: 'All', child: Text('All statuses')),
+          const PopupMenuItem(
+            value: 'In progress',
+            child: Text('In progress'),
+          ),
+          const PopupMenuItem(value: 'Draft', child: Text('Draft')),
+          const PopupMenuItem(value: 'Signed', child: Text('Signed')),
+        ],
+        child: Obx(
+          () => AppFilterButton(
+            isActive: controller.selectedFilter.value != 'All',
+            tooltip: 'Filter records',
           ),
         ),
-        const SizedBox(width: 12),
-
-        // Filter button
-        PopupMenuButton<String>(
-          tooltip: 'Filter records',
-          onSelected: controller.setFilter,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-            side: const BorderSide(color: AppColors.borderDefault),
-          ),
-          color: Colors.white,
-          itemBuilder: (context) => [
-            const PopupMenuItem(value: 'All', child: Text('All statuses')),
-            const PopupMenuItem(
-              value: 'In progress',
-              child: Text('In progress'),
-            ),
-            const PopupMenuItem(value: 'Draft', child: Text('Draft')),
-            const PopupMenuItem(value: 'Signed', child: Text('Signed')),
-          ],
-          child: Container(
-            width: Dimensions.buttonMinHeight,
-            height: Dimensions.buttonMinHeight,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-              border: Border.all(color: AppColors.borderDefault),
-            ),
-            child: const Icon(
-              AppIcons.filter,
-              size: Dimensions.iconSize,
-              color: AppColors.brandPrimary,
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 
@@ -404,7 +338,8 @@ class _ConsultationViewState extends State<ConsultationView> {
                   ),
                 ),
               ),
-              Expanded(
+              SizedBox(
+                width: 72,
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: Text(
@@ -490,7 +425,8 @@ class _ConsultationViewState extends State<ConsultationView> {
           ),
 
           // Actions
-          Expanded(
+          SizedBox(
+            width: 72,
             child: Align(
               alignment: Alignment.centerRight,
               child: _ConsultationActionMenu(
@@ -861,54 +797,40 @@ class _ConsultationActionMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Theme(
-      data: Theme.of(context).copyWith(
-        hoverColor: Colors.transparent,
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
-        focusColor: Colors.transparent,
-        splashFactory: NoSplash.splashFactory,
-        popupMenuTheme: const PopupMenuThemeData(
-          color: Colors.white,
-          elevation: 6,
-          shadowColor: Color(0x1F000000),
-          surfaceTintColor: Colors.transparent,
-        ),
+    final scheme = Theme.of(context).colorScheme;
+    return PopupMenuButton<String>(
+      tooltip: 'Actions',
+      elevation: 6,
+      shadowColor: AppColors.shadowMenu,
+      surfaceTintColor: Colors.transparent,
+      color: scheme.surface,
+      clipBehavior: Clip.antiAlias,
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints.tightFor(width: 196),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Dimensions.radiusControl),
+        side: BorderSide(color: scheme.outline),
       ),
-      child: PopupMenuButton<String>(
-        tooltip: 'Actions',
-        elevation: 6,
-        shadowColor: const Color(0x1F000000),
-        surfaceTintColor: Colors.transparent,
-        color: Colors.white,
-        clipBehavior: Clip.antiAlias,
-        padding: EdgeInsets.zero,
-        constraints: const BoxConstraints.tightFor(width: 196),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-          side: const BorderSide(color: AppColors.borderDefault),
+      onSelected: (value) {
+        if (value == 'view_profile') {
+          onViewProfile(record);
+        } else if (value == 'start_consultation') {
+          onStartConsultation();
+        }
+      },
+      itemBuilder: (context) => [
+        const AppActionMenuItem<String>(
+          value: 'view_profile',
+          label: 'View profile',
+          alignment: Alignment.center,
         ),
-        onSelected: (value) {
-          if (value == 'view_profile') {
-            onViewProfile(record);
-          } else if (value == 'start_consultation') {
-            onStartConsultation();
-          }
-        },
-        itemBuilder: (context) => [
-          const AppActionMenuItem<String>(
-            value: 'view_profile',
-            label: 'View profile',
-            alignment: Alignment.center,
-          ),
-          const AppActionMenuItem<String>(
-            value: 'start_consultation',
-            label: 'Start consultation',
-            alignment: Alignment.center,
-          ),
-        ],
-        child: const AppActionsBoxButton(icon: AppIcons.rowMenu),
-      ),
+        const AppActionMenuItem<String>(
+          value: 'start_consultation',
+          label: 'Start consultation',
+          alignment: Alignment.center,
+        ),
+      ],
+      child: const AppActionsBoxButton(icon: AppIcons.rowMenu),
     );
   }
 }

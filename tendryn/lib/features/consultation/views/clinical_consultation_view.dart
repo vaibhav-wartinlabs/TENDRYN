@@ -9,6 +9,7 @@ import 'package:tendryn/core/utils/app_notice.dart';
 import 'package:tendryn/features/consultation/controllers/consultation_controller.dart';
 import 'package:tendryn/features/patients/models/patient_record.dart';
 import 'package:tendryn/routes/app_routes.dart';
+import 'package:tendryn/widgets/common/app_button.dart';
 import 'package:tendryn/widgets/common/app_shell.dart';
 import 'package:tendryn/widgets/tablet/tablet_header.dart';
 
@@ -1034,47 +1035,17 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
   }
 
   Widget _buildBottomActionBar() {
-    final saveDraftButton = OutlinedButton(
+    final saveDraftButton = AppButton.secondary(
+      label: 'Save draft',
       onPressed: () {
         AppNotice.info('Draft Saved', 'Consultation draft saved successfully.');
       },
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-        side: const BorderSide(color: AppColors.borderDefault),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        ),
-      ),
-      child: const Text(
-        'Save draft',
-        style: TextStyle(
-          fontFamily: AppTextStyles.bodyFamily,
-          fontSize: 13.5,
-          fontWeight: FontWeight.w600,
-          color: AppColors.brandPrimary,
-        ),
-      ),
     );
-    final reviewButton = FilledButton(
+    final reviewButton = AppButton.primary(
+      label: 'Review consultation',
       onPressed: () {
         setState(() => _isReviewing = true);
       },
-      style: FilledButton.styleFrom(
-        backgroundColor: AppColors.brandPrimary,
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Dimensions.radiusControl),
-        ),
-      ),
-      child: const Text(
-        'Review consultation',
-        style: TextStyle(
-          fontFamily: AppTextStyles.bodyFamily,
-          fontSize: 13.5,
-          fontWeight: FontWeight.w600,
-          color: Colors.white,
-        ),
-      ),
     );
     const status = Text(
       'Draft autosaved 11:48 · Complete required sections to review',
@@ -1193,12 +1164,9 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const Text(
+                Text(
                   'Review consultation',
-                  style: TextStyle(
-                    fontFamily: AppTextStyles.headingFamily,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
+                  style: AppTextStyles.h1.copyWith(
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -1206,8 +1174,8 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE6F5F3),
-                    borderRadius: BorderRadius.circular(12),
+                    color: AppColors.brandTint,
+                    borderRadius: BorderRadius.circular(Dimensions.radiusPill),
                   ),
                   child: const Text(
                     'Ready for sign-off',
@@ -1248,7 +1216,7 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
                     width: 44,
                     height: 44,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFE6F5F3),
+                      color: AppColors.brandTint,
                       shape: BoxShape.circle,
                     ),
                     alignment: Alignment.center,
@@ -1281,7 +1249,7 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF1F5F9),
+                                color: AppColors.surfaceSubtle,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: const Text(
@@ -1289,7 +1257,7 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF475569),
+                                  color: AppColors.textSecondary,
                                 ),
                               ),
                             ),
@@ -1297,20 +1265,20 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFFF7ED),
+                                color: AppColors.feedbackWarningTint,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: const Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.circle, size: 6, color: Color(0xFFEA580C)),
+                                  Icon(Icons.circle, size: 6, color: AppColors.triageOrange),
                                   SizedBox(width: 4),
                                   Text(
                                     'Urgent',
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFFEA580C),
+                                      color: AppColors.triageOrange,
                                     ),
                                   ),
                                 ],
@@ -1616,7 +1584,7 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE6F5F3),
+                        color: AppColors.brandTint,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Text(
@@ -1903,7 +1871,7 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
                 width: 44,
                 height: 44,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFE6F5F3),
+                  color: AppColors.brandTint,
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
@@ -1944,29 +1912,29 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: AppColors.surfaceSubtle,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: const Text(
                   'Q015',
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF475569)),
+                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
                 ),
               ),
               const SizedBox(width: 6),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF7ED),
+                  color: AppColors.feedbackWarningTint,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.circle, size: 6, color: Color(0xFFEA580C)),
+                    Icon(Icons.circle, size: 6, color: AppColors.triageOrange),
                     SizedBox(width: 4),
                     Text(
                       'Urgent',
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFFEA580C)),
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.triageOrange),
                     ),
                   ],
                 ),
@@ -1985,7 +1953,7 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: AppColors.surfaceMuted,
               borderRadius: BorderRadius.circular(6),
             ),
             child: const Row(
@@ -2035,7 +2003,7 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
                 width: 44,
                 height: 44,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFE6F5F3),
+                  color: AppColors.brandTint,
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
@@ -2073,29 +2041,29 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: AppColors.surfaceSubtle,
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: const Text(
                         'Q015',
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFF475569)),
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFF7ED),
+                        color: AppColors.feedbackWarningTint,
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.circle, size: 6, color: Color(0xFFEA580C)),
+                          Icon(Icons.circle, size: 6, color: AppColors.triageOrange),
                           SizedBox(width: 4),
                           Text(
                             'Urgent',
-                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Color(0xFFEA580C)),
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.triageOrange),
                           ),
                         ],
                       ),
@@ -2120,7 +2088,7 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: AppColors.surfaceMuted,
               borderRadius: BorderRadius.circular(6),
             ),
             child: const Row(
@@ -2231,7 +2199,7 @@ class _ClinicalConsultationViewState extends State<ClinicalConsultationView> {
                   width: 24,
                   height: 24,
                   decoration: const BoxDecoration(
-                    color: Color(0xFF0F766E),
+                    color: AppColors.brandPrimary,
                     shape: BoxShape.circle,
                   ),
                   alignment: Alignment.center,
@@ -2660,7 +2628,7 @@ void showLabReferralDrawer(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'Close',
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     transitionDuration: const Duration(milliseconds: 220),
     pageBuilder: (dialogContext, animation, secondaryAnimation) {
       final screenWidth = MediaQuery.sizeOf(dialogContext).width;
@@ -2705,7 +2673,7 @@ void showLabReferralBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     showDragHandle: false,
     builder: (sheetContext) {
       final screenHeight = MediaQuery.sizeOf(sheetContext).height;
@@ -2948,7 +2916,7 @@ class _LabReferralContentState extends State<_LabReferralContent> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE6F5F3),
+                  color: AppColors.brandTint,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -3052,7 +3020,7 @@ class _LabReferralContentState extends State<_LabReferralContent> {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFE6F5F3),
+                      color: AppColors.brandTint,
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Row(
@@ -3063,7 +3031,7 @@ class _LabReferralContentState extends State<_LabReferralContent> {
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF0F766E),
+                            color: AppColors.brandPrimary,
                           ),
                         ),
                         const SizedBox(width: 6),
@@ -3076,7 +3044,7 @@ class _LabReferralContentState extends State<_LabReferralContent> {
                           child: const Icon(
                             Icons.close,
                             size: 14,
-                            color: Color(0xFF0F766E),
+                            color: AppColors.brandPrimary,
                           ),
                         ),
                       ],
@@ -3326,7 +3294,7 @@ void showSickNoteDrawer(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'Close',
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     transitionDuration: const Duration(milliseconds: 220),
     pageBuilder: (dialogContext, animation, secondaryAnimation) {
       final screenWidth = MediaQuery.sizeOf(dialogContext).width;
@@ -3345,7 +3313,7 @@ void showSickNoteDrawer(
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: Color(0x260F1F1D),
+                  color: AppColors.shadowSoft,
                   blurRadius: 24,
                   offset: Offset(-4, 0),
                 ),
@@ -3383,7 +3351,7 @@ void showSickNoteBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     showDragHandle: false,
     builder: (sheetContext) {
       final screenHeight = MediaQuery.sizeOf(sheetContext).height;
@@ -3612,7 +3580,7 @@ class _SickNoteContentState extends State<_SickNoteContent> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE6F5F3),
+                  color: AppColors.brandTint,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -4078,7 +4046,7 @@ void showAttachmentsDrawer(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'Close',
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     transitionDuration: const Duration(milliseconds: 220),
     pageBuilder: (dialogContext, animation, secondaryAnimation) {
       final screenWidth = MediaQuery.sizeOf(dialogContext).width;
@@ -4097,7 +4065,7 @@ void showAttachmentsDrawer(
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: Color(0x260F1F1D),
+                  color: AppColors.shadowSoft,
                   blurRadius: 24,
                   offset: Offset(-4, 0),
                 ),
@@ -4135,7 +4103,7 @@ void showAttachmentsBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     showDragHandle: false,
     builder: (sheetContext) {
       final screenHeight = MediaQuery.sizeOf(sheetContext).height;
@@ -4385,7 +4353,7 @@ class _AttachmentsContentState extends State<_AttachmentsContent> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE6F5F3),
+                  color: AppColors.brandTint,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -4451,7 +4419,7 @@ class _AttachmentsContentState extends State<_AttachmentsContent> {
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF0FAF9),
+                      color: AppColors.brandTint,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Column(
@@ -4516,7 +4484,7 @@ class _AttachmentsContentState extends State<_AttachmentsContent> {
                           width: 40,
                           height: 40,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE6F5F3),
+                            color: AppColors.brandTint,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           alignment: Alignment.center,
@@ -4559,7 +4527,7 @@ class _AttachmentsContentState extends State<_AttachmentsContent> {
                           tooltip: 'Remove',
                           icon: const Icon(
                             Icons.delete_outline_rounded,
-                            color: Color(0xFFDC2626),
+                            color: AppColors.priorityEmergency,
                             size: 20,
                           ),
                           onPressed: () => _removeAttachment(index),
@@ -4718,7 +4686,7 @@ void showAddPrescriptionDrawer(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'Close',
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     transitionDuration: const Duration(milliseconds: 220),
     pageBuilder: (dialogContext, animation, secondaryAnimation) {
       final screenWidth = MediaQuery.sizeOf(dialogContext).width;
@@ -4770,7 +4738,7 @@ void showAddPrescriptionBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.white,
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     showDragHandle: false,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
@@ -4825,7 +4793,7 @@ void showSentToDispensingDialog(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      barrierColor: const Color(0x850F1F1D),
+      barrierColor: AppColors.barrierMuted,
       showDragHandle: false,
       builder: (sheetContext) => _SentToDispensingBottomSheet(
         rxNumber: rxNumber,
@@ -4844,7 +4812,7 @@ void showSentToDispensingDialog(
       context: context,
       barrierDismissible: true,
       barrierLabel: 'Close',
-      barrierColor: const Color(0x850F1F1D),
+      barrierColor: AppColors.barrierMuted,
       transitionDuration: const Duration(milliseconds: 200),
       pageBuilder: (dialogContext, animation, secondaryAnimation) => Center(
         child: Material(
@@ -4899,7 +4867,7 @@ class _SentToDispensingCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x1F000000),
+            color: AppColors.shadowMenu,
             blurRadius: 24,
             offset: Offset(0, 10),
           ),
@@ -4913,13 +4881,13 @@ class _SentToDispensingCard extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: const BoxDecoration(
-              color: Color(0xFFEBF8F2),
+              color: AppColors.brandTint,
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.check,
               size: 26,
-              color: Color(0xFF0F766E),
+              color: AppColors.brandPrimary,
             ),
           ),
           const SizedBox(height: 18),
@@ -4952,9 +4920,9 @@ class _SentToDispensingCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFFBEB),
+              color: AppColors.statusRescheduledTint,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFFEF3C7)),
+              border: Border.all(color: AppColors.statusRequestedTint),
             ),
             child: const Text(
               'Awaiting dispensing',
@@ -4962,7 +4930,7 @@ class _SentToDispensingCard extends StatelessWidget {
                 fontFamily: AppTextStyles.bodyFamily,
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFFB45309),
+                color: AppColors.feedbackWarning,
               ),
             ),
           ),
@@ -5066,7 +5034,7 @@ class _SentToDispensingBottomSheet extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF9FAFB),
+                  color: AppColors.surfaceMuted,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: AppColors.borderDefault),
                 ),
@@ -5076,13 +5044,13 @@ class _SentToDispensingBottomSheet extends StatelessWidget {
                       width: 48,
                       height: 48,
                       decoration: const BoxDecoration(
-                        color: Color(0xFFEBF8F2),
+                        color: AppColors.brandTint,
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
                         Icons.check,
                         size: 26,
-                        color: Color(0xFF0F766E),
+                        color: AppColors.brandPrimary,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -5111,9 +5079,9 @@ class _SentToDispensingBottomSheet extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFBEB),
+                        color: AppColors.statusRescheduledTint,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFFFEF3C7)),
+                        border: Border.all(color: AppColors.statusRequestedTint),
                       ),
                       child: const Text(
                         'Awaiting dispensing',
@@ -5121,7 +5089,7 @@ class _SentToDispensingBottomSheet extends StatelessWidget {
                           fontFamily: AppTextStyles.bodyFamily,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFFB45309),
+                          color: AppColors.feedbackWarning,
                         ),
                       ),
                     ),
@@ -5265,7 +5233,7 @@ class _PrescriptionMedicineSearchResults extends StatelessWidget {
           return Container(
             margin: const EdgeInsets.only(bottom: 10),
             decoration: BoxDecoration(
-              color: isSelected ? const Color(0xFFF0FAF8) : Colors.white,
+              color: isSelected ? AppColors.brandTint : Colors.white,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: isSelected
@@ -5317,14 +5285,14 @@ class _PrescriptionMedicineSearchResults extends StatelessWidget {
             decoration: BoxDecoration(
               color: (selectedMedicine == prev ||
                       selectedMedicine == 'Repeat previous prescription')
-                  ? const Color(0xFFE6F5F3)
-                  : const Color(0xFFF3FBF9),
+                  ? AppColors.brandTint
+                  : AppColors.brandTint,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                 color: (selectedMedicine == prev ||
                         selectedMedicine == 'Repeat previous prescription')
                     ? AppColors.brandPrimary
-                    : const Color(0xFFD4EDE6),
+                    : AppColors.borderActiveTint,
                 width: 1.5,
               ),
             ),
@@ -5623,7 +5591,7 @@ class _PrescriptionReviewView extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
-            color: const Color(0xFFE6F5F3),
+            color: AppColors.brandTint,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -5698,7 +5666,7 @@ class _PrescriptionReviewView extends StatelessWidget {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF3F4F6),
+                      color: AppColors.surfaceSubtle,
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: const Text(
@@ -5706,7 +5674,7 @@ class _PrescriptionReviewView extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF6B7280),
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ),
@@ -5885,7 +5853,7 @@ class _PrescriptionMedicineCardState extends State<_PrescriptionMedicineCard> {
                 child: InkWell(
                   onTap: widget.onRemove,
                   customBorder: const CircleBorder(),
-                  hoverColor: const Color(0xFFFEE2E2),
+                  hoverColor: AppColors.safetyCriticalBackground,
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 150),
                     width: 24,
@@ -5893,15 +5861,15 @@ class _PrescriptionMedicineCardState extends State<_PrescriptionMedicineCard> {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: showCross
-                          ? const Color(0xFFFEE2E2)
-                          : const Color(0xFFF3F4F6),
+                          ? AppColors.safetyCriticalBackground
+                          : AppColors.surfaceSubtle,
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
                       Icons.close,
                       size: 13,
                       color: showCross
-                          ? const Color(0xFFDC2626)
+                          ? AppColors.priorityEmergency
                           : AppColors.textSecondary,
                     ),
                   ),
@@ -6276,7 +6244,7 @@ class _AddPrescriptionTabletPageState extends State<AddPrescriptionTabletPage> {
                               vertical: 12,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFE6F5F3),
+                              color: AppColors.brandTint,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Row(
@@ -6822,7 +6790,7 @@ class _AddPrescriptionContentState extends State<_AddPrescriptionContent> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE6F5F3),
+                    color: AppColors.brandTint,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
@@ -7088,7 +7056,7 @@ void showSignOffDrawer(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'Close',
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     transitionDuration: const Duration(milliseconds: 220),
     pageBuilder: (dialogContext, animation, secondaryAnimation) {
       final screenWidth = MediaQuery.sizeOf(dialogContext).width;
@@ -7107,7 +7075,7 @@ void showSignOffDrawer(
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: Color(0x260F1F1D),
+                  color: AppColors.shadowSoft,
                   blurRadius: 24,
                   offset: Offset(-4, 0),
                 ),
@@ -7151,7 +7119,7 @@ void showSignOffBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    barrierColor: const Color(0x850F1F1D),
+    barrierColor: AppColors.barrierMuted,
     showDragHandle: false,
     builder: (sheetContext) {
       final screenHeight = MediaQuery.sizeOf(sheetContext).height;
@@ -7380,7 +7348,7 @@ class _SignOffContentState extends State<_SignOffContent> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE6F5F3),
+                  color: AppColors.brandTint,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
@@ -7437,9 +7405,9 @@ class _SignOffContentState extends State<_SignOffContent> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFFBEB),
+                  color: AppColors.statusRescheduledTint,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0xFFFED7AA)),
+                  border: Border.all(color: AppColors.warningAlertBorder),
                 ),
                 child: const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -7450,7 +7418,7 @@ class _SignOffContentState extends State<_SignOffContent> {
                         fontFamily: AppTextStyles.headingFamily,
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFFC2410C),
+                        color: AppColors.feedbackWarningStrong,
                       ),
                     ),
                     SizedBox(height: 6),
@@ -7460,7 +7428,7 @@ class _SignOffContentState extends State<_SignOffContent> {
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 13,
                         height: 1.4,
-                        color: Color(0xFF78350F),
+                        color: AppColors.feedbackWarning,
                       ),
                     ),
                   ],
@@ -7659,7 +7627,7 @@ void showConsultationCompletedView(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      barrierColor: const Color(0x850F1F1D),
+      barrierColor: AppColors.barrierMuted,
       builder: (sheetContext) => _ConsultationCompletedBottomSheet(
         patient: patient,
         onViewRecord: onViewRecord,
@@ -7670,7 +7638,7 @@ void showConsultationCompletedView(
     showDialog<void>(
       context: context,
       barrierDismissible: true,
-      barrierColor: const Color(0x850F1F1D),
+      barrierColor: AppColors.barrierMuted,
       builder: (dialogContext) => _ConsultationCompletedDialog(
         patient: patient,
         onViewRecord: onViewRecord,
@@ -7711,7 +7679,7 @@ class _ConsultationCompletedDialog extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x1F000000),
+                color: AppColors.shadowMenu,
                 blurRadius: 24,
                 offset: Offset(0, 8),
               ),
@@ -7725,13 +7693,13 @@ class _ConsultationCompletedDialog extends StatelessWidget {
                 width: 56,
                 height: 56,
                 decoration: const BoxDecoration(
-                  color: Color(0xFFE8F7F0),
+                  color: AppColors.brandTint,
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
                 child: const Icon(
                   Icons.check,
-                  color: Color(0xFF0F766E),
+                  color: AppColors.brandPrimary,
                   size: 28,
                 ),
               ),
@@ -7771,7 +7739,7 @@ class _ConsultationCompletedDialog extends StatelessWidget {
                       onViewRecord?.call();
                     },
                     style: TextButton.styleFrom(
-                      foregroundColor: const Color(0xFF0F766E),
+                      foregroundColor: AppColors.brandPrimary,
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     ),
                     child: const Text(
@@ -7780,7 +7748,7 @@ class _ConsultationCompletedDialog extends StatelessWidget {
                         fontFamily: AppTextStyles.bodyFamily,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF0F766E),
+                        color: AppColors.brandPrimary,
                       ),
                     ),
                   ),
@@ -7790,7 +7758,7 @@ class _ConsultationCompletedDialog extends StatelessWidget {
                       onReturnToQueue?.call();
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF0F766E),
+                      backgroundColor: AppColors.brandPrimary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
@@ -7864,13 +7832,13 @@ class _ConsultationCompletedBottomSheet extends StatelessWidget {
             width: 56,
             height: 56,
             decoration: const BoxDecoration(
-              color: Color(0xFFE8F7F0),
+              color: AppColors.brandTint,
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
             child: const Icon(
               Icons.check,
-              color: Color(0xFF0F766E),
+              color: AppColors.brandPrimary,
               size: 28,
             ),
           ),
@@ -7906,7 +7874,7 @@ class _ConsultationCompletedBottomSheet extends StatelessWidget {
                     onViewRecord?.call();
                   },
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFF0F766E), width: 1.2),
+                    side: const BorderSide(color: AppColors.brandPrimary, width: 1.2),
                     backgroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
@@ -7920,7 +7888,7 @@ class _ConsultationCompletedBottomSheet extends StatelessWidget {
                       fontFamily: AppTextStyles.bodyFamily,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF0F766E),
+                      color: AppColors.brandPrimary,
                     ),
                   ),
                 ),
@@ -7933,7 +7901,7 @@ class _ConsultationCompletedBottomSheet extends StatelessWidget {
                     onReturnToQueue?.call();
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0F766E),
+                    backgroundColor: AppColors.brandPrimary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(vertical: 14),

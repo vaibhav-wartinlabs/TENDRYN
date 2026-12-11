@@ -588,9 +588,4 @@ class QueueController extends GetxController with LoadableMixin {
       showDoctorMarkUnavailableView(context, entry: entry);
     }
   }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
 }

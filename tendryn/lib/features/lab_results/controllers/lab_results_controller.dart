@@ -105,11 +105,6 @@ class LabResultsController extends GetxController {
     _seedReferrals();
   }
 
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
   void _seedResults() {
     results.assignAll([
       LabResultModel(

@@ -24,6 +24,7 @@ abstract class Dimensions {
   // Radius
   static const double radius = 12; // --radius-card
   static const double radiusControl = 8; // --radius-control
+  static const double radiusModalTop = 16; // top corners for modal bottom sheets
   static const double radiusPill = 9999; // --radius-pill
 
   // Strokes
