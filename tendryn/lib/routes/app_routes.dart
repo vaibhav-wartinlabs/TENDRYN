@@ -44,5 +44,15 @@ abstract class AppRoutes {
   static const dispensingReview = '/dispensing-review';
   static const dispensingCompleted = '/dispensing-completed';
   static const pharmacyStock = '/pharmacy-stock';
+  static const medicineStockDetails = '/medicine-stock-details';
+  static const stockMovements = '/stock-movements';
+  static const stockResult = '/stock-result';
+  static const stocktake = '/stocktake';
+  static const varianceReview = '/variance-review';
   static const pharmacySuppliers = '/pharmacy-suppliers';
+  static const supplierDetails = '/supplier-details';
+  static const purchaseOrders = '/purchase-orders';
+  static const createPurchaseOrder = '/create-purchase-order';
+  static const purchaseOrderDetails = '/purchase-order-details';
+  static const receiveAgainstPo = '/receive-against-po';
 }

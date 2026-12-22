@@ -35,7 +35,11 @@ import 'package:tendryn/features/patients/views/patient_edit_view.dart';
 import 'package:tendryn/features/patients/views/patients_view.dart';
 import 'package:tendryn/features/patients/views/register_patient_view.dart';
 import 'package:tendryn/features/pharmacy/controllers/dispensing_controller.dart';
+import 'package:tendryn/features/pharmacy/controllers/stock_controller.dart';
+import 'package:tendryn/features/pharmacy/controllers/suppliers_controller.dart';
 import 'package:tendryn/features/pharmacy/views/dispensing_view.dart';
+import 'package:tendryn/features/pharmacy/views/stock_view.dart';
+import 'package:tendryn/features/pharmacy/views/suppliers_view.dart';
 import 'package:tendryn/features/queue/bindings/add_walk_in_binding.dart';
 import 'package:tendryn/features/queue/bindings/nurse_patient_profile_binding.dart';
 import 'package:tendryn/features/queue/bindings/queue_binding.dart';
@@ -393,11 +397,21 @@ abstract class AppPages {
     ),
     _shellPage(
       AppRoutes.pharmacyStock,
-      const SizedBox.shrink(),
+      const StockView(),
+      BindingsBuilder(() {
+        Get.lazyPut<StockController>(() => StockController(), fenix: true);
+      }),
     ),
     _shellPage(
       AppRoutes.pharmacySuppliers,
-      const SizedBox.shrink(),
+      const SuppliersView(),
+      BindingsBuilder(() {
+        Get.lazyPut<StockController>(() => StockController(), fenix: true);
+        Get.lazyPut<SuppliersController>(
+          () => SuppliersController(),
+          fenix: true,
+        );
+      }),
     ),
   ];
 

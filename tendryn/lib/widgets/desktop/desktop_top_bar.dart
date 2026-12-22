@@ -225,14 +225,18 @@ class DesktopTopBar extends GetView<AuthController> {
       children: [
         Icon(AppIcons.hospital, size: 18, color: scheme.primary),
         const SizedBox(width: 8),
-        Text(
-          'Soweto Community Health Centre',
-          style: AppTextStyles.label.copyWith(
-            fontWeight: FontWeight.w600,
-            color: scheme.onSurface,
+        Expanded(
+          child: Text(
+            'Soweto Community Health Centre',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyles.label.copyWith(
+              fontWeight: FontWeight.w600,
+              color: scheme.onSurface,
+            ),
           ),
         ),
-        const Spacer(),
+        const SizedBox(width: 12),
         const ConnectivitySyncChip(
           offlineState: SyncState.deviceOnly,
           offlineLabel: 'Device only',

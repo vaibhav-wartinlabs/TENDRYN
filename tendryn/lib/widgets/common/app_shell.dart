@@ -60,14 +60,29 @@ class AppShell extends StatelessWidget {
         pageContent is RecordVitalsTriageView ||
         child is RecordVitalsTriageView ||
         route == AppRoutes.recordVitalsTriage;
+    final isPharmacySubpage =
+        route == AppRoutes.medicineStockDetails ||
+        route == AppRoutes.stockMovements ||
+        route == AppRoutes.stockResult ||
+        route == AppRoutes.stocktake ||
+        route == AppRoutes.varianceReview ||
+        route == AppRoutes.supplierDetails ||
+        route == AppRoutes.purchaseOrders ||
+        route == AppRoutes.createPurchaseOrder ||
+        route == AppRoutes.purchaseOrderDetails ||
+        route == AppRoutes.receiveAgainstPo;
     final effectiveHideHeader =
-        hideMobileHeader || isNursePatientProfile || isNurseRecordVitalsTriage;
+        hideMobileHeader ||
+        isNursePatientProfile ||
+        isNurseRecordVitalsTriage ||
+        isPharmacySubpage;
     final effectiveHideTabletHeader = isNurseReadOnlySubpage;
     final effectiveHideBottom =
         hideBottomNavigation ||
         isNursePatientProfile ||
         isNurseReadOnlySubpage ||
-        isNurseRecordVitalsTriage;
+        isNurseRecordVitalsTriage ||
+        isPharmacySubpage;
 
     final content = Column(
       children: [
@@ -152,7 +167,19 @@ class AppShell extends StatelessWidget {
             route == AppRoutes.prescriptionDetails ||
             route == AppRoutes.stockCheck ||
             route == AppRoutes.dispensingReview ||
-            route == AppRoutes.dispensingCompleted;
+            route == AppRoutes.dispensingCompleted ||
+            route == AppRoutes.pharmacyStock ||
+            route == AppRoutes.medicineStockDetails ||
+            route == AppRoutes.stockMovements ||
+            route == AppRoutes.stockResult ||
+            route == AppRoutes.stocktake ||
+            route == AppRoutes.varianceReview ||
+            route == AppRoutes.pharmacySuppliers ||
+            route == AppRoutes.supplierDetails ||
+            route == AppRoutes.purchaseOrders ||
+            route == AppRoutes.createPurchaseOrder ||
+            route == AppRoutes.purchaseOrderDetails ||
+            route == AppRoutes.receiveAgainstPo;
         final isComingSoon =
             (isDoctor && !isImplementedInDoctor) ||
             (isLabStaff && !isImplementedInLabStaff) ||
