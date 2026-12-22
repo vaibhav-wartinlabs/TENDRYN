@@ -100,7 +100,17 @@ class RoleController extends GetxController {
           route == AppRoutes.dispensingReview ||
           route == AppRoutes.dispensingCompleted ||
           route == AppRoutes.pharmacyStock ||
+          route == AppRoutes.medicineStockDetails ||
+          route == AppRoutes.stockMovements ||
+          route == AppRoutes.stockResult ||
+          route == AppRoutes.stocktake ||
+          route == AppRoutes.varianceReview ||
           route == AppRoutes.pharmacySuppliers ||
+          route == AppRoutes.supplierDetails ||
+          route == AppRoutes.purchaseOrders ||
+          route == AppRoutes.createPurchaseOrder ||
+          route == AppRoutes.purchaseOrderDetails ||
+          route == AppRoutes.receiveAgainstPo ||
           currentDestinations.any((d) => d.route == route);
     }
     return !_nurseOnlyRoutes.contains(route);

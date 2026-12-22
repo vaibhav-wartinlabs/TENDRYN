@@ -7,6 +7,8 @@ import 'package:tendryn/core/theme/app_icons.dart';
 import 'package:tendryn/core/theme/app_theme.dart';
 import 'package:tendryn/features/pharmacy/controllers/dispensing_controller.dart';
 import 'package:tendryn/features/pharmacy/views/dispensing_view.dart';
+import 'package:tendryn/features/pharmacy/views/stock_view.dart';
+import 'package:tendryn/features/pharmacy/views/suppliers_view.dart';
 import 'package:tendryn/routes/app_routes.dart';
 import 'package:tendryn/services/connectivity_service.dart';
 import 'package:tendryn/widgets/common/app_action_menu.dart';
@@ -170,7 +172,7 @@ void main() {
     expect(find.text('John Smith'), findsOneWidget);
   });
 
-  testWidgets('Pharmacist Stock and Suppliers routes show Coming Soon view', (tester) async {
+  testWidgets('Pharmacist Stock and Suppliers routes render live views', (tester) async {
     ResponsiveHelper.debugIsDesktopPlatformOverride = true;
     tester.view.physicalSize = const Size(1280, 800);
     tester.view.devicePixelRatio = 1.0;
@@ -181,26 +183,28 @@ void main() {
         theme: AppTheme.light(),
         home: const AppShell(
           route: AppRoutes.pharmacyStock,
-          child: SizedBox.shrink(),
+          child: StockView(),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(DoctorComingSoonView), findsOneWidget);
-    expect(find.text('Coming Soon'), findsOneWidget);
+    expect(find.byType(DoctorComingSoonView), findsNothing);
+    expect(find.byType(StockView), findsOneWidget);
+    expect(find.text('Stock'), findsAtLeastNWidgets(1));
 
     await tester.pumpWidget(
       GetMaterialApp(
         theme: AppTheme.light(),
         home: const AppShell(
           route: AppRoutes.pharmacySuppliers,
-          child: SizedBox.shrink(),
+          child: SuppliersView(),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(DoctorComingSoonView), findsOneWidget);
-    expect(find.text('Coming Soon'), findsOneWidget);
+    expect(find.byType(DoctorComingSoonView), findsNothing);
+    expect(find.byType(SuppliersView), findsOneWidget);
+    expect(find.text('MedSupply Distribution'), findsOneWidget);
   });
 
   testWidgets('Open prescription opens PrescriptionDetailsView across Desktop, Tablet, and Mobile without bottom nav', (tester) async {

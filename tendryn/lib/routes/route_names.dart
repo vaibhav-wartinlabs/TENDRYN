@@ -23,7 +23,17 @@ abstract class RouteNames {
   static const dispensingReview = 'Dispensing review';
   static const dispensingCompleted = 'Dispensing completed';
   static const pharmacyStock = 'Stock';
+  static const medicineStockDetails = 'Medicine stock details';
+  static const stockMovements = 'Stock movements';
+  static const stockResult = 'Stock update';
+  static const stocktake = 'Stocktake';
+  static const varianceReview = 'Variance review';
   static const pharmacySuppliers = 'Suppliers';
+  static const supplierDetails = 'Supplier Details';
+  static const purchaseOrders = 'Purchase orders';
+  static const createPurchaseOrder = 'Create Purchase Order';
+  static const purchaseOrderDetails = 'Purchase Order Details';
+  static const receiveAgainstPo = 'Receive Stock';
 
   static String titleOf(String route) => switch (route) {
         AppRoutes.dashboard => dashboard,
@@ -47,7 +57,17 @@ abstract class RouteNames {
         AppRoutes.dispensingReview => dispensingReview,
         AppRoutes.dispensingCompleted => dispensingCompleted,
         AppRoutes.pharmacyStock => pharmacyStock,
+        AppRoutes.medicineStockDetails => medicineStockDetails,
+        AppRoutes.stockMovements => stockMovements,
+        AppRoutes.stockResult => stockResult,
+        AppRoutes.stocktake => stocktake,
+        AppRoutes.varianceReview => varianceReview,
         AppRoutes.pharmacySuppliers => pharmacySuppliers,
+        AppRoutes.supplierDetails => supplierDetails,
+        AppRoutes.purchaseOrders => purchaseOrders,
+        AppRoutes.createPurchaseOrder => createPurchaseOrder,
+        AppRoutes.purchaseOrderDetails => purchaseOrderDetails,
+        AppRoutes.receiveAgainstPo => receiveAgainstPo,
         _ => '',
       };
 }
